@@ -6,7 +6,7 @@
 const crypto = require('crypto');
 
 const P = 'qlch:';
-const KINDS = ['rooms', 'tenants', 'bills'];
+const KINDS = ['props', 'rooms', 'tenants', 'bills'];
 const ID = /^[0-9A-Za-z._:\-]{1,80}$/;
 const CONFIG_KEYS = { name: 's', dueDay: 'n', dueOffset: 'n', elecRate: 'n', waterFee: 'n', bottleRate: 'n', warnDays: 'n', bank: 's', billNote: 's' };
 
@@ -100,6 +100,12 @@ function clean(kind, id, data, ctx) {
   const o = {};
   for (const k of Object.keys(data)) if (k !== 'id' && !k.startsWith('__')) o[k] = data[k];
   o.updatedAt = now(); o.updatedBy = ctx.user || '';
+  if (kind === 'props') {
+    o.name = String(o.name || '').trim().slice(0, 120);
+    if (!o.name) throw err('Cơ sở cần có tên.');
+    o.type = o.type === 'can' ? 'can' : 'toa';
+    for (const k of ['elecRate', 'waterFee', 'bottleRate']) o[k] = (o[k] === '' || o[k] === null || o[k] === undefined) ? null : num(o[k]);
+  }
   if (kind === 'bills') {
     if (!/^\d{4}-\d{2}$/.test(String(o.period || '')) || !o.room || !o.tenantId) throw err('Hóa đơn thiếu kỳ, phòng hoặc khách thuê.');
     for (const k of ['oldE', 'newE']) o[k] = (o[k] === '' || o[k] === null || o[k] === undefined || !Number.isFinite(Number(o[k]))) ? null : Number(o[k]);
@@ -122,16 +128,33 @@ function checkId(id) { id = String(id || '').trim(); if (!ID.test(id)) throw err
 function checkKind(kind) { if (!KINDS.includes(kind)) throw err('Loại dữ liệu không hợp lệ: ' + kind); return kind; }
 
 /* ---------- Thao tác ---------- */
+function parseMap(a) {
+  const o = {};
+  for (let i = 0; i + 1 < (a || []).length; i += 2) { try { const v = JSON.parse(a[i + 1]); v.id = a[i]; o[a[i]] = v; } catch (e) { /* bỏ qua bản ghi hỏng */ } }
+  return o;
+}
 async function getAll(ctx) {
-  const [cfg, r, t, b] = await pipe([['GET', P + 'config'], ['HGETALL', P + 'rooms'], ['HGETALL', P + 'tenants'], ['HGETALL', P + 'bills']]);
-  const map = (a) => {
-    const o = {};
-    for (let i = 0; i + 1 < (a || []).length; i += 2) { try { const v = JSON.parse(a[i + 1]); v.id = a[i]; o[a[i]] = v; } catch (e) { /* bỏ qua bản ghi hỏng */ } }
-    return o;
-  };
+  const [cfg, pr, r, t, b] = await pipe([['GET', P + 'config'], ['HGETALL', P + 'props'], ['HGETALL', P + 'rooms'], ['HGETALL', P + 'tenants'], ['HGETALL', P + 'bills']]);
   let config = {};
   try { config = cfg ? JSON.parse(cfg) : {}; } catch (e) { config = {}; }
-  return { config, rooms: map(r), tenants: map(t), bills: map(b), me: ctx.user, sheetUrl: '', at: now() };
+  const props = parseMap(pr), rooms = parseMap(r);
+  // Chuyển đổi một lần: dữ liệu cũ (một tòa, chưa có "cơ sở") → tạo cơ sở đầu tiên và gán phòng vào đó.
+  const orphans = Object.values(rooms).filter((x) => !x.prop || !props[x.prop]);
+  if (orphans.length) {
+    const cmds = [];
+    let home = Object.keys(props).sort()[0];
+    if (!home) {
+      home = 'CS01';
+      props[home] = { id: home, name: String(config.name || 'Cơ sở 1'), type: 'toa', address: '', elecRate: null, waterFee: null, bottleRate: null, bank: '', note: '', updatedAt: now(), updatedBy: 'Tự chuyển đổi' };
+      const { id, ...body } = props[home];
+      cmds.push(['HSET', P + 'props', home, JSON.stringify(body)]);
+    }
+    const args = ['HSET', P + 'rooms'];
+    for (const x of orphans) { x.prop = home; const { id, ...body } = x; args.push(x.id, JSON.stringify(body)); }
+    cmds.push(args);
+    await pipe(cmds);
+  }
+  return { config, props, rooms, tenants: parseMap(t), bills: parseMap(b), me: ctx.user, sheetUrl: '', at: now() };
 }
 async function saveDoc(ctx, kind, id, data) {
   if (kind === 'config') {
@@ -164,6 +187,10 @@ async function setPayments(ctx, id, list) {
 }
 async function deleteDoc(ctx, kind, id) {
   checkKind(kind); id = checkId(id);
+  if (kind === 'props') {
+    const rooms = parseMap(await cmd('HGETALL', P + 'rooms'));
+    if (Object.values(rooms).some((x) => x.prop === id)) throw err('Cơ sở còn phòng — xóa hoặc chuyển các phòng trước.');
+  }
   await cmd('HDEL', P + kind, id);
   return getAll(ctx);
 }
@@ -173,7 +200,8 @@ async function importAll(ctx, data) {
   const prev = await getAll(ctx);
   cmds.push(['SET', P + 'snapshot', JSON.stringify(Object.assign({ savedAt: now() }, prev))]);
   for (const kind of KINDS) {
-    const src = data[kind];
+    let src = data[kind];
+    if (kind === 'props' && src === undefined) src = {};
     if (!src || typeof src !== 'object' || Array.isArray(src)) throw err('File sao lưu thiếu phần ' + kind + '.');
     cmds.push(['DEL', P + kind]);
     const args = ['HSET', P + kind];
@@ -191,7 +219,15 @@ async function changePin(ctx, newPin) {
   return { ok: true };
 }
 
-const API = { getAll, saveDoc, saveBills, setPayments, deleteDoc, importAll, changePin };
+async function saveMany(ctx, kind, docs) {
+  if (kind !== 'rooms' && kind !== 'tenants') throw err('Loại dữ liệu không hợp lệ: ' + kind);
+  const args = ['HSET', P + kind];
+  for (const [k, v] of Object.entries(docs || {}).slice(0, 300)) { const id = checkId(k); args.push(id, clean(kind, id, v, ctx)); }
+  if (args.length > 2) await cmd(...args);
+  return getAll(ctx);
+}
+
+const API = { getAll, saveDoc, saveMany, saveBills, setPayments, deleteDoc, importAll, changePin };
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
