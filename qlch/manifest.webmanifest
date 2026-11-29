@@ -1,6 +1,6 @@
 {
-  "name": "Quản lý Căn hộ N2 D2D",
-  "short_name": "N2 D2D",
+  "name": "Quản lý Căn hộ cho thuê",
+  "short_name": "Căn hộ",
   "start_url": "/qlch/",
   "scope": "/qlch/",
   "display": "standalone",
