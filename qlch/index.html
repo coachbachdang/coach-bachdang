@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quản lý Căn hộ N2 D2D</title>
+<title>Quản lý Căn hộ cho thuê</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#4b5a2e">
 <link rel="manifest" href="/qlch/manifest.webmanifest"><link rel="icon" href="/qlch/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/qlch/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="N2 D2D">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Căn hộ">
 <script src="/qlch/config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -157,7 +157,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <header class="top">
  <div class="wrap topin">
   <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="6" width="24" height="25" rx="2" fill="none" stroke="#f2f5e8" stroke-width="2.4"/><path d="M3 31h28" stroke="#f2f5e8" stroke-width="2.4"/><rect x="10" y="11" width="5" height="5" fill="#e3c25b"/><rect x="19" y="11" width="5" height="5" fill="#f2f5e8"/><rect x="10" y="19" width="5" height="5" fill="#f2f5e8"/><rect x="19" y="19" width="5" height="12" fill="#f2f5e8"/></svg>
-   <div><b id="bName">Căn hộ N2 D2D</b><small>Quản lý nội bộ</small></div></div>
+   <div><b id="bName">Căn hộ cho thuê</b><small>Quản lý nội bộ</small></div></div>
   <label class="per" id="propw" hidden>Cơ sở <select id="prop" aria-label="Cơ sở đang xem"></select></label>
   <label class="per">Kỳ <select id="per" aria-label="Kỳ đang xem"></select></label>
   <button id="sync" class="sync" data-act="reload" title="Tải lại dữ liệu mới nhất">Đang kết nối…</button>
@@ -173,7 +173,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <input type="file" id="rs_file" hidden>
 <div id="login" class="lg-ov" hidden><form id="lgf" class="lg-box" autocomplete="on" novalidate>
- <div><h1>Căn hộ N2 D2D</h1><p class="sub" id="lg_sub">Quản lý nội bộ · nhập mã truy cập của đội để tiếp tục.</p></div>
+ <div><h1>Căn hộ cho thuê</h1><p class="sub" id="lg_sub">Quản lý nội bộ · nhập mã truy cập của đội để tiếp tục.</p></div>
  <label class="fl" id="lg_api_w">Link máy chủ dữ liệu (kết thúc bằng /exec)<input id="lg_api" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
  <label class="fl"><span id="lg_pin_l">Mã truy cập</span><input id="lg_pin" type="password" autocomplete="current-password" required></label>
  <label class="fl" id="lg_pin2_w" hidden>Nhập lại mã truy cập<input id="lg_pin2" type="password" autocomplete="new-password"></label>
@@ -183,7 +183,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <button class="btn pri" id="lg_btn">Vào hệ thống</button></form></div>
 <script>
 {
-const DEF={name:'Căn hộ N2 D2D',dueDay:10,dueOffset:1,elecRate:3700,waterFee:70000,bottleRate:49000,warnDays:60,bank:'',billNote:'Ngày chốt số điện và thanh toán tiền phòng là 10 tây hàng tháng.'};
+const DEF={name:'Căn hộ cho thuê – Bạch Đằng',dueDay:10,dueOffset:1,elecRate:3700,waterFee:70000,bottleRate:49000,warnDays:60,bank:'',billNote:'Ngày chốt số điện và thanh toán tiền phòng là 10 tây hàng tháng.'};
 const VIEWS=['tong-quan','hoa-don','khach-thue','phong','bao-cao','cai-dat'];
 const ST={ok:'Đã thu',wait:'Chờ thu',part:'Thu thiếu',bad:'Quá hạn',none:'Chưa lập bill',empty:'Phòng trống',fix:'Đang sửa'};
 const S={props:{},prop:'all',rooms:{},tenants:{},bills:{},cfg:{...DEF},got:{},noDb:false,view:'tong-quan',period:'',dl:null,me:'',sheetUrl:'',edit:null,busy:0,

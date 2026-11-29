@@ -154,6 +154,12 @@ async function getAll(ctx) {
     cmds.push(args);
     await pipe(cmds);
   }
+  // Đổi tên hệ thống một lần (29/11/2026): "Căn hộ N2 D2D" thành tên chung khi quản lý nhiều cơ sở.
+  // Chạy sau bước tạo cơ sở ở trên để cơ sở đầu tiên vẫn mang tên "Căn hộ N2 D2D".
+  if (config.name === 'Căn hộ N2 D2D' && (await cmd('SET', P + 'mig:rename1', now(), 'NX')) === 'OK') {
+    config.name = 'Căn hộ cho thuê – Bạch Đằng';
+    await cmd('SET', P + 'config', JSON.stringify(config));
+  }
   return { config, props, rooms, tenants: parseMap(t), bills: parseMap(b), me: ctx.user, sheetUrl: '', at: now() };
 }
 async function saveDoc(ctx, kind, id, data) {
