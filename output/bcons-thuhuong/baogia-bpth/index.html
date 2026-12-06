@@ -460,8 +460,11 @@ const UV = u => u._v === undefined ? (u._v = unitView(u.code)) : u._v;
 const STATUS = { 0:["Còn trống","s0","st0"], 1:["Đã cọc","s1","st1"], 2:["Hoàn tất cọc","s2","st2"], 3:["Lock","s3","st3"], "-1":["Chưa có trong rổ hàng","sx","stx"] };
 const MAXES = [0, 2.5, 3, 3.5, 4, 5];
 const TYPE_SHORT = { st:"Studio", "1pn":"1PN", "2pn1":"2PN 1WC", "2pn2":"2PN 2WC", "3pn":"3PN", sh:"Shophouse" };
-/* Shophouse tầng 1 tháp A: chỉ PTTT 1N, 01 (chọn PTTT khác thì tính theo 01); chiết khấu thêm 4% theo thông báo CĐT, mặc định áp dụng */
+/* Shophouse tầng 1 tháp A: chỉ PTTT 1N, 01 (chọn PTTT khác thì tính theo 01). Thông báo 12/TB-ĐTTH áp dụng cả shophouse:
+   thuê lại 24 tháng (14 triệu/tháng thông thủy dưới 80 m², 15 triệu từ 80 m²) hoặc chiết khấu thêm 4%; mặc định chiết khấu 4% */
 const isSh = u => u.type === "sh";
+const csOf = u => isSh(u) ? S.csSh : S.cs;
+const rentU = u => rentOf(TYPES[u.type], u.tt);
 const ptOf = (u, pt) => isSh(u) && !SH_ORDER.includes(pt) ? "01" : pt;
 const plU = (u, pt) => planOf(ptOf(u, pt), isSh(u));
 const $ = s => document.querySelector(s);
@@ -653,7 +656,7 @@ function renderSummary(){
   if (S.vw.size) parts.push([...S.vw].map(k=>({ noi:"view nội khu", ngoai:"view ngoại khu", goc:"căn góc" })[k]).join(", "));
   if (S.sort === "top5" && S.view === "list") parts.push("top 5 rẻ nhất mỗi loại");
   const cs = (S.cs === "thue" ? " · chọn thuê lại" : S.cs === "ck4" ? (NO_CK4.includes(S.pt) ? " · CK 4% không áp dụng PTTT này" : " · đã trừ CK 4%") : "") +
-    (us.some(isSh) ? ` · shophouse theo ${SH_ORDER.includes(S.pt) ? PLANS[S.pt].short : "PTTT 01"}${S.csSh === "ck4" ? ", đã trừ CK 4% theo TB CĐT" : ""}` : "");
+    (us.some(isSh) ? ` · shophouse theo ${SH_ORDER.includes(S.pt) ? PLANS[S.pt].short : "PTTT 01"}${S.csSh === "ck4" ? ", đã trừ CK 4%" : S.csSh === "thue" ? ", chọn thuê lại" : ""}` : "");
   $("#summary").innerHTML = (HAS_ST ? `<b>${free}</b> căn trống` + (S.cust ? "" : ` / ${us.length} căn đang hiện`) : `<b>${us.length}</b> căn`) + ` · ${parts.join(" · ")} · giá theo <b>${PLANS[S.pt].short}</b>${cs}` +
     (HAS_ST ? (S.od ? `<div class="small int" style="margin-top:4px">Đang lọc: cọc quá hạn hoàn tất, có thể sắp bung. Bấm lại thanh "Hôm nay" để bỏ lọc.</div>` : "") : `<div class="small int" style="color:#8a4b12;margin-top:4px">${liveNote()}</div>`);
 }
@@ -736,7 +739,7 @@ function shareLink(u, pt, cs){
   for (const [k,v] of Object.entries(L)) if (v && v !== DEF[k]) p.set(k, v);
   if ((pt === "1N" || pt === "01") && LOAN.amt && LOAN.amtFor === u.code) p.set("vt", LOAN.amt);
   if (LOAN.bg) { p.set("vbg", "1"); if (LOAN.r2) p.set("r2", LOAN.r2); }
-  if (cs === "0" && !sh) p.delete("cs");   /* phiếu shophouse luôn ghi rõ lựa chọn chiết khấu 4% */
+  if (cs === "0" && !sh) p.delete("cs");   /* phiếu shophouse luôn ghi rõ lựa chọn chính sách 12/TB, kể cả chưa áp dụng */
   return PHIEU_URL + "?" + p.toString();
 }
 function zaloText(u, pt, cs){
@@ -747,7 +750,7 @@ function zaloText(u, pt, cs){
     sh ? `Căn ${u.code} · shophouse tầng 1 tháp A ${D.towers[u.t].name}` : `Căn ${u.code} · tòa ${D.towers[u.t].name} · tầng ${u.floor} · ${t.name}`,
     `Diện tích tim tường ${u.dt.toLocaleString("vi-VN")} m², thông thủy ${u.tt.toLocaleString("vi-VN")} m²`,
     `Phương thức: ${pl.short} · ${pl.title}`,
-    cs === "thue" && !sh ? `Chủ đầu tư thuê lại ${t.rent} triệu/tháng x 24 tháng = ${(t.rent*24).toLocaleString("vi-VN")} triệu, giá căn không đổi` : (cs === "ck4" && q.disc4 ? `Đã trừ chiết khấu thêm 4%${sh ? " theo thông báo CĐT" : ""}: ${vnd(q.disc4)}` : ""),
+    cs === "thue" ? `Chủ đầu tư thuê lại ${rentU(u)} triệu/tháng x 24 tháng = ${(rentU(u)*24).toLocaleString("vi-VN")} triệu, giá căn không đổi` : (cs === "ck4" && q.disc4 ? `Đã trừ chiết khấu thêm 4%${sh ? " (Lựa chọn 2, TB 12/TB-ĐTTH)" : ""}: ${vnd(q.disc4)}` : ""),
     "",
     `Tổng giá trị gồm VAT: ${vnd(q.T)}`,
     `Phí bảo trì 2%: ${vnd(q.fee)}`,
@@ -781,18 +784,19 @@ function drawUnit(){
     `<div><span>Tim tường</span><b>${u.dt.toLocaleString("vi-VN")} m²</b></div><div><span>Thông thủy</span><b>${u.tt.toLocaleString("vi-VN")} m²</b></div><div><span>Giá/m² tim tường, chưa VAT</span><b>${(q.N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} tr</b></div></div>`+
     (!sh && unitView(u.code) ? `<p class="small" style="margin:-4px 0 0">${unitViewTxt(u.code)}<br><span class="muted">${VIEW_NOTE}</span></p>` : "")+
     (!sh && planInfo(u.code) ? `<details class="c48"${S.planOpen ? " open" : ""} id="plD"><summary>Mặt bằng căn và vị trí trên tầng · mẫu <b>${planInfo(u.code).u.m}</b></summary>${planBlockHtml(u.code)}</details>` : "")+
+    (sh && shPlanInfo(u.code) ? `<details class="c48"${S.planOpen ? " open" : ""} id="plD"><summary>Mặt bằng, vị trí, sa bàn và hình ảnh shophouse</summary>${shPlanBlockHtml(u.code)}</details>` : "")+
     (HAS_ST && (u.coc || u.dl || u.ht) ? `<p class="small int" style="margin:-4px 0 0">${u.coc ? `Cọc ngày ${esc(u.coc)}` : ""}${u.dl ? ` · hạn hoàn tất ${esc(u.dl)}` : ""}${u.ht ? ` · đã vào tiền ${esc(u.ht)}` : ""}${u.od ? ` · <b style="color:#9b2c1f">quá hạn, có thể sắp bung</b>` : ""}</p>` : "")+
     (sh ? `<div class="note-box">Shophouse: chỉ PTTT 1N, 01; không có phương thức vay được Chủ đầu tư hỗ trợ lãi, khách tự vay ngân hàng được. Cọc đăng ký <b>50 triệu, không hoàn lại</b>, kết chuyển vào đợt 1; hoàn tất đợt 1 (5%) trong 7 ngày kể từ ngày cọc.</div>`+
-      `<div class="seg" role="group" aria-label="Chiết khấu thêm 4% shophouse" style="width:100%;display:grid;grid-template-columns:repeat(2,1fr)">`+
-      [["0","Không áp dụng"],["ck4","CK thêm 4% · TB CĐT"]].map(([v,l])=>`<button type="button" data-cssh="${v}" aria-pressed="${S.csSh===v}">${l}</button>`).join("")+`</div>`
+      `<div class="seg" role="group" aria-label="Chính sách 12/TB shophouse" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr)">`+
+      [["0","Chưa áp dụng"],["thue","Thuê lại 24 th"],["ck4","CK thêm 4%"]].map(([v,l])=>`<button type="button" data-cssh="${v}" aria-pressed="${S.csSh===v}">${l}</button>`).join("")+`</div>`
     : `<div class="seg" role="group" aria-label="Chính sách 12/TB" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr)">`+
       [["0","Chưa áp dụng"],["thue","Thuê lại 24 th"],["ck4","CK thêm 4%"]].map(([v,l])=>`<button type="button" data-cs="${v}" aria-pressed="${S.cs===v}">${l}</button>`).join("")+`</div>`)+
     `<table class="pt-t num"><thead><tr><th>Phương thức</th><th>Tổng gồm VAT</th><th>Đến HĐMB</th><th>Ngân hàng</th></tr></thead><tbody>`+
       (sh ? SH_ORDER : PLAN_ORDER).map(c=>{ const x = quoteOf(u, c, S.cs), P = planOf(c, sh); return `<tr data-pt="${c}" class="${c===pt ? "on" : ""}" tabindex="0" aria-selected="${c===pt}"><td><b>${P.short}</b><small>${P.title}</small></td><td><b>${tyS(x.T)}</b></td><td>${ty(x.toHD)}</td><td>${x.bank ? ty(x.bank) : "—"}</td></tr>`; }).join("")+
     `</tbody></table>`+
     c48Box(u)+
-    (!sh && S.cs === "thue" ? `<div class="note-box">Chủ đầu tư thuê lại <b>${t.rent} triệu/tháng × 24 tháng = ${(t.rent*24).toLocaleString("vi-VN")} triệu</b>, trong 24 tháng kể từ thông báo bàn giao. Giá căn không đổi. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.</div>` : "")+
-    (sh ? (q.disc4 ? `<div class="note-box">Đã trừ chiết khấu thêm 4% theo thông báo CĐT: <b>${vnd(q.disc4)}</b> (bảng giá ${pt === "1N" ? "01Na" : "01a"}, 4% trên đơn giá sau chiết khấu ${pl.short}).</div>` : "") :
+    (csOf(u) === "thue" ? `<div class="note-box">Chủ đầu tư thuê lại <b>${rentU(u)} triệu/tháng × 24 tháng = ${(rentU(u)*24).toLocaleString("vi-VN")} triệu</b>${sh ? ` (shophouse thông thủy ${u.tt.toLocaleString("vi-VN")} m²: dưới 80 m² là 14 triệu, từ 80 m² là 15 triệu)` : ""}, trong 24 tháng kể từ thông báo bàn giao. Giá căn không đổi. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.</div>` : "")+
+    (sh ? (q.disc4 ? `<div class="note-box">Đã trừ chiết khấu thêm 4% (Lựa chọn 2, TB 12/TB-ĐTTH): <b>${vnd(q.disc4)}</b> (bảng giá ${pt === "1N" ? "01Na" : "01a"}, 4% trên đơn giá sau chiết khấu ${pl.short}).</div>` : "") :
      S.cs === "ck4" ? `<div class="note-box">${q.disc4 ? `Đã trừ chiết khấu thêm 4%: <b>${vnd(q.disc4)}</b> (4% trên giá sau chiết khấu ${pl.short}, chưa VAT).` : `Chiết khấu thêm 4% không áp dụng cho ${pl.short} (file check giá 14/11/2026).`}</div>` : "")+
     `<div><div class="small muted" style="font-weight:600;margin-bottom:4px">Tiến độ ${pl.short} · tổng ${vnd(q.T)} + phí bảo trì ${vnd(q.fee)}</div><div class="sched num">`+
       q.rows.map((r,i)=>`<div><span>${r.n}</span><span>${r.pct}% · ${r.when}${r.fee ? `<small>gồm phí bảo trì ${vnd(r.fee)}</small>` : ""}${i===0 ? `<small>đã gồm ${ty(q.dep || DEPOSIT)} cọc đăng ký${sh ? ", không hoàn lại" : ""}</small>` : ""}</span><b>${vnd(r.net + r.vat + r.fee)}${r.src==="bank" ? `<small>ngân hàng</small>` : ""}</b></div>`).join("")+
@@ -813,7 +817,7 @@ function xlCtxU(u){
   const sh = isSh(u), pt = ptOf(u, S.dpt || S.pt), cs = sh ? S.csSh : S.cs, q = quoteOf(u, pt, cs), t = TYPES[u.type], o = loanOpts(u, pt), pi = sh ? null : planInfo(u.code);
   return { unit:{ code:u.code, tower:D.towers[u.t].name, floor:u.floor, typeName:t.name, dt:u.dt, tt:u.tt, model: pi ? pi.u.m : "" },
     pt, cs, q, lp:loanPlan(q, o), o, today:new Date().toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}), kh:"", manual:false,
-    link:shareLink(u, pt, cs), rentM:t.rent, getQ:c=>quoteOf(u, c, cs), cmpOpts:c=>({ ...loanOpts(u, c), selfLoan: c === "1N" || c === "01" }), cmpSelf:true,
+    link:shareLink(u, pt, cs), rentM:rentU(u), getQ:c=>quoteOf(u, c, cs), cmpOpts:c=>({ ...loanOpts(u, c), selfLoan: c === "1N" || c === "01" }), cmpSelf:true,
     sh, plans: c => planOf(c, sh), order: sh ? SH_ORDER : PLAN_ORDER };
 }
 
@@ -821,7 +825,7 @@ function xlCtxU(u){
 const LOAN = { r1:"11", y:"30", mt:"goc", M:"24", r0:"10,7", n0:"18", amt:"", amtFor:"", bg:false, r2:"" };
 /* Số tiền vay chỉ áp dụng cho căn đang nhập; mở căn khác thì về mức tối đa của phương thức */
 const loanAmt = u => LOAN.amt && LOAN.amtFor === u.code ? parseMoney(LOAN.amt) : NaN;
-function loanOpts(u, pt){ return { M:parseNum(LOAN.M), years:parseNum(LOAN.y), r1:parseNum(LOAN.r1), r0:parseNum(LOAN.r0), n0:parseNum(LOAN.n0), method:LOAN.mt, selfLoan: pt === "1N" || pt === "01", rent: S.cs === "thue" ? TYPES[u.type].rent * 1e6 : 0, amt: loanAmt(u), amtExact: true, addBG: LOAN.bg, r2: parseNum(LOAN.r2) }; }
+function loanOpts(u, pt){ return { M:parseNum(LOAN.M), years:parseNum(LOAN.y), r1:parseNum(LOAN.r1), r0:parseNum(LOAN.r0), n0:parseNum(LOAN.n0), method:LOAN.mt, selfLoan: pt === "1N" || pt === "01", rent: csOf(u) === "thue" ? rentU(u) * 1e6 : 0, amt: loanAmt(u), amtExact: true, addBG: LOAN.bg, r2: parseNum(LOAN.r2) }; }
 /* Căn thay thế tương tự: cùng loại, còn trống; ưu tiên giá gần, cùng trục (căn số), cùng tòa, cùng hướng và view, diện tích và tầng gần */
 function altUnits(u, pt, n = 3){
   const v0 = UV(u), T0 = quoteOf(u, pt, S.cs).T;
@@ -861,7 +865,7 @@ function altZaloText(u, pt){
   const alts = altUnits(u, pt), t = TYPES[u.type];
   const lines = [`Em gửi anh chị thêm ${alts.length} căn cùng loại ${t.name}, giá gần căn ${u.code} để anh chị tham khảo`, ""];
   for (const a of alts) lines.push(`${a.x.code} · tòa ${D.towers[a.x.t].name} · tầng ${a.x.floor} · ${a.x.dt.toLocaleString("vi-VN")} m²${a.v ? ` · hướng ${a.v.dirs.join(", ")}, view ${a.v.kinds.map(k=>VIEW_KIND[k]).join(" và ")}` : ""} · ${tyS(a.T)} tỷ`);
-  lines.push("", `Giá theo ${plU(u, pt).short}${isSh(u) && S.csSh === "ck4" ? ", đã trừ chiết khấu thêm 4% theo thông báo CĐT" : ""}, tổng gồm VAT, theo bảng giá hiện hành`, "Căn còn trống hay không em xác nhận lại khi anh chị chọn");
+  lines.push("", `Giá theo ${plU(u, pt).short}${isSh(u) && S.csSh === "ck4" ? ", đã trừ chiết khấu thêm 4% (TB 12/TB-ĐTTH)" : isSh(u) && S.csSh === "thue" ? `, chọn Chủ đầu tư thuê lại ${rentU(u)} triệu/tháng x 24 tháng` : ""}, tổng gồm VAT, theo bảng giá hiện hành`, "Căn còn trống hay không em xác nhận lại khi anh chị chọn");
   return lines.join("\n");
 }
 /* Chênh lệch đến tháng 48 tách hai phần, không hiện tổng chi phí tiền tỷ: giá + phí bảo trì, và tiền lãi (cùng mốc tháng 48) */
@@ -937,13 +941,13 @@ function renderCompare(){
     row("③ Tự có trước bàn giao<br><small>gồm ①, không tính ②</small>", u=>ty(quoteOf(u).selfBefore + quoteOf(u).bank - loanOf(u)), u=>quoteOf(u).selfBefore + quoteOf(u).bank - loanOf(u))+
     row("④ Đóng khi bàn giao<br><small>25% + phí bảo trì 2%</small>", u=>ty(quoteOf(u).atBG), u=>quoteOf(u).atBG)+
     row("⑤ Đóng khi nhận sổ 5%", u=>ty(quoteOf(u).atGCN))+
-    (S.cs === "thue" ? row("Thuê lại 24 tháng", u=>`${(TYPES[u.type].rent*24).toLocaleString("vi-VN")} triệu`) : "")+
+    (us.some(u=>csOf(u) === "thue") ? row("Thuê lại 24 tháng", u=>csOf(u) === "thue" ? `${(rentU(u)*24).toLocaleString("vi-VN")} triệu` : "—") : "")+
     row("Lãi khách trả đến tháng 48<br><small>cùng vay 50%</small>", u=>ty(k48(u).iH), u=>k48(u).iH)+
     (us.length > 1 ? (()=>{ const bu = us.reduce((a, b)=>k48(b).total < k48(a).total ? b : a), kb = k48(bu), qb = quoteOf(bu);
       return row("Tốn hơn căn tiết kiệm nhất<br><small>đến tháng 48</small>", u=>{ const k = k48(u), d = k.total - kb.total;
         return d < 0.5 ? "<b>Tiết kiệm nhất</b>" : `+${ty(d)}<br><small>${diffTxt(quoteOf(u), k, qb, kb)}</small>`; }); })() : "")+
     `</tbody></table></div>`+
-    (us.some(isSh) ? `<p class="small muted" style="margin:6px 2px 0">Shophouse chỉ có PTTT 1N, 01${SH_ORDER.includes(S.pt) ? "" : `; phần theo ${PLANS[S.pt].short} của shophouse tính theo PTTT 01`}${S.csSh === "ck4" ? "; đã trừ chiết khấu thêm 4% theo thông báo CĐT" : ""}; tự vay ngân hàng, không có hỗ trợ lãi của CĐT.</p>` : "")+
+    (us.some(isSh) ? `<p class="small muted" style="margin:6px 2px 0">Shophouse chỉ có PTTT 1N, 01${SH_ORDER.includes(S.pt) ? "" : `; phần theo ${PLANS[S.pt].short} của shophouse tính theo PTTT 01`}${S.csSh === "ck4" ? "; đã trừ chiết khấu thêm 4% (TB 12/TB-ĐTTH)" : S.csSh === "thue" ? "; chọn Chủ đầu tư thuê lại 24 tháng" : ""}; tự vay ngân hàng, không có hỗ trợ lãi của CĐT.</p>` : "")+
     `<p class="small muted" style="margin:6px 2px 0">Dấu ✓: con số thấp nhất trong hàng. Đơn giá tính trên diện tích tim tường theo bảng giá, chưa VAT; sổ hồng ghi diện tích thông thủy. ③ là tổng tiền khách tự bỏ ra từ lúc ký đến trước bàn giao; ③ + ② + ④ + ⑤ = giá gồm VAT + phí bảo trì. Dòng lãi và dòng tốn hơn cùng tính đến tháng 48 sau ký HĐMB, cùng vay 50%, giả định lãi theo ô Kế hoạch vay trong chi tiết căn; tốn hơn = chênh giá và phí bảo trì + chênh lãi so với căn tiết kiệm nhất.</p>`+
     `<div class="cmp-acts" style="margin-top:10px"><button class="btn btn-primary" type="button" id="cmpZalo">Chép tin Zalo so sánh</button><button class="btn btn-ghost" type="button" id="cmpClear">Xóa hết</button></div>`;
 }
@@ -955,7 +959,7 @@ function cmpZaloText(){
   for (const u of us) {
     const q = quoteOf(u);
     out.push(`${u.code} · ${TYPES[u.type].name} · tầng ${u.floor} · ${u.dt.toLocaleString("vi-VN")} m² tim tường (${u.tt.toLocaleString("vi-VN")} m² thông thủy)`);
-    if (isSh(u)) out.push(`Shophouse giá theo ${plU(u, S.pt).short}${S.csSh === "ck4" && q.disc4 ? ", đã trừ chiết khấu thêm 4% theo thông báo CĐT" : ""}`);
+    if (isSh(u)) out.push(`Shophouse giá theo ${plU(u, S.pt).short}${S.csSh === "ck4" && q.disc4 ? ", đã trừ chiết khấu thêm 4% (TB 12/TB-ĐTTH)" : S.csSh === "thue" ? `, chọn Chủ đầu tư thuê lại ${rentU(u)} triệu/tháng x 24 tháng` : ""}`);
     const self = S.pt === "1N" || S.pt === "01" || isSh(u), loan = self ? selfLoanMax(q) : q.bank;
     out.push(`Đơn giá ${(q.N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} triệu/m² tim tường, chưa VAT`);
     out.push(`Giá gồm VAT ${vnd(q.T)}`);
