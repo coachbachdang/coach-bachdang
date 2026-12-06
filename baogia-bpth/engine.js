@@ -1,6 +1,8 @@
 /* Bcons Central Park: dữ liệu chính sách và hàm tính báo giá dùng chung cho /baogia-bpth và /baogia-bpth/phieu */
 /* ---------- DỮ LIỆU (bảng giá áp dụng từ 07/11/2026; TB 11/TB-ĐTTH; TB 12/TB-ĐTTH) ---------- */
-const VAT_RATE = 0.10, FEE_RATE = 0.02, CK4 = 0.04, MGMT_FEE = 11000, DEPOSIT = 30000000, CAP_RATE = 6.9;
+const VAT_RATE = 0.10, FEE_RATE = 0.02, CK4 = 0.04, MGMT_FEE = 11000, DEPOSIT = 30000000, DEPOSIT_SH = 50000000, CAP_RATE = 6.9;
+/* Cọc đăng ký: căn hộ 30 triệu; shophouse 50 triệu, không hoàn lại, hoàn tất đợt 1 (5%) trong 7 ngày kể từ ngày cọc */
+function depositOf(sh){ return sh ? DEPOSIT_SH : DEPOSIT; }
 
 const TYPES = {
   st:   { name:"Studio",    rent:12, area:[37.6,40.5],  r:{"1N":[1.99,2.54],"01":[2.08,2.66],"04":[2.21,2.84],"02":[2.27,2.91]} },
@@ -62,18 +64,19 @@ const PLAN_ORDER = ["1N","01","03","04","05","02"];
 /* Shophouse: lịch đóng và chính sách theo bảng giá SH tháp A. 1N: đợt 50% trong 15 ngày sau ký HĐMB (căn hộ là 20 ngày).
    Chiết khấu thêm 4% (bảng giá 01a, 01Na) dùng lựa chọn "ck4", tính đúng như căn hộ: 4% trên đơn giá sau chiết khấu PTTT */
 const T_BG_SH = "Thông báo thanh toán bàn giao, theo thông báo của CĐT";
+const T_TT_SH = "Ký Thỏa thuận đăng ký, trong 7 ngày kể từ ngày cọc đăng ký";
 const SH_PLANS = {
   "1N": { ...PLANS["1N"], discNote:"trên đơn giá gốc chưa VAT",
-    steps:[[5,T_TT,"self"],[15,T_HD,"self"],[50,"Trong 15 ngày kể từ ngày ký HĐMB","self",0],[25,T_BG_SH,"self"],[5,T_GCN,"self"]],
+    steps:[[5,T_TT_SH,"self"],[15,T_HD,"self"],[50,"Trong 15 ngày kể từ ngày ký HĐMB","self",0],[25,T_BG_SH,"self"],[5,T_GCN,"self"]],
     loan:"Không có hỗ trợ lãi của CĐT; được tự vay ngân hàng",
     policy:["Theo bảng giá shophouse tháp A (PTTT 01N): đợt 3 là 50% giá trị gồm VAT, thanh toán trong 15 ngày kể từ ngày ký HĐMB.",
-            "Chiết khấu 12,5% trên đơn giá gốc chưa VAT. Chọn chiết khấu thêm 4% thì tính theo bảng giá 01Na, 4% trên đơn giá sau chiết khấu PTTT; điều kiện áp dụng theo thông báo của CĐT.",
+            "Chiết khấu 12,5% trên đơn giá gốc chưa VAT. Khách được chiết khấu thêm 4% theo thông báo của CĐT, tính theo bảng giá 01Na: 4% trên đơn giá sau chiết khấu PTTT.",
             "Shophouse không có phương thức vay được Chủ đầu tư hỗ trợ lãi. Khoản 50% có thể tự vay ngân hàng theo chính sách riêng của ngân hàng; khách tự làm việc với ngân hàng."] },
   "01": { ...PLANS["01"], discNote:"trên đơn giá gốc chưa VAT",
-    steps: PLANS["01"].steps.map((x,i,a)=> i === a.length - 2 ? [25,T_BG_SH,"self"] : x),
+    steps: PLANS["01"].steps.map((x,i,a)=> i === 0 ? [5,T_TT_SH,"self"] : i === a.length - 2 ? [25,T_BG_SH,"self"] : x),
     loan:"Không có hỗ trợ lãi của CĐT; được tự vay ngân hàng",
     policy:["Theo bảng giá shophouse tháp A (PTTT 01): 12 đợt, đến đợt bàn giao khách đóng đủ lũy tiến 95% giá trị, 100% VAT và 100% phí bảo trì.",
-            "Chiết khấu 8,5% trên đơn giá gốc chưa VAT. Chọn chiết khấu thêm 4% thì tính theo bảng giá 01a, 4% trên đơn giá sau chiết khấu PTTT; điều kiện áp dụng theo thông báo của CĐT.",
+            "Chiết khấu 8,5% trên đơn giá gốc chưa VAT. Khách được chiết khấu thêm 4% theo thông báo của CĐT, tính theo bảng giá 01a: 4% trên đơn giá sau chiết khấu PTTT.",
             "Có thể tự vay ngân hàng cho các đợt 3–10 (tổng 50% giá trị gồm VAT), ngân hàng giải ngân dần theo tiến độ, theo chính sách riêng của ngân hàng. Chủ đầu tư không hỗ trợ lãi."] }
 };
 const SH_ORDER = ["1N","01"];
@@ -126,7 +129,7 @@ function computeQuote(b02, code, cs, unit, sh){
   });
   const sum = (fn)=>rows.filter(fn).reduce((a,r)=>a+r.pay,0);
   return {
-    code, sh, b02, n02:Math.round(n02), discPlan:Math.round(n02 - netPlan), disc4:Math.round(disc4), N, V, T, fee, rows,
+    code, sh, dep: depositOf(sh), b02, n02:Math.round(n02), discPlan:Math.round(n02 - netPlan), disc4:Math.round(disc4), N, V, T, fee, rows,
     toHD: rows[0].pay + rows[1].pay,
     bank: sum(r=>r.src==="bank"),
     bankPct: rows.filter(r=>r.src==="bank").reduce((a,r)=>a+r.pct,0),
@@ -177,15 +180,16 @@ function ty(v, d=2){
 function nextSteps(q, code, hasLoan){
   const unitTxt = code ? `Căn ${code}` : "Căn anh chị chọn";
   const r0 = q.rows[0], r1 = q.rows[1];
+  const sh = !!q.sh, dep = q.dep || depositOf(sh), depTy = ty(dep);
   return {
-    title: `Bước tiếp theo để sở hữu ${code ? "căn " + code : "căn hộ"}`,
-    inspire: `Một quyết định lớn trở nên nhẹ nhàng khi anh chị nhìn rõ từng con số. ${unitTxt} cần ${ty(q.toHD)} đến lúc ký HĐMB, phần còn lại đã chia theo tiến độ${hasLoan ? " và kế hoạch vay" : ""} trong phiếu này. Mỗi mã căn chỉ có một, căn đã có người cọc thì không còn để chọn. Khi thấy phù hợp với gia đình mình, anh chị bắt đầu bằng khoản cọc đăng ký 30 triệu cho đúng căn đã chọn.`,
+    title: `Bước tiếp theo để sở hữu ${code ? "căn " + code : sh ? "shophouse" : "căn hộ"}`,
+    inspire: `Một quyết định lớn trở nên nhẹ nhàng khi anh chị nhìn rõ từng con số. ${unitTxt} cần ${ty(q.toHD)} đến lúc ký HĐMB, phần còn lại đã chia theo tiến độ${hasLoan ? " và kế hoạch vay" : ""} trong phiếu này. Mỗi mã căn chỉ có một, căn đã có người cọc thì không còn để chọn. Khi thấy phù hợp với gia đình mình, anh chị bắt đầu bằng khoản cọc đăng ký ${depTy} cho đúng căn đã chọn.${sh ? " Cọc đăng ký shophouse không hoàn lại, nên anh chị cân nhắc kỹ trước khi chuyển." : ""}`,
     steps: [
-      ["Cọc đăng ký 30.000.000 đ", `cho đúng mã căn${code ? " " + code : ""}. Chuyển khoản vào tài khoản công ty Bcons Homes (đơn vị phân phối) theo thông tin Bạch Đằng gửi trực tiếp, không chuyển vào tài khoản cá nhân. Khoản này được kết chuyển vào đợt 1.`],
-      ["Ký Thỏa thuận đăng ký", `đóng đủ đợt 1: ${vnd(r0.pay)} (5% giá chưa VAT, đã gồm 30 triệu cọc đăng ký). Người đứng tên mang theo căn cước công dân.`],
+      [`Cọc đăng ký ${vnd(dep)}${sh ? ", không hoàn lại" : ""}`, `cho đúng mã căn${code ? " " + code : ""}. Chuyển khoản vào tài khoản công ty Bcons Homes (đơn vị phân phối) theo thông tin Bạch Đằng gửi trực tiếp, không chuyển vào tài khoản cá nhân. Khoản này ${sh ? "không hoàn lại và " : ""}được kết chuyển vào đợt 1.`],
+      [sh ? "Ký Thỏa thuận đăng ký trong 7 ngày" : "Ký Thỏa thuận đăng ký", `${sh ? "kể từ ngày cọc, " : ""}đóng đủ đợt 1: ${vnd(r0.pay)} (5% giá chưa VAT, đã gồm ${depTy} cọc đăng ký). Người đứng tên mang theo căn cước công dân.`],
       ["Ký Hợp đồng mua bán", `theo thông báo của Chủ đầu tư, khi dự án xong móng và có văn bản đủ điều kiện bán; đóng đợt 2: ${vnd(r1.pay)}.${hasLoan ? " Hồ sơ vay làm theo yêu cầu của ngân hàng, Bạch Đằng hỗ trợ kết nối." : ""}`]
     ],
-    note: "Trước khi chuyển tiền, Bạch Đằng gửi văn bản Thỏa thuận để anh chị đọc kỹ, gồm điều kiện hoàn hoặc không hoàn từng khoản.",
+    note: sh ? `Cọc đăng ký shophouse ${depTy} không hoàn lại; đợt 1 (5%, đã gồm khoản cọc) hoàn tất trong 7 ngày kể từ ngày cọc. Trước khi chuyển tiền, Bạch Đằng gửi văn bản Thỏa thuận để anh chị đọc kỹ.` : "Trước khi chuyển tiền, Bạch Đằng gửi văn bản Thỏa thuận để anh chị đọc kỹ, gồm điều kiện hoàn hoặc không hoàn từng khoản.",
     sign: "Bcons Central Park · Vị thế trung tâm - Nâng tầm đẳng cấp"
   };
 }
@@ -392,4 +396,4 @@ function loanBrief(p){
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { SH_PLANS, SH_ORDER, planOf, nextSteps, cumTxt, costTo, loanPlan, loanHtml, loanBrief, loanNotes, selfLoanMax, SELF_ROWS, computeQuote, estimateInterest, parseMoney, parseUnit, PLANS, PLAN_ORDER, TYPES, TOWERS, THEO_DISC, NO_CK4, vnd, ty, pctTxt, esc, parseNum, DEPOSIT, MGMT_FEE };
+if (typeof module !== "undefined") module.exports = { SH_PLANS, SH_ORDER, planOf, nextSteps, cumTxt, costTo, loanPlan, loanHtml, loanBrief, loanNotes, selfLoanMax, SELF_ROWS, computeQuote, estimateInterest, parseMoney, parseUnit, PLANS, PLAN_ORDER, TYPES, TOWERS, THEO_DISC, NO_CK4, vnd, ty, pctTxt, esc, parseNum, DEPOSIT, DEPOSIT_SH, depositOf, MGMT_FEE };

@@ -189,9 +189,10 @@ function xlCashflow(ctx){
     else if (i === iBG && lp && lp.ext) bank = lp.ext;
     else if (lp && SELF_ROWS[q.code] && SELF_ROWS[q.code].includes(i)) bank = trBy.get(Math.round(r.month || 0)) || 0;
     const base = `Đợt ${r.n} · ${r.pct}% · ${r.when}`;
-    if (i === 0 && r.pay > DEPOSIT) {
-      ev.push({ i, m, label:"Cọc đăng ký khi chọn căn (kết chuyển vào đợt 1)", self:DEPOSIT, bank:0, dep:true });
-      ev.push({ i, m, label:`${base} (phần còn lại sau cọc đăng ký)`, self:r.pay - DEPOSIT, bank:0 });
+    const DEP = q.dep || DEPOSIT;
+    if (i === 0 && r.pay > DEP) {
+      ev.push({ i, m, label:`Cọc đăng ký khi chọn căn${q.sh ? ", không hoàn lại" : ""} (kết chuyển vào đợt 1)`, self:DEP, bank:0, dep:true });
+      ev.push({ i, m, label:`${base} (phần còn lại sau cọc đăng ký)`, self:r.pay - DEP, bank:0 });
       return;
     }
     let label = base;
@@ -226,7 +227,7 @@ function xlHead(ctx){
   const u = ctx.unit, pl = xlP(ctx, ctx.pt);
   const unitTxt = (u.code ? `Căn ${u.code} · tháp ${u.tower} · tầng ${u.floor}` : "Căn theo mã căn") + ` · ${u.typeName}` +
     (u.dt ? ` · ${u.dt.toLocaleString("vi-VN")} m² tim tường` : "") + (u.tt ? ` (${u.tt.toLocaleString("vi-VN")} m² thông thủy)` : "");
-  const csTxt = ctx.cs === "thue" ? `Chính sách 12/TB-ĐTTH: Chủ đầu tư thuê lại ${ctx.rentM} triệu/tháng × 24 tháng` : ctx.cs === "ck4" ? (ctx.q.disc4 ? (ctx.sh ? `Chiết khấu thêm 4% theo bảng giá shophouse ${ctx.pt === "1N" ? "01Na" : "01a"}` : "Chính sách 12/TB-ĐTTH: chiết khấu thêm 4%") : `Chiết khấu thêm 4% không áp dụng cho ${pl.short}`) : "";
+  const csTxt = ctx.cs === "thue" ? `Chính sách 12/TB-ĐTTH: Chủ đầu tư thuê lại ${ctx.rentM} triệu/tháng × 24 tháng` : ctx.cs === "ck4" ? (ctx.q.disc4 ? (ctx.sh ? `Chiết khấu thêm 4% theo thông báo CĐT (bảng giá shophouse ${ctx.pt === "1N" ? "01Na" : "01a"})` : "Chính sách 12/TB-ĐTTH: chiết khấu thêm 4%") : `Chiết khấu thêm 4% không áp dụng cho ${pl.short}`) : "";
   return { unitTxt, csTxt, planTxt:`${pl.short} · ${pl.title}`, dateTxt:`Lập ngày ${ctx.today}${ctx.kh ? ` · gửi ${ctx.kh}` : ""} · Bạch Đằng, chuyên viên tư vấn · 0784 313 668` };
 }
 
@@ -249,7 +250,7 @@ function xlNotes(ctx){
   const n = [];
   if (ctx.manual) n.push("Lưu ý: giá tính theo số nhập tay, chưa phải giá riêng của căn. Giá đúng căn theo báo giá mã căn.");
   n.push(`Tháng tính từ ngày ký HĐMB. Ngày ký HĐMB chưa có thông báo nên số tháng là giả định; bảng giả định bàn giao ở tháng ${M} sau ký HĐMB. Bàn giao dự kiến Quý II/2029, mốc ràng buộc theo HĐMB.`);
-  n.push("Hiện ký Thỏa thuận đăng ký. HĐMB ký theo thông báo của Chủ đầu tư khi xong móng và có văn bản đủ điều kiện bán. Khoản 30 triệu cọc đăng ký được kết chuyển vào đợt 1.");
+  n.push(`Hiện ký Thỏa thuận đăng ký. HĐMB ký theo thông báo của Chủ đầu tư khi xong móng và có văn bản đủ điều kiện bán. ${ctx.sh ? "Khoản 50 triệu cọc đăng ký shophouse không hoàn lại, được kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc." : "Khoản 30 triệu cọc đăng ký được kết chuyển vào đợt 1."}`);
   n.push("Tỷ lệ từng đợt tính trên giá chưa VAT; VAT 10% tạm tính cộng theo đợt như báo giá chính thức. Phí bảo trì 2% đóng ở đợt bàn giao, không nằm trong khoản vay.");
   if (lp) {
     n.push("Lãi suất sau ưu đãi là giả định để minh họa, lãi thực tế theo ngân hàng tại thời điểm đó. Ân hạn gốc đến bàn giao " + (lp.code === "02" || lp.code === "05" ? "theo chính sách Chủ đầu tư." : "là giả định, theo ngân hàng duyệt.") + " Khách có thể trả bớt nợ trước hạn theo điều kiện của ngân hàng.");
@@ -350,7 +351,7 @@ function xlSummarySheet(ctx, where){
 
   sh.sec("5. ĐIỀU CẦN BIẾT TRƯỚC KHI XUỐNG TIỀN");
   [ "Hiện ký Thỏa thuận đăng ký. Hợp đồng mua bán ký theo thông báo của Chủ đầu tư khi xong móng và có văn bản đủ điều kiện bán; hiện chưa có văn bản này.",
-    "Cọc đăng ký 30 triệu kết chuyển vào đợt 1. Điều kiện hoàn hoặc không hoàn từng khoản theo văn bản anh chị ký; Bạch Đằng gửi văn bản để đọc trước khi chuyển tiền.",
+    ctx.sh ? "Cọc đăng ký shophouse 50 triệu không hoàn lại, kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc. Bạch Đằng gửi văn bản Thỏa thuận để đọc trước khi chuyển tiền." : "Cọc đăng ký 30 triệu kết chuyển vào đợt 1. Điều kiện hoàn hoặc không hoàn từng khoản theo văn bản anh chị ký; Bạch Đằng gửi văn bản để đọc trước khi chuyển tiền.",
     lp ? `Lãi sau ưu đãi theo ngân hàng tại thời điểm đó; bảng dùng ${xlPct(lp.r1)}/năm làm giả định. Ngày ký HĐMB chưa có thông báo nên tháng tính từ ký HĐMB, giả định bàn giao ở tháng ${M}; bàn giao dự kiến Quý II/2029.` : `Ngày ký HĐMB chưa có thông báo nên tháng tính từ ký HĐMB, giả định bàn giao ở tháng ${M}; bàn giao dự kiến Quý II/2029, mốc ràng buộc theo HĐMB.`,
     `Ngoài giá căn: phí quản lý${u.dt ? ` khoảng ${vnd(u.dt * MGMT_FEE)}/tháng chưa VAT` : " 11.000 đ/m²/tháng chưa VAT"}, lệ phí trước bạ và phí cấp sổ khi làm Giấy chứng nhận, bảo hiểm cháy nổ bắt buộc.`,
     "Giá trị ràng buộc theo báo giá mã căn của Chủ đầu tư và HĐMB. Bảng tham khảo do Bạch Đằng, chuyên viên tư vấn Bcons Central Park lập, liên hệ 0784 313 668."
@@ -480,7 +481,7 @@ function xlOverviewBook(ctx){
   const f0 = hr + 1;
   q.rows.forEach((r, i)=>{
     const R = sh.rows.length + 1;
-    const when = r.when + (i === 0 ? " (đã gồm 30.000.000 đ cọc đăng ký)" : i === 1 ? " (gồm VAT của đợt 1 và đợt 2)" : i === iBG ? " (gồm VAT đợt bàn giao và đợt nhận sổ)" : i === q.rows.length - 1 ? " (không VAT)" : "");
+    const when = r.when + (i === 0 ? ` (đã gồm ${vnd(q.dep || DEPOSIT)} cọc đăng ký${q.sh ? ", không hoàn lại" : ""})` : i === 1 ? " (gồm VAT của đợt 1 và đợt 2)" : i === iBG ? " (gồm VAT đợt bàn giao và đợt nhận sổ)" : i === q.rows.length - 1 ? " (không VAT)" : "");
     const src = r.src === "bank" ? "Ngân hàng" : self.includes(i) ? "Tự có hoặc tự vay" : "Tự có";
     const hl = i === iBG;
     sh.add([{ v:r.n, s:hl ? "hlC" : "c" }, { v:when, s:hl ? "hl" : "txt" }, { v:r.pct / 100, s:hl ? "hlP" : "pct" }, { v:r.net, s:hl ? "hlM" : "m" }, { v:r.vat, s:hl ? "hlM" : "m" }, { v:r.fee, s:hl ? "hlM" : "m" },
