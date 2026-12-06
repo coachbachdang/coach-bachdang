@@ -9,6 +9,8 @@ Khách để lại thông tin trên trang nhân bản vẫn về cùng Google Sh
 SAU MỖI LẦN SỬA BPTH/index.html, baogia-bpth/index.html, baogia-bpth/phieu/index.html: chạy lại
   python3 -I tools/tv_clone.py
 rồi commit cả thư mục output/<slug>/ trong cùng lần sửa.
+Thêm người tư vấn mới: thêm dòng !output/<slug> vào .vercelignore (thư mục output bị bỏ qua khi dựng trang)
+và chuyển hướng /output/<slug>/ trong vercel.json gốc về tên miền riêng.
 """
 import json, os, re, sys
 

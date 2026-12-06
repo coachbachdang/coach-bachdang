@@ -1,6 +1,8 @@
 .claude
 .codex
-output
+# Thư mục output không đưa lên hoangbachdang.com, trừ trang nhân bản của người tư vấn (dự án Vercel riêng, Root Directory = output/<slug>)
+output/*
+!output/bcons-thuhuong
 *.docx
 apps-script.gs
 tools
