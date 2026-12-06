@@ -7,7 +7,10 @@ const TYPES = {
   "1pn":{ name:"1PN · 1WC", rent:12, area:[42.95,42.95],r:{"1N":[2.17,2.70],"01":[2.27,2.82],"04":[2.42,3.01],"02":[2.48,3.08]} },
   "2pn1":{ name:"2PN · 1WC",rent:14, area:[50.5,53.4],  r:{"1N":[2.78,3.42],"01":[2.91,3.57],"04":[3.10,3.81],"02":[3.18,3.90]} },
   "2pn2":{ name:"2PN · 2WC",rent:14, area:[53.5,73.2],  r:{"1N":[2.95,4.74],"01":[3.09,4.96],"04":[3.29,5.29],"02":[3.37,5.42]} },
-  "3pn":{ name:"3PN · 2WC", rent:15, area:[87.1,88.5],  r:{"1N":[5.07,5.87],"01":[5.30,6.13],"04":[5.65,6.54],"02":[5.79,6.70]} }
+  "3pn":{ name:"3PN · 2WC", rent:15, area:[87.1,88.5],  r:{"1N":[5.07,5.87],"01":[5.30,6.13],"04":[5.65,6.54],"02":[5.79,6.70]} },
+  /* Shophouse tầng 1 tháp A (bảng giá SH tháp A ban hành sàn): chỉ có PTTT 01, 01a, 01N, 01Na, không có PTTT vay CĐT hỗ trợ.
+     r["02"] là giá gốc gồm VAT (đơn giá gốc × thông thủy), chỉ dùng để quy đổi, không phải phương thức mua được */
+  sh:   { name:"Shophouse", rent:0, sh:true, area:[52.57,86.58], r:{"1N":[3.74,7.26],"01":[3.91,7.59],"02":[4.27,8.30]} }
 };
 const TOWERS = { A:["Orchid",true], B:["Bamboo",true], C:["Lotus",false], D:["Palm",false], E:["Tamarind",true] };
 
@@ -55,13 +58,35 @@ const PLANS = {
             "Chỉ áp dụng khách cá nhân."] }
 };
 const PLAN_ORDER = ["1N","01","03","04","05","02"];
+
+/* Shophouse: lịch đóng và chính sách theo bảng giá SH tháp A. 1N: đợt 50% trong 15 ngày sau ký HĐMB (căn hộ là 20 ngày).
+   Chiết khấu thêm 4% (bảng giá 01a, 01Na) dùng lựa chọn "ck4", tính đúng như căn hộ: 4% trên đơn giá sau chiết khấu PTTT */
+const T_BG_SH = "Thông báo thanh toán bàn giao, theo thông báo của CĐT";
+const SH_PLANS = {
+  "1N": { ...PLANS["1N"], discNote:"trên đơn giá gốc chưa VAT",
+    steps:[[5,T_TT,"self"],[15,T_HD,"self"],[50,"Trong 15 ngày kể từ ngày ký HĐMB","self",0],[25,T_BG_SH,"self"],[5,T_GCN,"self"]],
+    loan:"Không có hỗ trợ lãi của CĐT; được tự vay ngân hàng",
+    policy:["Theo bảng giá shophouse tháp A (PTTT 01N): đợt 3 là 50% giá trị gồm VAT, thanh toán trong 15 ngày kể từ ngày ký HĐMB.",
+            "Chiết khấu 12,5% trên đơn giá gốc chưa VAT. Chọn chiết khấu thêm 4% thì tính theo bảng giá 01Na, 4% trên đơn giá sau chiết khấu PTTT; điều kiện áp dụng theo thông báo của CĐT.",
+            "Shophouse không có phương thức vay được Chủ đầu tư hỗ trợ lãi. Khoản 50% có thể tự vay ngân hàng theo chính sách riêng của ngân hàng; khách tự làm việc với ngân hàng."] },
+  "01": { ...PLANS["01"], discNote:"trên đơn giá gốc chưa VAT",
+    steps: PLANS["01"].steps.map((x,i,a)=> i === a.length - 2 ? [25,T_BG_SH,"self"] : x),
+    loan:"Không có hỗ trợ lãi của CĐT; được tự vay ngân hàng",
+    policy:["Theo bảng giá shophouse tháp A (PTTT 01): 12 đợt, đến đợt bàn giao khách đóng đủ lũy tiến 95% giá trị, 100% VAT và 100% phí bảo trì.",
+            "Chiết khấu 8,5% trên đơn giá gốc chưa VAT. Chọn chiết khấu thêm 4% thì tính theo bảng giá 01a, 4% trên đơn giá sau chiết khấu PTTT; điều kiện áp dụng theo thông báo của CĐT.",
+            "Có thể tự vay ngân hàng cho các đợt 3–10 (tổng 50% giá trị gồm VAT), ngân hàng giải ngân dần theo tiến độ, theo chính sách riêng của ngân hàng. Chủ đầu tư không hỗ trợ lãi."] }
+};
+const SH_ORDER = ["1N","01"];
+/* Chọn chính sách theo loại sản phẩm: shophouse dùng SH_PLANS, căn hộ dùng PLANS */
+function planOf(code, sh){ return (sh && SH_PLANS[code]) || PLANS[code]; }
 const NO_CK4 = ["02","03"];
 const THEO_DISC = { "02":0, "1N":.125, "01":.085, "04":.0245 };
 
 /* ---------- HÀM TÍNH THUẦN ---------- */
 /* b02: tổng giá PTTT 02 đã gồm VAT (đồng). cs: "0" | "thue" | "ck4". Trả về giá trị từng phần và từng đợt, làm tròn đến đồng, tổng khớp tuyệt đối. */
-function computeQuote(b02, code, cs, unit){
-  const pl = PLANS[code];
+function computeQuote(b02, code, cs, unit, sh){
+  sh = !!(sh || (unit && unit.sh));
+  const pl = planOf(code, sh);
   const use4 = cs === "ck4" && !NO_CK4.includes(code);
   let n02, netPlan, disc4;
   if (unit && unit.dg && unit.tt) {
@@ -70,7 +95,8 @@ function computeQuote(b02, code, cs, unit){
     n02 = Math.round(unit.dg * unit.tt);
     const dgP = Math.round(unit.dg * (1 - pl.disc));
     netPlan = pl.disc ? Math.round(dgP * unit.tt) : n02;
-    disc4 = use4 ? Math.round(Math.round(dgP * CK4) * unit.tt) : 0;
+    /* Shophouse (bảng giá 01a, 01Na): đơn giá sau chính sách = đơn giá sau CK PTTT × 96%, làm tròn, rồi nhân thông thủy */
+    disc4 = !use4 ? 0 : sh ? netPlan - Math.round(Math.round(dgP * (1 - CK4)) * unit.tt) : Math.round(Math.round(dgP * CK4) * unit.tt);
     b02 = n02 + Math.round(n02 * VAT_RATE);
   } else {
     n02 = b02 / (1 + VAT_RATE);
@@ -100,7 +126,7 @@ function computeQuote(b02, code, cs, unit){
   });
   const sum = (fn)=>rows.filter(fn).reduce((a,r)=>a+r.pay,0);
   return {
-    code, b02, n02:Math.round(n02), discPlan:Math.round(n02 - netPlan), disc4:Math.round(disc4), N, V, T, fee, rows,
+    code, sh, b02, n02:Math.round(n02), discPlan:Math.round(n02 - netPlan), disc4:Math.round(disc4), N, V, T, fee, rows,
     toHD: rows[0].pay + rows[1].pay,
     bank: sum(r=>r.src==="bank"),
     bankPct: rows.filter(r=>r.src==="bank").reduce((a,r)=>a+r.pct,0),
@@ -281,7 +307,7 @@ function loanPlan(q, o){
     if (!Y) Y = years_[y - 1] = { y, int:0, prin:0, pay:0, rent:0, n:0, end:0 };
     Y.int += m.interest; Y.prin += m.principal; Y.pay += m.pay; Y.rent += m.rent; Y.n++; Y.end = m.bal - m.principal;
   }
-  return { code, tr, L, full, base:want, short:full - want, ext, extOver: over > 0, bgPay, M, years, N, r0:r0*100, r1:r1*100, r2:r2*100, n0, capEnd, method:o.method === "deu" ? "deu" : o.method === "bac" ? "bac" : "goc", months, segs, years_,
+  return { code, sh: !!q.sh, tr, L, full, base:want, short:full - want, ext, extOver: over > 0, bgPay, M, years, N, r0:r0*100, r1:r1*100, r2:r2*100, n0, capEnd, method:o.method === "deu" ? "deu" : o.method === "bac" ? "bac" : "goc", months, segs, years_,
     totalInt: months.reduce((a,m)=>a + m.interest, 0), totalRent: months.reduce((a,m)=>a + m.rent, 0), over24: (code === "02" || code === "05") && M > 24 };
 }
 
@@ -328,7 +354,7 @@ function loanNotes(p){
   const out = [];
   if (p.code === "01" && p.base) out.push(`Khách tự vay cho các đợt 3–10 của PTTT 01: ngân hàng giải ngân dần theo từng đợt (tháng 2, 4, 6, 8, 10, 12, 14, 18 sau HĐMB), lãi tính trên số đã giải ngân nên dư nợ và tiền lãi tăng dần đến khi đủ ${vnd(p.base)}. Ưu đãi ngân hàng tính từ lần giải ngân đầu.`);
   const head = p.base ? `Khách vay ${vnd(p.base)}, ít hơn khoản 50% (${vnd(p.full)}).` : "Khách không vay khoản này.";
-  if (p.short > 0.5) out.push(`${head} Phần còn lại ${vnd(p.short)} khách tự đóng ${p.code === "01" ? "vào các đợt 3–10 theo tiến độ" : "trong 20 ngày sau ký HĐMB"}.`);
+  if (p.short > 0.5) out.push(`${head} Phần còn lại ${vnd(p.short)} khách tự đóng ${p.code === "01" ? "vào các đợt 3–10 theo tiến độ" : `trong ${p.sh ? 15 : 20} ngày sau ký HĐMB`}.`);
   if (p.method === "bac") out.push("Trả bậc thang: tiền gốc năm đầu thấp, mỗi năm tăng 20% nên số trả hằng tháng tăng dần theo thu nhập. Chỉ áp dụng khi ngân hàng có gói trả bậc thang; điều kiện theo ngân hàng duyệt.");
   if (p.ext && p.extOver) out.push(`Khách vay ${vnd(p.L)}, nhiều hơn khoản 50% (${vnd(p.full)}). Phần vượt ${vnd(p.ext)} tính giải ngân lúc nhận nhà (tháng ${p.M}), nằm ngoài chính sách Chủ đầu tư${p.ext > p.bgPay + 0.5 ? `, và lớn hơn số tiền đợt nhận nhà (${vnd(p.bgPay)}); ngân hàng duyệt mức vay theo hồ sơ và giá trị căn` : ""}. Bảng tính tạm dùng lãi ${p.r2.toLocaleString("vi-VN",{maximumFractionDigits:2})}%/năm cho phần này từ tháng ${p.M + 1}.`);
   else if (p.ext) out.push(`Vay thêm đợt bàn giao ${vnd(p.ext)} (25% và VAT, không gồm phí bảo trì 2%)${p.base ? " là phần vượt mức vay 50%," : ""} nằm ngoài chính sách Chủ đầu tư. Khách làm việc riêng với ngân hàng về lãi suất và mức vay của phần này; bảng tính tạm dùng ${p.r2.toLocaleString("vi-VN",{maximumFractionDigits:2})}%/năm từ tháng ${p.M + 1}.`);
@@ -361,9 +387,9 @@ function loanBrief(p){
   if (p.code === "01" && p.base) out.push("Ngân hàng giải ngân dần theo các đợt 3–10, lãi tính trên số đã giải ngân");
   if (p.method === "bac") out.push("Trả bậc thang: gốc năm đầu thấp, mỗi năm tăng 20%, theo gói của ngân hàng");
   if (p.totalRent) out.push("24 tháng đầu sau bàn giao có tiền thuê Chủ đầu tư cam kết để trả nợ");
-  if (p.short > 0.5) out.push(`Phần không vay ${ty(p.short)} tự đóng ${p.code === "01" ? "vào các đợt 3–10 theo tiến độ" : "trong 20 ngày sau ký HĐMB"}`);
+  if (p.short > 0.5) out.push(`Phần không vay ${ty(p.short)} tự đóng ${p.code === "01" ? "vào các đợt 3–10 theo tiến độ" : `trong ${p.sh ? 15 : 20} ngày sau ký HĐMB`}`);
   if (p.ext) out.push(`Phần vay thêm đợt bàn giao${p.base ? " vượt mức 50%" : ""} nằm ngoài chính sách Chủ đầu tư; lãi suất phần này khách làm việc riêng với ngân hàng, bảng tính tạm dùng ${pct(p.r2)}/năm`);
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { nextSteps, cumTxt, costTo, loanPlan, loanHtml, loanBrief, loanNotes, selfLoanMax, SELF_ROWS, computeQuote, estimateInterest, parseMoney, parseUnit, PLANS, PLAN_ORDER, TYPES, TOWERS, THEO_DISC, NO_CK4, vnd, ty, pctTxt, esc, parseNum, DEPOSIT, MGMT_FEE };
+if (typeof module !== "undefined") module.exports = { SH_PLANS, SH_ORDER, planOf, nextSteps, cumTxt, costTo, loanPlan, loanHtml, loanBrief, loanNotes, selfLoanMax, SELF_ROWS, computeQuote, estimateInterest, parseMoney, parseUnit, PLANS, PLAN_ORDER, TYPES, TOWERS, THEO_DISC, NO_CK4, vnd, ty, pctTxt, esc, parseNum, DEPOSIT, MGMT_FEE };

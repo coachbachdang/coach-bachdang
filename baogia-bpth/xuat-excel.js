@@ -220,11 +220,13 @@ function xlCashflow(ctx){
   return { rows:out, M, ev };
 }
 
+/* Chính sách theo loại sản phẩm (shophouse dùng chính sách riêng) */
+const xlP = (ctx, c) => (ctx && ctx.plans ? ctx.plans(c) : PLANS[c]);
 function xlHead(ctx){
-  const u = ctx.unit, pl = PLANS[ctx.pt];
+  const u = ctx.unit, pl = xlP(ctx, ctx.pt);
   const unitTxt = (u.code ? `Căn ${u.code} · tháp ${u.tower} · tầng ${u.floor}` : "Căn theo mã căn") + ` · ${u.typeName}` +
     (u.dt ? ` · ${u.dt.toLocaleString("vi-VN")} m² tim tường` : "") + (u.tt ? ` (${u.tt.toLocaleString("vi-VN")} m² thông thủy)` : "");
-  const csTxt = ctx.cs === "thue" ? `Chính sách 12/TB-ĐTTH: Chủ đầu tư thuê lại ${ctx.rentM} triệu/tháng × 24 tháng` : ctx.cs === "ck4" ? (ctx.q.disc4 ? "Chính sách 12/TB-ĐTTH: chiết khấu thêm 4%" : `Chiết khấu thêm 4% không áp dụng cho ${pl.short}`) : "";
+  const csTxt = ctx.cs === "thue" ? `Chính sách 12/TB-ĐTTH: Chủ đầu tư thuê lại ${ctx.rentM} triệu/tháng × 24 tháng` : ctx.cs === "ck4" ? (ctx.q.disc4 ? (ctx.sh ? `Chiết khấu thêm 4% theo bảng giá shophouse ${ctx.pt === "1N" ? "01Na" : "01a"}` : "Chính sách 12/TB-ĐTTH: chiết khấu thêm 4%") : `Chiết khấu thêm 4% không áp dụng cho ${pl.short}`) : "";
   return { unitTxt, csTxt, planTxt:`${pl.short} · ${pl.title}`, dateTxt:`Lập ngày ${ctx.today}${ctx.kh ? ` · gửi ${ctx.kh}` : ""} · Bạch Đằng, chuyên viên tư vấn · 0784 313 668` };
 }
 
@@ -243,7 +245,7 @@ function xlRateTxt(lp){
 }
 
 function xlNotes(ctx){
-  const pl = PLANS[ctx.pt], lp = ctx.lp, M = lp ? lp.M : Math.round(ctx.o.M || 24);
+  const pl = xlP(ctx, ctx.pt), lp = ctx.lp, M = lp ? lp.M : Math.round(ctx.o.M || 24);
   const n = [];
   if (ctx.manual) n.push("Lưu ý: giá tính theo số nhập tay, chưa phải giá riêng của căn. Giá đúng căn theo báo giá mã căn.");
   n.push(`Tháng tính từ ngày ký HĐMB. Ngày ký HĐMB chưa có thông báo nên số tháng là giả định; bảng giả định bàn giao ở tháng ${M} sau ký HĐMB. Bàn giao dự kiến Quý II/2029, mốc ràng buộc theo HĐMB.`);
@@ -264,7 +266,7 @@ function xlNotes(ctx){
 
 /* So sánh các phương thức: chênh lệch tách hai phần để khách hiểu (không đưa tổng chi phí tiền tỷ) */
 function xlCompare(ctx){
-  const rows = PLAN_ORDER.map(c=>{ const qq = ctx.getQ(c), o = ctx.cmpOpts(c); return { c, q:qq, o, k:costTo(qq, o) }; });
+  const rows = (ctx.order || PLAN_ORDER).map(c=>{ const qq = ctx.getQ(c), o = ctx.cmpOpts(c); return { c, q:qq, o, k:costTo(qq, o) }; });
   const best = Math.min(...rows.map(r=>r.k.total)), B = rows.find(r=>r.k.total === best);
   rows.forEach(r=>{ r.d = r.k.total - best; r.dp = (r.q.T + r.q.fee) - (B.q.T + B.q.fee); r.di = r.k.iH - B.k.iH; });
   const mv = v => xlMoney(Math.abs(v));
@@ -273,14 +275,14 @@ function xlCompare(ctx){
     if (Math.abs(r.di) >= 5e5) a.push(`lãi ${r.di > 0 ? "nhiều" : "ít"} hơn ${mv(r.di)}`);
     return a.join(", "); };
   const cur = rows.find(r=>r.c === ctx.pt), ex = cur && cur.d >= 0.5 ? cur : rows.filter(r=>r.d >= 0.5).sort((a, b)=>a.d - b.d)[0];
-  const example = ex ? `Ví dụ: so với ${PLANS[B.c].short}, ${Math.abs(ex.dp) < 5e5 ? "giá bằng nhau" : `giá và phí bảo trì của ${PLANS[ex.c].short} ${ex.dp > 0 ? "cao" : "thấp"} hơn ${mv(ex.dp)} vì mức chiết khấu khác nhau`}; ${Math.abs(ex.di) < 5e5 ? "tiền lãi gần như bằng nhau" : `tiền lãi khách trả đến tháng 48 ${ex.di > 0 ? "nhiều" : "ít"} hơn ${mv(ex.di)} vì cách vay và hỗ trợ lãi khác nhau`}. Cộng lại, ${PLANS[ex.c].short} tốn hơn ${mv(ex.d)}.` : "";
+  const example = ex ? `Ví dụ: so với ${xlP(ctx, B.c).short}, ${Math.abs(ex.dp) < 5e5 ? "giá bằng nhau" : `giá và phí bảo trì của ${xlP(ctx, ex.c).short} ${ex.dp > 0 ? "cao" : "thấp"} hơn ${mv(ex.dp)} vì mức chiết khấu khác nhau`}; ${Math.abs(ex.di) < 5e5 ? "tiền lãi gần như bằng nhau" : `tiền lãi khách trả đến tháng 48 ${ex.di > 0 ? "nhiều" : "ít"} hơn ${mv(ex.di)} vì cách vay và hỗ trợ lãi khác nhau`}. Cộng lại, ${xlP(ctx, ex.c).short} tốn hơn ${mv(ex.d)}.` : "";
   return { rows, best:B, why, example, mv };
 }
 
 /* Trang đầu của cả hai file: tóm tắt một trang để khách xem và quyết định */
 const xlMoney = v => Math.abs(v) >= 1e9 ? ty(v) : (Math.round(v / 1e5) / 10).toLocaleString("vi-VN", { maximumFractionDigits:1 }) + " triệu";
 function xlSummarySheet(ctx, where){
-  const { q, lp } = ctx, pl = PLANS[ctx.pt], u = ctx.unit, hd = xlHead(ctx), cf = xlCashflow(ctx), M = cf.M;
+  const { q, lp } = ctx, pl = xlP(ctx, ctx.pt), u = ctx.unit, hd = xlHead(ctx), cf = xlCashflow(ctx), M = cf.M;
   const k = q.rows.length, iBG = k - 2;
   const sh = xlSheet("Tóm tắt", [38, 18, 48]);
   sh.title(`TÓM TẮT ĐỂ QUYẾT ĐỊNH${u.code ? " · CĂN " + u.code : ""}`, ["Bcons Central Park · 236 Phan Trung, P. Tam Hiệp, TP. Đồng Nai", hd.unitTxt, `Phương thức: ${hd.planTxt}${hd.csTxt ? " · " + hd.csTxt : ""}`, hd.dateTxt]);
@@ -293,7 +295,7 @@ function xlSummarySheet(ctx, where){
   line("Phí bảo trì 2%", xlMoney(q.fee), `${vnd(q.fee)} · đóng khi nhận bàn giao`);
   line("Tổng thanh toán", xlMoney(q.T + q.fee), vnd(q.T + q.fee), true);
   if (u.dt) line("Đơn giá chưa VAT", `${(q.N / u.dt / 1e6).toLocaleString("vi-VN", { maximumFractionDigits:1 })} triệu/m²`, "theo diện tích tim tường");
-  if (q.saving > 0) line("Ít hơn giá gốc PTTT 02", xlMoney(q.saving), `${xlPct(q.saving / q.b02 * 100)} tổng giá, nhờ chiết khấu ${pl.discLabel ? pl.discLabel.replace(/^Chiết khấu /, "") : ""}${q.disc4 ? " và chiết khấu thêm 4%" : ""}`);
+  if (q.saving > 0) line(q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc PTTT 02", xlMoney(q.saving), `${xlPct(q.saving / q.b02 * 100)} tổng giá, nhờ chiết khấu ${pl.discLabel ? pl.discLabel.replace(/^Chiết khấu /, "") : ""}${q.disc4 ? " và chiết khấu thêm 4%" : ""}`);
   if (ctx.cs === "thue") line("Chủ đầu tư thuê lại", `${ctx.rentM} triệu/tháng`, `24 tháng kể từ thông báo bàn giao, tổng ${(ctx.rentM * 24).toLocaleString("vi-VN")} triệu; giá căn không đổi`);
   sh.blank();
 
@@ -341,7 +343,7 @@ function xlSummarySheet(ctx, where){
   sh.add([{ v:"Phương thức", s:"h" }, { v:"Tự có đến HĐMB", s:"h" }, { v:"Tốn hơn cách tiết kiệm nhất = chênh giá + chênh lãi", s:"h" }], 31);
   const C = xlCompare(ctx);
   C.rows.forEach(r=>{ const on = r.c === ctx.pt;
-    line(`${PLANS[r.c].short} · ${PLANS[r.c].title}${on ? " (đang chọn)" : ""}`, xlMoney(r.q.toHD), r.d < 0.5 ? "tiết kiệm nhất trong 6 phương thức" : `tốn hơn ${C.mv(r.d)}: ${C.why(r)}`, on); });
+    line(`${xlP(ctx, r.c).short} · ${xlP(ctx, r.c).title}${on ? " (đang chọn)" : ""}`, xlMoney(r.q.toHD), r.d < 0.5 ? `tiết kiệm nhất trong ${C.rows.length} phương thức` : `tốn hơn ${C.mv(r.d)}: ${C.why(r)}`, on); });
   sh.note(`Chênh giá: giá trị gồm VAT và phí bảo trì 2% khác nhau do mức chiết khấu. Chênh lãi: tiền lãi khách trả từ lúc vay đến tháng 48 sau ký HĐMB (không phải chỉ đến bàn giao), khác nhau do cách vay và hỗ trợ lãi. Tính đến tháng 48 vì đến đó mọi ưu đãi lãi đã hết. ${C.example}`, "txt");
   sh.note(where === "ov" ? "Chi tiết và giả định ở trang So sánh phương thức." : "Chi tiết và giả định trong file Excel tổng quan báo giá.");
   sh.blank();
@@ -442,12 +444,12 @@ function xlCashBook(ctx){
   });
   yr.blank();
   yr.note("Năm tính theo tháng kể từ ký HĐMB (năm 1 là tháng 1–12). Đợt nhận Giấy chứng nhận tính vào năm có đợt bàn giao; thời điểm thực tế theo thông báo của Chủ đầu tư. Bình quân mỗi tháng gồm cả các đợt đóng Chủ đầu tư trong năm.");
-  return { sheets:[xlSummarySheet(ctx, "cf"), sh, yr], name:`Dong-tien-hang-thang-${xlSafe(ctx.unit.code || ctx.unit.typeName)}-${xlSafe(PLANS[ctx.pt].short)}.xlsx` };
+  return { sheets:[xlSummarySheet(ctx, "cf"), sh, yr], name:`Dong-tien-hang-thang-${xlSafe(ctx.unit.code || ctx.unit.typeName)}-${xlSafe(xlP(ctx, ctx.pt).short)}.xlsx` };
 }
 
 /* File 2: tổng quan báo giá + so sánh phương thức */
 function xlOverviewBook(ctx){
-  const { q, lp } = ctx, hd = xlHead(ctx), pl = PLANS[ctx.pt], u = ctx.unit;
+  const { q, lp } = ctx, hd = xlHead(ctx), pl = xlP(ctx, ctx.pt), u = ctx.unit;
   const sh = xlSheet("Tổng quan báo giá", [7, 44, 9, 17, 15, 15, 17, 16, 12]);
   sh.title("TỔNG QUAN BÁO GIÁ THAM KHẢO · BCONS CENTRAL PARK", ["236 Phan Trung, P. Tam Hiệp, TP. Đồng Nai", hd.dateTxt]);
   sh.blank();
@@ -461,7 +463,7 @@ function xlOverviewBook(ctx){
   if (ctx.manual) sh.note("Giá tính theo số nhập tay, chưa phải giá riêng của căn. Giá đúng căn theo báo giá mã căn.", "txtB");
   sh.blank();
   sh.sec("GIÁ TRỊ CĂN HỘ");
-  sh.kv("Giá gốc PTTT 02, chưa VAT", q.n02, 2);
+  sh.kv(q.sh ? "Giá gốc theo đơn giá bảng giá, chưa VAT" : "Giá gốc PTTT 02, chưa VAT", q.n02, 2);
   if (q.discPlan) sh.kv(pl.discLabel, -q.discPlan, 2, null, pl.discNote);
   if (q.disc4) sh.kv("Chiết khấu thêm 4% · Lựa chọn 2, TB 12/TB-ĐTTH", -q.disc4, 2, null, `4% trên giá sau chiết khấu ${pl.short}, chưa VAT`);
   sh.kv("Giá trị căn hộ chưa VAT", q.N, 2);
@@ -470,7 +472,7 @@ function xlOverviewBook(ctx){
   sh.kv("Phí bảo trì 2% giá chưa VAT", q.fee, 2, null, "đóng ở đợt bàn giao");
   sh.kv("Tổng thanh toán gồm phí bảo trì", q.T + q.fee, 2, "hlM");
   if (u.dt) sh.kv("Đơn giá chưa VAT theo diện tích tim tường", Math.round(q.N / u.dt), 2, null, "đồng/m²");
-  if (q.saving > 0) sh.kv("Ít hơn giá gốc PTTT 02", q.saving, 2, null, `${xlPct(q.saving / q.b02 * 100)} tổng giá`);
+  if (q.saving > 0) sh.kv(q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc PTTT 02", q.saving, 2, null, `${xlPct(q.saving / q.b02 * 100)} tổng giá`);
   sh.blank();
   sh.sec(`TIẾN ĐỘ THANH TOÁN · ${pl.short}`);
   const hr = sh.add(["Đợt", "Thời điểm", "Tỷ lệ", "Chưa VAT", "VAT", "Phí bảo trì", "Phải đóng", "Nguồn tiền", "Lũy kế giá trị căn hộ (chưa VAT)"].map(v=>({ v, s:"h" })), 32);
@@ -509,14 +511,14 @@ function xlOverviewBook(ctx){
   xlNotes(ctx).forEach(t=>sh.note(t));
 
   /* So sánh các phương thức cùng mức vay 50% */
-  const cmpH = ["Phương thức", "Cách vay", "Giá trị gồm VAT", "Ít hơn giá gốc PTTT 02", "Tự có đến HĐMB", "Tự có trước bàn giao", "Ngân hàng giải ngân", "Lãi khách trả đến tháng 48", "Chênh giá và phí bảo trì so với cách tiết kiệm nhất", "Chênh lãi đến tháng 48", "Tốn hơn cách tiết kiệm nhất"];
+  const cmpH = ["Phương thức", "Cách vay", "Giá trị gồm VAT", (q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc PTTT 02"), "Tự có đến HĐMB", "Tự có trước bàn giao", "Ngân hàng giải ngân", "Lãi khách trả đến tháng 48", "Chênh giá và phí bảo trì so với cách tiết kiệm nhất", "Chênh lãi đến tháng 48", "Tốn hơn cách tiết kiệm nhất"];
   const cs = xlSheet("So sánh phương thức", [30, 30, 16, 16, 16, 16, 16, 16, 16, 16, 18], { landscape:true });
-  cs.title("SO SÁNH CÁC PHƯƠNG THỨC THANH TOÁN · BCONS CENTRAL PARK", [hd.unitTxt, hd.csTxt || "Chưa áp dụng chính sách 12/TB-ĐTTH", hd.dateTxt]);
+  cs.title("SO SÁNH CÁC PHƯƠNG THỨC THANH TOÁN · BCONS CENTRAL PARK", [hd.unitTxt, hd.csTxt || (ctx.sh ? "Chưa chọn chiết khấu thêm 4%" : "Chưa áp dụng chính sách 12/TB-ĐTTH"), hd.dateTxt]);
   cs.blank();
   cs.freeze = cs.add(cmpH.map(v=>({ v, s:"h" })), 45);
   const CP = xlCompare(ctx);
   CP.rows.forEach(r=>{ const { c, q:qq, k } = r, selfL = !!r.o.selfLoan && (c === "1N" || c === "01");
-    const p = PLANS[c], on = c === ctx.pt, selfP = c === "1N" || c === "01";
+    const p = xlP(ctx, c), on = c === ctx.pt, selfP = c === "1N" || c === "01";
     const how = selfP ? (selfL ? "tự vay" : "không vay") : (c === "03" || c === "04") ? `trần 6,9% đến tháng ${Math.min(48, k.M + 24)}, sau đó thả nổi` : "Chủ đầu tư hỗ trợ đến bàn giao, sau đó thả nổi";
     const loanAmt = qq.bank || (selfL ? selfLoanMax(qq) : 0);
     const d = r.d, sgn = v => Math.abs(v) < 0.5 ? 0 : Math.round(v);

@@ -525,8 +525,8 @@ function start(data){
   $("#fPt").innerHTML = PLAN_ORDER.map(c=>`<option value="${c}">${PLANS[c].short} · ${PLANS[c].tag}</option>`).join("");
   $("#cmpPt").innerHTML = $("#fPt").innerHTML;
   $("#vPt").innerHTML += PLAN_ORDER.filter(c=>c!=="02").map(c=>`<option value="${c}">${PLANS[c].short} · ${PLANS[c].title}</option>`).join("");
-  $("#vType").innerHTML += Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join("");
-  $("#fType").innerHTML = `<button class="chip" type="button" data-t="" aria-pressed="true">Tất cả</button>` + Object.keys(TYPES).map(k=>`<button class="chip" type="button" data-t="${k}" aria-pressed="false">${TYPE_SHORT[k]}</button>`).join("");
+  $("#vType").innerHTML += Object.entries(TYPES).filter(([k,t])=>!t.sh).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join("");
+  $("#fType").innerHTML = `<button class="chip" type="button" data-t="" aria-pressed="true">Tất cả</button>` + Object.keys(TYPES).filter(k=>!TYPES[k].sh).map(k=>`<button class="chip" type="button" data-t="${k}" aria-pressed="false">${TYPE_SHORT[k]}</button>`).join("");
   const fl0 = floors[0] || 3, fl1 = floors[floors.length-1] || 22;
   FL_BANDS = [[fl0, fl1, "Tất cả"], [fl0, 8, `Thấp ${fl0}–8`], [9, 15, "Giữa 9–15"], [16, fl1, `Cao 16–${fl1}`]];
   $("#fFl").innerHTML = FL_BANDS.map(([a,b,l])=>`<button class="chip" type="button" data-fl="${a}-${b}" aria-pressed="false">${l}</button>`).join("");
@@ -683,7 +683,7 @@ function rowHtml(u, extra=""){
 function renderTop5(){
   const all = U.filter(u=>inTower(u) && match(u));
   const onlyFree = HAS_ST && ALL_ST.every(s=>!!S.st[s] === (s === 0));
-  const html = Object.keys(TYPES).filter(k=>!S.types.size || S.types.has(k)).map(k=>{
+  const html = Object.keys(TYPES).filter(k=>!TYPES[k].sh && (!S.types.size || S.types.has(k))).map(k=>{
     const us = all.filter(u=>u.type === k).sort((a,b)=>T(a)-T(b));
     if (!us.length) return "";
     return `<div class="grp-h"><h3>${TYPES[k].name}</h3><span class="small muted">${Math.min(5, us.length)} rẻ nhất / ${us.length} căn ${onlyFree ? "trống" : "khớp lọc"}</span></div>` +
