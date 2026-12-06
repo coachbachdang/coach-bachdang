@@ -906,21 +906,23 @@ if (typeof document !== "undefined") {
     const selfP = state.pt === "1N" || state.pt === "01";
     const fullL = selfP ? (state.vay === "1" ? selfLoanMax(q) : 0) : q.bank;
     const lopt = { M:parseNum(state.th), years:parseNum(state.yr), r1:parseNum(state.r1), r0:parseNum(state.ls), n0:parseNum(state.n0), method:state.mt, selfLoan: state.vay === "1", rent: state.cs === "thue" ? t.rent * 1e6 : 0,
-      amt: selfP && state.vt ? parseMoney(state.vt) : NaN, addBG: state.vbg === "1", r2: parseNum(state.r2) };
+      amt: selfP && state.vt ? parseMoney(state.vt) : NaN, amtExact: true, addBG: state.vbg === "1", r2: parseNum(state.r2) };
+    const typedL = selfP && fullL > 0 && String(state.vt || "").trim() !== "" && isFinite(parseMoney(state.vt));
     const lp = loanPlan(q, lopt); last_lp = lp; last_lopt = lopt;
     const lf = (k, lab, mode="decimal", ph="") => `<label>${lab}<input type="text" inputmode="${mode}" data-k="${k}" value="${esc(state[k])}"${ph ? ` placeholder="${ph}"` : ""}></label>`;
     const tyS2 = v => (v/1e9).toLocaleString("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2});
     const self1N = selfP;
     const ins = (self1N && fullL ? lf("vt","Số tiền vay (tỷ)","decimal",tyS2(fullL)) : "") + (lp ? lf("r1","Lãi sau ưu đãi %/năm") + lf("yr","Thời hạn vay (năm)","numeric") + lf("th","Tháng HĐMB → bàn giao","numeric") + (selfP && lp.base ? lf("ls","Ưu đãi ngân hàng %/năm") + lf("n0","Số tháng ưu đãi","numeric") : "") : "");
-    const intro = state.pt === "01" && fullL ? `<p class="note no-print">Ngân hàng giải ngân thay khách các đợt 3–10 (tổng ${ty(fullL)}, 50% gồm VAT) theo tiến độ, khách trả lãi trên số đã giải ngân. Để trống ô số tiền vay là vay đủ; vay ít hơn thì nhập số tiền, phần còn lại tự đóng theo tiến độ.</p>`
-      : self1N && fullL ? `<p class="note no-print">Để trống ô số tiền vay là vay đủ khoản 50% (${ty(fullL)}). Vay ít hơn thì nhập số tiền, phần còn lại tự đóng trong 20 ngày sau ký HĐMB.</p>`
+    const intro = state.pt === "01" && fullL ? `<p class="note no-print">Ngân hàng giải ngân thay khách các đợt 3–10 (tổng ${ty(fullL)}, 50% gồm VAT) theo tiến độ, khách trả lãi trên số đã giải ngân. Để trống ô số tiền vay là vay đủ. Khách vay bao nhiêu thì nhập bấy nhiêu: vượt khoản 50% thì phần vượt tính giải ngân lúc nhận nhà, vay ít hơn thì phần còn lại tự đóng theo tiến độ.</p>`
+      : self1N && fullL ? `<p class="note no-print">Để trống ô số tiền vay là vay đủ khoản 50% (${ty(fullL)}). Khách vay bao nhiêu thì nhập bấy nhiêu: phần trong khoản 50% giải ngân trong 20 ngày sau ký HĐMB, phần vượt tính giải ngân lúc nhận nhà; vay ít hơn thì phần còn lại khách tự đóng.</p>`
       : fullL ? `<p class="note no-print">${pl.short}: ngân hàng giải ngân đủ 50% để hưởng trọn chính sách vay. Nếu muốn vay ít hơn, PTTT 01 hoặc 1N có chiết khấu cao hơn và tự chọn mức vay.</p>`
       : state.pt === "1N" ? `<p class="note">Khách tự có 50% trong 20 ngày sau ký HĐMB. Nếu cần vay khoản này, đánh dấu "Tính 1N và 01 có tự vay ngân hàng 50%" ở mục So sánh.</p>`
       : state.pt === "01" ? `<p class="note">Khách tự thanh toán các đợt theo tiến độ. Nếu cần vay các đợt 3–10, đánh dấu "Tính 1N và 01 có tự vay ngân hàng 50%" ở mục So sánh.</p>`
       : `<p class="note">${pl.short} không có khoản vay theo phương thức; khách tự đóng theo tiến độ hoặc tự vay ngân hàng theo chính sách riêng của ngân hàng.</p>`;
-    const bgChk = `<label class="chk no-print"><input type="checkbox" data-k="vbg"${state.vbg === "1" ? " checked" : ""}>Vay thêm đợt bàn giao 25% (${ty(q.atBG - q.fee)}), lãi suất khách tự thỏa thuận với ngân hàng</label>` +
+    const overTyped = typedL && parseMoney(state.vt) > fullL + 1;
+    const bgChk = typedL ? (overTyped ? `<div class="lp-in no-print" style="margin-bottom:8px">${lf("r2","Lãi phần vay vượt 50% %/năm","decimal",state.r1 || "11")}</div>` : "") : `<label class="chk no-print"><input type="checkbox" data-k="vbg"${state.vbg === "1" ? " checked" : ""}>Vay thêm đợt bàn giao 25% (${ty(q.atBG - q.fee)}), lãi suất khách tự thỏa thuận với ngân hàng</label>` +
       (state.vbg === "1" ? `<div class="lp-in no-print" style="margin-bottom:8px">${lf("r2","Lãi phần vay thêm %/năm","decimal",state.r1 || "11")}</div>` : "");
-    $("#shLoan").innerHTML = `<div class="sh-title">Kế hoạch vay${self1N && fullL ? ` · tự vay tối đa ${ty(fullL)}` : fullL ? ` · ngân hàng giải ngân ${ty(fullL)} theo ${pl.short}` : ""}</div>${intro}`+
+    $("#shLoan").innerHTML = `<div class="sh-title">Kế hoạch vay${self1N && fullL ? ` · khoản 50% là ${ty(fullL)}` : fullL ? ` · ngân hàng giải ngân ${ty(fullL)} theo ${pl.short}` : ""}</div>${intro}`+
       (ins ? `<div class="lp-in no-print">${ins}</div>` : "") + bgChk +
       (lp ? `<div class="lp-seg no-print" role="group" aria-label="Cách trả" style="margin:8px 0"><button type="button" data-lm="goc" aria-pressed="${state.mt !== "deu" && state.mt !== "bac"}">Gốc đều</button><button type="button" data-lm="deu" aria-pressed="${state.mt === "deu"}">Trả đều</button><button type="button" data-lm="bac" aria-pressed="${state.mt === "bac"}">Bậc thang</button></div>` + loanHtml(lp, { cust:true })
           : (fullL ? `<p class="note">Khách không vay, tự đóng toàn bộ theo tiến độ.</p>` : ""));
