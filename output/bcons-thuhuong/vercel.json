@@ -14,6 +14,10 @@
       "destination": "https://hoangbachdang.com/baogia-bpth/vendor/:path*"
     },
     {
+      "source": "/api/xem-can",
+      "destination": "https://hoangbachdang.com/api/xem-can"
+    },
+    {
       "source": "/baogia-bpth/:file(engine\\.js|plans\\.js|xuat-excel\\.js|xuat-pdf\\.js|gia-can\\.json|data\\.enc\\.json)",
       "destination": "https://hoangbachdang.com/baogia-bpth/:file"
     }

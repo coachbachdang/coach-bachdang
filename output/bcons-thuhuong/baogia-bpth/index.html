@@ -347,6 +347,7 @@ body.cust .cust-bar button{margin-left:auto}
     <button class="tab" role="tab" data-tab="ss" aria-selected="false">So sánh căn<span class="cnt" id="cmpCnt" hidden></span></button>
     <button class="tab" role="tab" data-tab="tim" aria-selected="false">Tính vốn & tìm căn</button>
     <button class="tab int" role="tab" data-tab="bd" aria-selected="false">Biến động rổ hàng</button>
+    <button class="tab int" role="tab" data-tab="kx" aria-selected="false">Khách xem căn</button>
   </nav>
 
   <!-- TAB RỔ HÀNG -->
@@ -429,6 +430,9 @@ body.cust .cust-bar button{margin-left:auto}
   <!-- TAB BIẾN ĐỘNG -->
   <section data-panel="bd" hidden style="display:grid;gap:12px;margin-top:12px">
     <div id="chgView"></div>
+  </section>
+  <section data-panel="kx" class="int" hidden style="display:grid;gap:12px;margin-top:12px">
+    <div id="kxView"></div>
   </section>
 </main>
 
@@ -620,6 +624,7 @@ function render(){
   if (S.tab === "ss") renderCompare();
   if (S.tab === "tim") renderFind();
   if (S.tab === "bd") renderChanges();
+  if (S.tab === "kx") renderViews();
   writeHash();
 }
 
@@ -1039,6 +1044,65 @@ let findT = 0;
 const renderFindSoon = () => { clearTimeout(findT); findT = setTimeout(renderFind, 250); };
 
 /* ---------- BIẾN ĐỘNG ---------- */
+/* ---------- Khách xem căn: lượt tra ẩn danh trên phiếu báo giá (api/xem-can), không có tên, số điện thoại ---------- */
+const KX = { at:0, items:null, err:"", busy:null };
+const KX_SITE = { "hoangbachdang.com":"Bạch Đằng", "bcons-thuhuong.vercel.app":"Thu Hường" };
+const KX_EV = { cong:"tra giá, chưa để số", gia:"xem giá", zalo:"bấm hỏi qua Zalo", "de-so":"đã để số" };
+function loadViews(force){
+  if (!D.xemKey) { KX.err = "nokey"; return Promise.resolve(); }
+  if (KX.busy) return KX.busy;
+  if (!force && KX.items && Date.now() - KX.at < 60000) return Promise.resolve();
+  KX.busy = fetch("/api/xem-can?n=5000", { headers:{ "x-key": D.xemKey }, cache:"no-store" })
+    .then(r=>{ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j=>{ KX.items = j.items || []; KX.at = Date.now(); KX.err = ""; })
+    .catch(()=>{ KX.err = "load"; })
+    .finally(()=>{ KX.busy = null; });
+  return KX.busy;
+}
+function renderViews(force){
+  if (!KX.items || force) $("#kxView").innerHTML = `<div class="empty">Đang tải lượt xem…</div>`;
+  else drawViews();
+  loadViews(force).then(()=>{ if (S.tab === "kx") drawViews(); });
+}
+function drawViews(){
+  const box = $("#kxView");
+  if (KX.err === "nokey") { box.innerHTML = `<div class="empty">Dữ liệu nội bộ chưa có khóa đọc lượt xem. Báo Bạch Đằng cập nhật.</div>`; return; }
+  if (KX.err) { box.innerHTML = `<div class="empty">Chưa tải được lượt xem. <button class="chip" type="button" id="kxReload">Thử lại</button></div>`; return; }
+  if (!KX.items) return;
+  const host = location.host, mine = KX_SITE[host] && host !== "hoangbachdang.com" ? host : "";   /* trang nhân bản chỉ xem lượt của trang mình */
+  const days = S.kxDays || 7;
+  const cut = new Date(Date.now() - days * 864e5).toLocaleString("sv-SE", { timeZone:"Asia/Ho_Chi_Minh" }).slice(0, 16);
+  const its = KX.items.filter(x=>x && x.t >= cut && (!mine || x.site === mine)).slice().reverse();   /* cũ → mới */
+  const people = new Map();
+  for (const x of its) {
+    let p = people.get(x.v);
+    if (!p) people.set(x.v, p = { v:x.v, first:x.t, last:x.t, site:x.site, src:x.nguon || x.ref || "", codes:[], ev:new Set() });
+    p.last = x.t; p.ev.add(x.ev); if (!p.src && (x.nguon || x.ref)) p.src = x.nguon || x.ref;
+    if (!p.codes.includes(x.ma)) p.codes.push(x.ma);
+  }
+  const ps = [...people.values()];
+  const cnt = f => ps.filter(f).length;
+  const nLead = cnt(p=>p.ev.has("de-so")), nZalo = cnt(p=>p.ev.has("zalo")), nGate = cnt(p=>p.ev.has("cong") && !p.ev.has("de-so"));
+  const byUnit = new Map();
+  for (const p of ps) for (const c of p.codes) byUnit.set(c, (byUnit.get(c) || 0) + 1);
+  const top = [...byUnit].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0])).slice(0, 15);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c=>({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+  const hhmm = t => t.slice(8, 10) + "/" + t.slice(5, 7) + " " + t.slice(11, 16);
+  const tag = p => p.ev.has("de-so") ? `<span class="st st1">đã để số</span>` : p.ev.has("zalo") ? `<span class="st st2">bấm hỏi Zalo</span>` : p.ev.has("cong") ? `<span class="st st3">chưa để số</span>` : `<span class="st st0">xem giá</span>`;
+  const recent = ps.slice().sort((a,b)=>b.last.localeCompare(a.last)).slice(0, 40);
+  box.innerHTML =
+    `<div class="presets">` + [[1,"24 giờ"],[7,"7 ngày"],[30,"30 ngày"]].map(([d,l])=>`<button class="preset" type="button" data-kxd="${d}" aria-pressed="${days === d}">${l}</button>`).join("") +
+      `<button class="preset" type="button" id="kxReload">Tải lại</button></div>` +
+    `<p class="summary"><b>${ps.length}</b> người đã tra giá trong ${days === 1 ? "24 giờ" : days + " ngày"} qua${mine ? "" : " trên các trang"} · <b>${nLead}</b> đã để số · <b>${nZalo}</b> bấm hỏi qua Zalo · <b>${nGate}</b> chưa để số</p>` +
+    `<p class="small muted">Lượt tra ẩn danh trên phiếu báo giá: mỗi người là một trình duyệt, không có tên, số điện thoại. Khách đã để số thì trong Google Sheet có dòng "Đã tra trên máy này" ghi các căn họ đã tra.</p>` +
+    (top.length ? `<h3 style="margin:8px 0 6px">Căn được quan tâm nhiều nhất</h3><div class="list">` +
+      top.map(([c,n])=>BY.has(c) ? rowHtml(BY.get(c), ` · <b>${n}</b> người tra`) : `<div class="row"><div class="code">${esc(c)}</div><div class="meta">${n} người tra · chưa có trong bảng giá</div></div>`).join("") + `</div>` : `<div class="empty">Chưa có lượt tra nào trong khoảng này.</div>`) +
+    (recent.length ? `<h3 style="margin:14px 0 6px">Người tra gần đây</h3><div class="list">` +
+      recent.map(p=>`<div class="row" style="cursor:default"><div><div class="code">${hhmm(p.last)}</div>${tag(p)}</div>` +
+        `<div class="meta">${mine || !p.site ? "" : `Trang ${esc(KX_SITE[p.site] || p.site)} · `}${p.src ? `nguồn ${esc(p.src)} · ` : ""}${p.codes.length} căn<br>` +
+        p.codes.map(c=>BY.has(c) ? `<button class="chip" type="button" data-u="${esc(c)}" style="margin:4px 4px 0 0">${esc(c)} <span class="small muted">${stOf(BY.get(c))[0]}</span></button>` : `<span class="chip" style="margin:4px 4px 0 0">${esc(c)}</span>`).join("") +
+        `</div></div>`).join("") + `</div>` : "");
+}
 function renderChanges(){
   if (!HAS_ST) { $("#chgView").innerHTML = `<div class="empty">${liveNote()}</div>`; return; }
   if (!D.prev) { $("#chgView").innerHTML = `<div class="empty">Đây là lần đầu máy này mở bảng giá. Từ lần mở sau, các căn đổi trạng thái (bung cọc, mới cọc, hoàn tất cọc) kể từ lần trước sẽ hiện ở đây.</div>`; return; }
@@ -1113,7 +1177,7 @@ function readHash(){
   if (h.get("hg")) S.dirs = new Set([...h.get("hg")].map(c=>DIRS.find(d=>DIR_KEY[d] === c)).filter(Boolean));
   if (h.get("vw")) S.vw = new Set(h.get("vw").split(".").filter(k=>["noi","ngoai","goc"].includes(k)));
   { const m = /^(\d{1,2})-(\d{1,2})$/.exec(h.get("tg") || ""); if (m && +m[1] <= +m[2]) { S.from = +m[1]; S.to = +m[2]; } }
-  if (["ss","tim","bd"].includes(h.get("tab"))) S.tab = h.get("tab");
+  if (["ss","tim","bd","kx"].includes(h.get("tab"))) S.tab = h.get("tab");
   if (h.get("ss")) S.cmp = h.get("ss").split(".").filter(c=>BY.has(c)).slice(0,3);
   if (h.get("u") && BY.has(h.get("u"))) setTimeout(()=>openUnit(h.get("u")), 0);
 }
@@ -1272,6 +1336,8 @@ document.addEventListener("click", async e=>{
   }
   if (el.dataset.p) { applyPreset(el.dataset.p); return; }
   if (el.dataset.tab) { S.tab = el.dataset.tab; render(); return; }
+  if (el.id === "kxReload") { renderViews(true); return; }
+  if (el.dataset.kxd) { S.kxDays = +el.dataset.kxd; drawViews(); return; }
   if (el.dataset.rm) { S.cmp = S.cmp.filter(c=>c!==el.dataset.rm); render(); return; }
   if (el.id === "cmpZalo") { copy(cmpZaloText(), "Đã chép bảng so sánh. Dán vào Zalo."); return; }
   if (el.id === "cmpClear") { S.cmp = []; render(); return; }
