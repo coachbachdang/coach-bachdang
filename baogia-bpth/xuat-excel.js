@@ -227,7 +227,7 @@ function xlHead(ctx){
   const u = ctx.unit, pl = xlP(ctx, ctx.pt);
   const unitTxt = (u.code ? `Căn ${u.code} · tháp ${u.tower} · tầng ${u.floor}` : "Căn theo mã căn") + ` · ${u.typeName}` +
     (u.dt ? ` · ${u.dt.toLocaleString("vi-VN")} m² tim tường` : "") + (u.tt ? ` (${u.tt.toLocaleString("vi-VN")} m² thông thủy)` : "");
-  const csTxt = ctx.cs === "thue" ? `Chính sách 12/TB-ĐTTH: Chủ đầu tư thuê lại ${ctx.rentM} triệu/tháng × 24 tháng` : ctx.cs === "ck4" ? (ctx.q.disc4 ? (ctx.sh ? `Chiết khấu thêm 4% theo thông báo CĐT (bảng giá shophouse ${ctx.pt === "1N" ? "01Na" : "01a"})` : "Chính sách 12/TB-ĐTTH: chiết khấu thêm 4%") : `Chiết khấu thêm 4% không áp dụng cho ${pl.short}`) : "";
+  const csTxt = ctx.cs === "thue" ? `Chính sách 12/TB-ĐTTH: Chủ đầu tư thuê lại ${ctx.rentM} triệu/tháng × 24 tháng` : ctx.cs === "ck4" ? (ctx.q.disc4 ? (ctx.sh ? `Chính sách 12/TB-ĐTTH: chiết khấu thêm 4% (bảng giá shophouse ${ctx.pt === "1N" ? "01Na" : "01a"})` : "Chính sách 12/TB-ĐTTH: chiết khấu thêm 4%") : `Chiết khấu thêm 4% không áp dụng cho ${pl.short}`) : "";
   return { unitTxt, csTxt, planTxt:`${pl.short} · ${pl.title}`, dateTxt:`Lập ngày ${ctx.today}${ctx.kh ? ` · gửi ${ctx.kh}` : ""} · ${TV_NAME}, chuyên viên tư vấn · ${TV_PHONE}` };
 }
 
@@ -514,7 +514,7 @@ function xlOverviewBook(ctx){
   /* So sánh các phương thức cùng mức vay 50% */
   const cmpH = ["Phương thức", "Cách vay", "Giá trị gồm VAT", (q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc PTTT 02"), "Tự có đến HĐMB", "Tự có trước bàn giao", "Ngân hàng giải ngân", "Lãi khách trả đến tháng 48", "Chênh giá và phí bảo trì so với cách tiết kiệm nhất", "Chênh lãi đến tháng 48", "Tốn hơn cách tiết kiệm nhất"];
   const cs = xlSheet("So sánh phương thức", [30, 30, 16, 16, 16, 16, 16, 16, 16, 16, 18], { landscape:true });
-  cs.title("SO SÁNH CÁC PHƯƠNG THỨC THANH TOÁN · BCONS CENTRAL PARK", [hd.unitTxt, hd.csTxt || (ctx.sh ? "Chưa chọn chiết khấu thêm 4%" : "Chưa áp dụng chính sách 12/TB-ĐTTH"), hd.dateTxt]);
+  cs.title("SO SÁNH CÁC PHƯƠNG THỨC THANH TOÁN · BCONS CENTRAL PARK", [hd.unitTxt, hd.csTxt || "Chưa áp dụng chính sách 12/TB-ĐTTH", hd.dateTxt]);
   cs.blank();
   cs.freeze = cs.add(cmpH.map(v=>({ v, s:"h" })), 45);
   const CP = xlCompare(ctx);

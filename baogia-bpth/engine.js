@@ -16,8 +16,11 @@ const TYPES = {
   "3pn":{ name:"3PN · 2WC", rent:15, area:[87.1,88.5],  r:{"1N":[5.07,5.87],"01":[5.30,6.13],"04":[5.65,6.54],"02":[5.79,6.70]} },
   /* Shophouse tầng 1 tháp A (bảng giá SH tháp A ban hành sàn): chỉ có PTTT 01, 01a, 01N, 01Na, không có PTTT vay CĐT hỗ trợ.
      r["02"] là giá gốc gồm VAT (đơn giá gốc × thông thủy), chỉ dùng để quy đổi, không phải phương thức mua được */
-  sh:   { name:"Shophouse", rent:0, sh:true, area:[52.57,86.58], r:{"1N":[3.74,7.26],"01":[3.91,7.59],"02":[4.27,8.30]} }
+  sh:   { name:"Shophouse", rent:14, sh:true, area:[52.57,86.58], r:{"1N":[3.74,7.26],"01":[3.91,7.59],"02":[4.27,8.30]} }
 };
+/* Tiền thuê lại theo Thông báo 12/TB-ĐTTH (triệu/tháng). Shophouse: thông thủy dưới 80 m² là 14, từ 80 m² là 15;
+   chưa biết thông thủy thì lấy 14 (mọi căn shophouse trên bảng giá tháp A hiện dưới 80 m²) */
+function rentOf(t, tt){ return t && t.sh ? (tt >= 80 ? 15 : 14) : (t ? t.rent : 0); }
 const TOWERS = { A:["Orchid",true], B:["Bamboo",true], C:["Lotus",false], D:["Palm",false], E:["Tamarind",true] };
 
 /* Mỗi đợt: [tỷ lệ % trên giá chưa VAT, thời điểm, nguồn tiền, tháng sau HĐMB (dùng ước tính lãi)] */
@@ -66,7 +69,8 @@ const PLANS = {
 const PLAN_ORDER = ["1N","01","03","04","05","02"];
 
 /* Shophouse: lịch đóng và chính sách theo bảng giá SH tháp A. 1N: đợt 50% trong 15 ngày sau ký HĐMB (căn hộ là 20 ngày).
-   Chiết khấu thêm 4% (bảng giá 01a, 01Na) dùng lựa chọn "ck4", tính đúng như căn hộ: 4% trên đơn giá sau chiết khấu PTTT */
+   Thông báo 12/TB-ĐTTH áp dụng cả shophouse: Lựa chọn 1 thuê lại 24 tháng ("thue", xem rentOf) hoặc Lựa chọn 2 chiết khấu thêm 4%
+   ("ck4", bảng giá 01a, 01Na), tính đúng như căn hộ: 4% trên đơn giá sau chiết khấu PTTT */
 const T_BG_SH = "Thông báo thanh toán bàn giao, theo thông báo của CĐT";
 const T_TT_SH = "Ký Thỏa thuận đăng ký, trong 7 ngày kể từ ngày cọc đăng ký";
 const SH_PLANS = {
@@ -74,13 +78,13 @@ const SH_PLANS = {
     steps:[[5,T_TT_SH,"self"],[15,T_HD,"self"],[50,"Trong 15 ngày kể từ ngày ký HĐMB","self",0],[25,T_BG_SH,"self"],[5,T_GCN,"self"]],
     loan:"Không có hỗ trợ lãi của CĐT; được tự vay ngân hàng",
     policy:["Theo bảng giá shophouse tháp A (PTTT 01N): đợt 3 là 50% giá trị gồm VAT, thanh toán trong 15 ngày kể từ ngày ký HĐMB.",
-            "Chiết khấu 12,5% trên đơn giá gốc chưa VAT. Khách được chiết khấu thêm 4% theo thông báo của CĐT, tính theo bảng giá 01Na: 4% trên đơn giá sau chiết khấu PTTT.",
+            "Chiết khấu 12,5% trên đơn giá gốc chưa VAT. Theo Thông báo 12/TB-ĐTTH, khách chọn 1 trong 2: Chủ đầu tư thuê lại 24 tháng (14 triệu/tháng với thông thủy dưới 80 m², 15 triệu từ 80 m²) hoặc chiết khấu thêm 4% theo bảng giá 01Na, tính trên đơn giá sau chiết khấu PTTT.",
             "Shophouse không có phương thức vay được Chủ đầu tư hỗ trợ lãi. Khoản 50% có thể tự vay ngân hàng theo chính sách riêng của ngân hàng; khách tự làm việc với ngân hàng."] },
   "01": { ...PLANS["01"], discNote:"trên đơn giá gốc chưa VAT",
     steps: PLANS["01"].steps.map((x,i,a)=> i === 0 ? [5,T_TT_SH,"self"] : i === a.length - 2 ? [25,T_BG_SH,"self"] : x),
     loan:"Không có hỗ trợ lãi của CĐT; được tự vay ngân hàng",
     policy:["Theo bảng giá shophouse tháp A (PTTT 01): 12 đợt, đến đợt bàn giao khách đóng đủ lũy tiến 95% giá trị, 100% VAT và 100% phí bảo trì.",
-            "Chiết khấu 8,5% trên đơn giá gốc chưa VAT. Khách được chiết khấu thêm 4% theo thông báo của CĐT, tính theo bảng giá 01a: 4% trên đơn giá sau chiết khấu PTTT.",
+            "Chiết khấu 8,5% trên đơn giá gốc chưa VAT. Theo Thông báo 12/TB-ĐTTH, khách chọn 1 trong 2: Chủ đầu tư thuê lại 24 tháng (14 triệu/tháng với thông thủy dưới 80 m², 15 triệu từ 80 m²) hoặc chiết khấu thêm 4% theo bảng giá 01a, tính trên đơn giá sau chiết khấu PTTT.",
             "Có thể tự vay ngân hàng cho các đợt 3–10 (tổng 50% giá trị gồm VAT), ngân hàng giải ngân dần theo tiến độ, theo chính sách riêng của ngân hàng. Chủ đầu tư không hỗ trợ lãi."] }
 };
 const SH_ORDER = ["1N","01"];
@@ -400,4 +404,4 @@ function loanBrief(p){
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { SH_PLANS, SH_ORDER, planOf, nextSteps, cumTxt, costTo, loanPlan, loanHtml, loanBrief, loanNotes, selfLoanMax, SELF_ROWS, computeQuote, estimateInterest, parseMoney, parseUnit, PLANS, PLAN_ORDER, TYPES, TOWERS, THEO_DISC, NO_CK4, vnd, ty, pctTxt, esc, parseNum, DEPOSIT, DEPOSIT_SH, depositOf, MGMT_FEE };
+if (typeof module !== "undefined") module.exports = { SH_PLANS, SH_ORDER, planOf, nextSteps, cumTxt, costTo, loanPlan, loanHtml, loanBrief, loanNotes, selfLoanMax, SELF_ROWS, computeQuote, estimateInterest, parseMoney, parseUnit, PLANS, PLAN_ORDER, TYPES, TOWERS, THEO_DISC, NO_CK4, vnd, ty, pctTxt, esc, parseNum, DEPOSIT, DEPOSIT_SH, depositOf, rentOf, MGMT_FEE };
