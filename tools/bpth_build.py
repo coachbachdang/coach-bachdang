@@ -72,7 +72,7 @@ def main():
     ap.add_argument("--public-out", help="Ghi bảng giá từng căn (không trạng thái) cho trang phiếu khách tra sau khi để lại số điện thoại")
     a = ap.parse_args()
     pw = os.environ.get("BPTH_PASS")
-    if not pw or len(pw) < 12: sys.exit("Thiếu BPTH_PASS (ít nhất 12 ký tự)")
+    if not pw or len(pw) < 6: sys.exit("Thiếu BPTH_PASS (ít nhất 6 ký tự)")
     units = read_prices(a.checkgia)
     prev = prev_at = None
     if os.path.exists(a.out):
