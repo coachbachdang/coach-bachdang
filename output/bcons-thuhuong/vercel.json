@@ -16,10 +16,6 @@
     {
       "source": "/baogia-bpth/:file(engine\\.js|plans\\.js|xuat-excel\\.js|xuat-pdf\\.js|gia-can\\.json|data\\.enc\\.json)",
       "destination": "https://hoangbachdang.com/baogia-bpth/:file"
-    },
-    {
-      "source": "/chinh-sach-quyen-rieng-tu",
-      "destination": "https://hoangbachdang.com/chinh-sach-quyen-rieng-tu"
     }
   ],
   "headers": [
