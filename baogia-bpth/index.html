@@ -454,7 +454,11 @@ let FL_BANDS = [];
 const UV = u => u._v === undefined ? (u._v = unitView(u.code)) : u._v;
 const STATUS = { 0:["Còn trống","s0","st0"], 1:["Đã cọc","s1","st1"], 2:["Hoàn tất cọc","s2","st2"], 3:["Lock","s3","st3"], "-1":["Chưa có trong rổ hàng","sx","stx"] };
 const MAXES = [0, 2.5, 3, 3.5, 4, 5];
-const TYPE_SHORT = { st:"Studio", "1pn":"1PN", "2pn1":"2PN 1WC", "2pn2":"2PN 2WC", "3pn":"3PN" };
+const TYPE_SHORT = { st:"Studio", "1pn":"1PN", "2pn1":"2PN 1WC", "2pn2":"2PN 2WC", "3pn":"3PN", sh:"Shophouse" };
+/* Shophouse tầng 1 tháp A: chỉ PTTT 1N, 01 (chọn PTTT khác thì tính theo 01); chiết khấu thêm 4% theo thông báo CĐT, mặc định áp dụng */
+const isSh = u => u.type === "sh";
+const ptOf = (u, pt) => isSh(u) && !SH_ORDER.includes(pt) ? "01" : pt;
+const plU = (u, pt) => planOf(ptOf(u, pt), isSh(u));
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const store = { get(k){ try { return localStorage.getItem(k); } catch(_) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(_) {} }, del(k){ try { localStorage.removeItem(k); } catch(_) {} } };
@@ -504,13 +508,28 @@ $("#gateForm").addEventListener("submit", async e=>{
 $("#lockBtn").addEventListener("click", ()=>{ store.del(KEY_STORE); location.reload(); });
 
 /* ---------- TRẠNG THÁI GIAO DIỆN ---------- */
-const S = { od:false, tower:"all", types:new Set(), dirs:new Set(), vw:new Set(), max:0, pt:"1N", cs:"0", view:"grid", st:{0:true,1:true,2:true,3:true,"-1":true}, from:3, to:22, stack:"", sort:"price", preset:"", cust:false, cmp:[], tab:"ro", open:null, dpt:null };
+const S = { csSh:"ck4", od:false, tower:"all", types:new Set(), dirs:new Set(), vw:new Set(), max:0, pt:"1N", cs:"0", view:"grid", st:{0:true,1:true,2:true,3:true,"-1":true}, from:3, to:22, stack:"", sort:"price", preset:"", cust:false, cmp:[], tab:"ro", open:null, dpt:null };
 let D = null, U = [], BY = new Map(), HAS_ST = false;
 const avail = u => HAS_ST ? u.s === 0 : true;
+/* Shophouse chưa có trên rổ hàng chung vẫn được tìm và gợi ý, kèm nhắc hỏi admin căn còn trống */
+const canOffer = u => avail(u) || (isSh(u) && u.s < 0);
 
-function start(data){
+/* Shophouse tầng 1 tháp A: rổ hàng mã hóa chưa có dòng shophouse, lấy giá từ bảng giá công khai gia-can.json (cùng nguồn trang phiếu, khớp bảng giá SH tháp A) */
+async function addShophouse(){
+  if (U.some(isSh)) return;
+  try {
+    const r = await fetch("/baogia-bpth/gia-can.json", { cache:"no-store" }); if (!r.ok) return;
+    const g = await r.json();
+    const rows = Object.entries(g.u || {}).filter(([c, v])=>v[0] === "sh");
+    if (!rows.length) return;
+    D.towers.SH = { name: (D.towers.A && D.towers.A.name) || "Orchid", sh:true };
+    for (const [code, [type, dt, tt, dg]] of rows) U.push({ code, t:"SH", floor:1, stack:code.split("-")[1], type, dt, tt, net:Math.round(dg * tt), s:-1, dg, _v:null });
+  } catch(_) {}
+}
+async function start(data){
   D = data;
   U = data.units.map(a=>({ code:a[0], t:a[1], floor:a[2], stack:a[3], type:a[4], dt:a[5], tt:a[6], net:a[7], s:a[8], dg:a[9] }));
+  await addShophouse();
   HAS_ST = !!data.stockAt;
   document.body.classList.toggle("nost", !HAS_ST);
   U.forEach(u=>BY.set(u.code, u));
@@ -525,8 +544,8 @@ function start(data){
   $("#fPt").innerHTML = PLAN_ORDER.map(c=>`<option value="${c}">${PLANS[c].short} · ${PLANS[c].tag}</option>`).join("");
   $("#cmpPt").innerHTML = $("#fPt").innerHTML;
   $("#vPt").innerHTML += PLAN_ORDER.filter(c=>c!=="02").map(c=>`<option value="${c}">${PLANS[c].short} · ${PLANS[c].title}</option>`).join("");
-  $("#vType").innerHTML += Object.entries(TYPES).filter(([k,t])=>!t.sh).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join("");
-  $("#fType").innerHTML = `<button class="chip" type="button" data-t="" aria-pressed="true">Tất cả</button>` + Object.keys(TYPES).filter(k=>!TYPES[k].sh).map(k=>`<button class="chip" type="button" data-t="${k}" aria-pressed="false">${TYPE_SHORT[k]}</button>`).join("");
+  $("#vType").innerHTML += Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join("");
+  $("#fType").innerHTML = `<button class="chip" type="button" data-t="" aria-pressed="true">Tất cả</button>` + Object.keys(TYPES).map(k=>`<button class="chip" type="button" data-t="${k}" aria-pressed="false">${TYPE_SHORT[k]}</button>`).join("");
   const fl0 = floors[0] || 3, fl1 = floors[floors.length-1] || 22;
   FL_BANDS = [[fl0, fl1, "Tất cả"], [fl0, 8, `Thấp ${fl0}–8`], [9, 15, "Giữa 9–15"], [16, fl1, `Cao 16–${fl1}`]];
   $("#fFl").innerHTML = FL_BANDS.map(([a,b,l])=>`<button class="chip" type="button" data-fl="${a}-${b}" aria-pressed="false">${l}</button>`).join("");
@@ -542,9 +561,11 @@ function start(data){
 /* ---------- TÍNH GIÁ (có bộ nhớ đệm theo PTTT + chính sách) ---------- */
 const QC = new Map();
 function quoteOf(u, pt = S.pt, cs = S.cs){
+  const sh = isSh(u);
+  if (sh) { pt = ptOf(u, pt); cs = S.csSh; }
   const k = u.code + "|" + pt + "|" + cs;
   let q = QC.get(k);
-  if (!q) { q = computeQuote(0, pt, cs, { dg:u.dg, tt:u.tt }); QC.set(k, q); }
+  if (!q) { q = computeQuote(0, pt, cs, { dg:u.dg, tt:u.tt, sh }, sh); QC.set(k, q); }
   return q;
 }
 const T = (u, pt, cs) => quoteOf(u, pt, cs).T;
@@ -610,14 +631,14 @@ function renderTowers(){
     return `<button class="tw" type="button" data-tw="${key}" aria-pressed="${S.tower===key}"><div class="h"><b>${name}</b><span>${us.length} căn</span></div>`+
       `<div class="p">${HAS_ST ? `Trống <b>${free.length}</b>` : `Khớp lọc <b>${free.length}</b>`}${min ? ` · từ <em>${tyS(min)} tỷ</em>` : ""}</div></button>`;
   };
-  $("#towers").innerHTML = card("all", `Cả ${towers.length} tòa`) + towers.map(k=>card(k, `Tòa ${k} · ${D.towers[k].name}`)).join("");
+  $("#towers").innerHTML = card("all", `Cả ${towers.filter(k=>!D.towers[k].sh).length} tòa${D.towers.SH ? " + shophouse" : ""}`) + towers.map(k=>card(k, D.towers[k].sh ? "Shophouse · tầng 1 tháp A" : `Tòa ${k} · ${D.towers[k].name}`)).join("");
 }
 
 function renderSummary(){
   const us = U.filter(u=>inTower(u) && match(u));
   const free = us.filter(avail).length;
   const parts = [];
-  parts.push(S.tower === "all" ? "cả các tòa" : `tòa ${S.tower}`);
+  parts.push(S.tower === "all" ? "cả các tòa" : D.towers[S.tower] && D.towers[S.tower].sh ? "shophouse tầng 1 tháp A" : `tòa ${S.tower}`);
   if (S.types.size) parts.push([...S.types].map(k=>TYPE_SHORT[k]).join(", "));
   if (S.max) parts.push(`≤ ${S.max.toLocaleString("vi-VN")} tỷ`);
   if (S.from !== +$("#fFrom").options[0]?.value || S.to !== +$("#fTo").options[$("#fTo").options.length-1]?.value) parts.push(`tầng ${S.from}–${S.to}`);
@@ -625,7 +646,8 @@ function renderSummary(){
   if (S.dirs.size) parts.push(`hướng ${[...S.dirs].join(", ")}`);
   if (S.vw.size) parts.push([...S.vw].map(k=>({ noi:"view nội khu", ngoai:"view ngoại khu", goc:"căn góc" })[k]).join(", "));
   if (S.sort === "top5" && S.view === "list") parts.push("top 5 rẻ nhất mỗi loại");
-  const cs = S.cs === "thue" ? " · chọn thuê lại" : S.cs === "ck4" ? (NO_CK4.includes(S.pt) ? " · CK 4% không áp dụng PTTT này" : " · đã trừ CK 4%") : "";
+  const cs = (S.cs === "thue" ? " · chọn thuê lại" : S.cs === "ck4" ? (NO_CK4.includes(S.pt) ? " · CK 4% không áp dụng PTTT này" : " · đã trừ CK 4%") : "") +
+    (us.some(isSh) ? ` · shophouse theo ${SH_ORDER.includes(S.pt) ? PLANS[S.pt].short : "PTTT 01"}${S.csSh === "ck4" ? ", đã trừ CK 4% theo TB CĐT" : ""}` : "");
   $("#summary").innerHTML = (HAS_ST ? `<b>${free}</b> căn trống` + (S.cust ? "" : ` / ${us.length} căn đang hiện`) : `<b>${us.length}</b> căn`) + ` · ${parts.join(" · ")} · giá theo <b>${PLANS[S.pt].short}</b>${cs}` +
     (HAS_ST ? (S.od ? `<div class="small int" style="margin-top:4px">Đang lọc: cọc quá hạn hoàn tất, có thể sắp bung. Bấm lại thanh "Hôm nay" để bỏ lọc.</div>` : "") : `<div class="small int" style="color:#8a4b12;margin-top:4px">${liveNote()}</div>`);
 }
@@ -662,7 +684,7 @@ function renderGrid(){
     const head = `<tr><th class="fl">Tầng</th>${cols.map(s=>`<th>${s}<small>${typeOf(s)}</small></th>`).join("")}</tr>`;
     const body = floors.map(f=>`<tr><td class="fl">${f}</td>${cols.map(s=>{ const u = map.get(f + "-" + s); return `<td>${u ? cellHtml(u) : `<span class="cell none"></span>`}</td>`; }).join("")}</tr>`).join("");
     const free = us.filter(u=>avail(u) && baseMatch(u)).length;
-    return `<div class="tower-h"><h2>Tòa ${t} · ${D.towers[t].name}</h2><span class="small muted">${free} căn ${HAS_ST ? "trống " : ""}khớp lọc</span></div><div class="grid-wrap"><table class="fg num"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    return `<div class="tower-h"><h2>${D.towers[t].sh ? `Shophouse · tầng 1 tháp A ${D.towers[t].name}` : `Tòa ${t} · ${D.towers[t].name}`}</h2><span class="small muted">${free} căn ${HAS_ST ? "trống " : ""}khớp lọc</span></div><div class="grid-wrap"><table class="fg num"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
   }).join("") || `<div class="empty">Không có căn nào khớp bộ lọc.</div>`;
   if (towers.some(t=>U.some(u=>u.t===t))) $("#view").insertAdjacentHTML("beforeend", `<p class="small muted" style="margin:8px 2px 0">Ô để trống: căn chưa có trong bảng giá đợt này. Số trên ô: vị trí căn và tổng giá gồm VAT (tỷ).</p>`);
 }
@@ -677,13 +699,13 @@ function rowHtml(u, extra=""){
   const st = stOf(u); const q = quoteOf(u);
   return `<button class="row" type="button" data-u="${u.code}"><div><div class="code">${u.code}</div><span class="st ${st[2]} int">${st[0]}</span></div>`+
     `<div class="meta">${TYPES[u.type].name} · ${u.dt.toLocaleString("vi-VN")} m² · tầng ${u.floor}${UV(u) ? ` · ${UV(u).dirs.join(", ")} · ${UV(u).kinds.map(k=>VIEW_KIND[k]).join(" + ")}${UV(u).corner ? " · góc" : ""}` : ""}<br>Tự có đến HĐMB ${ty(q.toHD)}${extra}</div>`+
-    `<div class="price num">${tyS(q.T)} tỷ<small>${PLANS[S.pt].short}</small></div></button>`;
+    `<div class="price num">${tyS(q.T)} tỷ<small>${plU(u, S.pt).short}</small></div></button>`;
 }
 /* Top 5 rẻ nhất mỗi loại căn, theo tòa, bộ lọc, trạng thái và giá theo PTTT đang chọn */
 function renderTop5(){
   const all = U.filter(u=>inTower(u) && match(u));
   const onlyFree = HAS_ST && ALL_ST.every(s=>!!S.st[s] === (s === 0));
-  const html = Object.keys(TYPES).filter(k=>!TYPES[k].sh && (!S.types.size || S.types.has(k))).map(k=>{
+  const html = Object.keys(TYPES).filter(k=>!S.types.size || S.types.has(k)).map(k=>{
     const us = all.filter(u=>u.type === k).sort((a,b)=>T(a)-T(b));
     if (!us.length) return "";
     return `<div class="grp-h"><h3>${TYPES[k].name}</h3><span class="small muted">${Math.min(5, us.length)} rẻ nhất / ${us.length} căn ${onlyFree ? "trống" : "khớp lọc"}</span></div>` +
@@ -701,23 +723,25 @@ function renderList(){
 
 /* ---------- CHI TIẾT CĂN ---------- */
 function shareLink(u, pt, cs){
+  const sh = isSh(u); pt = ptOf(u, pt); if (sh) cs = S.csSh;
   const g = u.net + Math.round(u.net * VAT_RATE);
   const p = new URLSearchParams({ ma:u.code, loai:u.type, dt:String(u.dt).replace(".", ","), gia:g.toLocaleString("vi-VN"), theo:"02", pt, cs, dg:u.dg, tt:String(u.tt).replace(".", ",") });
   const L = { r1:LOAN.r1, yr:LOAN.y, mt:LOAN.mt, th:LOAN.M, ls:LOAN.r0, n0:LOAN.n0 }, DEF = { r1:"11", yr:"30", mt:"goc", th:"24", ls:"10,7", n0:"18" };
   for (const [k,v] of Object.entries(L)) if (v && v !== DEF[k]) p.set(k, v);
   if ((pt === "1N" || pt === "01") && LOAN.amt && LOAN.amtFor === u.code) p.set("vt", LOAN.amt);
   if (LOAN.bg) { p.set("vbg", "1"); if (LOAN.r2) p.set("r2", LOAN.r2); }
-  if (cs === "0") p.delete("cs");
+  if (cs === "0" && !sh) p.delete("cs");   /* phiếu shophouse luôn ghi rõ lựa chọn chiết khấu 4% */
   return PHIEU_URL + "?" + p.toString();
 }
 function zaloText(u, pt, cs){
-  const q = quoteOf(u, pt, cs), pl = PLANS[pt], t = TYPES[u.type];
+  const sh = isSh(u); pt = ptOf(u, pt); if (sh) cs = S.csSh;
+  const q = quoteOf(u, pt, cs), pl = planOf(pt, sh), t = TYPES[u.type];
   const lines = [
     "Báo giá tham khảo Bcons Central Park",
-    `Căn ${u.code} · tòa ${D.towers[u.t].name} · tầng ${u.floor} · ${t.name}`,
+    sh ? `Căn ${u.code} · shophouse tầng 1 tháp A ${D.towers[u.t].name}` : `Căn ${u.code} · tòa ${D.towers[u.t].name} · tầng ${u.floor} · ${t.name}`,
     `Diện tích tim tường ${u.dt.toLocaleString("vi-VN")} m², thông thủy ${u.tt.toLocaleString("vi-VN")} m²`,
     `Phương thức: ${pl.short} · ${pl.title}`,
-    cs === "thue" ? `Chủ đầu tư thuê lại ${t.rent} triệu/tháng x 24 tháng = ${(t.rent*24).toLocaleString("vi-VN")} triệu, giá căn không đổi` : (cs === "ck4" && q.disc4 ? `Đã trừ chiết khấu thêm 4%: ${vnd(q.disc4)}` : ""),
+    cs === "thue" && !sh ? `Chủ đầu tư thuê lại ${t.rent} triệu/tháng x 24 tháng = ${(t.rent*24).toLocaleString("vi-VN")} triệu, giá căn không đổi` : (cs === "ck4" && q.disc4 ? `Đã trừ chiết khấu thêm 4%${sh ? " theo thông báo CĐT" : ""}: ${vnd(q.disc4)}` : ""),
     "",
     `Tổng giá trị gồm VAT: ${vnd(q.T)}`,
     `Phí bảo trì 2%: ${vnd(q.fee)}`,
@@ -726,7 +750,7 @@ function zaloText(u, pt, cs){
     ...loanBrief(loanPlan(q, loanOpts(u, pt))),
     "",
     "Tiến độ thanh toán",
-    ...q.rows.map(r=>`Đợt ${r.n} · ${r.pct}% · ${r.when}: ${vnd(r.net + r.vat + r.fee)}${r.src==="bank" ? " (ngân hàng)" : ""}${r.fee ? " (gồm phí bảo trì)" : ""}`),
+    ...q.rows.map(r=>`Đợt ${r.n} · ${r.pct}% · ${r.when}: ${vnd(r.net + r.vat + r.fee)}${r.src==="bank" ? " (ngân hàng)" : ""}${r.fee ? " (gồm phí bảo trì)" : ""}${sh && r.n === 1 ? ` (đã gồm ${ty(q.dep)} cọc đăng ký, không hoàn lại)` : ""}`),
     "",
     "Giá trị ràng buộc theo báo giá mã căn của Chủ đầu tư và HĐMB",
     `Xem phiếu đầy đủ: ${shareLink(u, pt, cs)}`,
@@ -743,25 +767,29 @@ function openUnit(code){
 function closeUnit(){ $("#ov").hidden = true; document.body.style.overflow = ""; const c = S.open; S.open = null; S.dpt = null; writeHash(); const el = document.querySelector(`[data-u="${c}"]`); el && el.focus(); }
 function drawUnit(){
   const u = BY.get(S.open); const st = stOf(u); const t = TYPES[u.type];
-  const pt = S.dpt, q = quoteOf(u, pt, S.cs), pl = PLANS[pt];
+  const sh = isSh(u), pt = ptOf(u, S.dpt), q = quoteOf(u, pt, S.cs), pl = planOf(pt, sh);
   const iBG = q.rows.length - 2;
   $("#dlg").innerHTML =
     `<div class="sh-top"><div class="ttl"><div class="row1"><h2 id="dTitle">${u.code}</h2><span class="st ${st[2]} int">${st[0]}</span></div><div class="sub">${t.name} · ${pl.short} · <b>${tyS(q.T)} tỷ</b></div></div><button class="icon-btn x" type="button" data-act="close" aria-label="Đóng">✕</button></div>`+
-    `<div class="facts"><div><span>Tòa</span><b>${u.t} · ${D.towers[u.t].name}</b></div><div><span>Tầng</span><b>${u.floor}</b></div><div><span>Loại</span><b>${t.name}</b></div>`+
+    `<div class="facts"><div><span>Tòa</span><b>${sh ? "A" : u.t} · ${D.towers[u.t].name}</b></div><div><span>Tầng</span><b>${u.floor}</b></div><div><span>Loại</span><b>${t.name}</b></div>`+
     `<div><span>Tim tường</span><b>${u.dt.toLocaleString("vi-VN")} m²</b></div><div><span>Thông thủy</span><b>${u.tt.toLocaleString("vi-VN")} m²</b></div><div><span>Giá/m² tim tường, chưa VAT</span><b>${(q.N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} tr</b></div></div>`+
-    (unitView(u.code) ? `<p class="small" style="margin:-4px 0 0">${unitViewTxt(u.code)}<br><span class="muted">${VIEW_NOTE}</span></p>` : "")+
-    (planInfo(u.code) ? `<details class="c48"${S.planOpen ? " open" : ""} id="plD"><summary>Mặt bằng căn và vị trí trên tầng · mẫu <b>${planInfo(u.code).u.m}</b></summary>${planBlockHtml(u.code)}</details>` : "")+
+    (!sh && unitView(u.code) ? `<p class="small" style="margin:-4px 0 0">${unitViewTxt(u.code)}<br><span class="muted">${VIEW_NOTE}</span></p>` : "")+
+    (!sh && planInfo(u.code) ? `<details class="c48"${S.planOpen ? " open" : ""} id="plD"><summary>Mặt bằng căn và vị trí trên tầng · mẫu <b>${planInfo(u.code).u.m}</b></summary>${planBlockHtml(u.code)}</details>` : "")+
     (HAS_ST && (u.coc || u.dl || u.ht) ? `<p class="small int" style="margin:-4px 0 0">${u.coc ? `Cọc ngày ${esc(u.coc)}` : ""}${u.dl ? ` · hạn hoàn tất ${esc(u.dl)}` : ""}${u.ht ? ` · đã vào tiền ${esc(u.ht)}` : ""}${u.od ? ` · <b style="color:#9b2c1f">quá hạn, có thể sắp bung</b>` : ""}</p>` : "")+
-    `<div class="seg" role="group" aria-label="Chính sách 12/TB" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr)">`+
-      [["0","Chưa áp dụng"],["thue","Thuê lại 24 th"],["ck4","CK thêm 4%"]].map(([v,l])=>`<button type="button" data-cs="${v}" aria-pressed="${S.cs===v}">${l}</button>`).join("")+`</div>`+
+    (sh ? `<div class="note-box">Shophouse: chỉ PTTT 1N, 01; không có phương thức vay được Chủ đầu tư hỗ trợ lãi, khách tự vay ngân hàng được. Cọc đăng ký <b>50 triệu, không hoàn lại</b>, kết chuyển vào đợt 1; hoàn tất đợt 1 (5%) trong 7 ngày kể từ ngày cọc.</div>`+
+      `<div class="seg" role="group" aria-label="Chiết khấu thêm 4% shophouse" style="width:100%;display:grid;grid-template-columns:repeat(2,1fr)">`+
+      [["0","Không áp dụng"],["ck4","CK thêm 4% · TB CĐT"]].map(([v,l])=>`<button type="button" data-cssh="${v}" aria-pressed="${S.csSh===v}">${l}</button>`).join("")+`</div>`
+    : `<div class="seg" role="group" aria-label="Chính sách 12/TB" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr)">`+
+      [["0","Chưa áp dụng"],["thue","Thuê lại 24 th"],["ck4","CK thêm 4%"]].map(([v,l])=>`<button type="button" data-cs="${v}" aria-pressed="${S.cs===v}">${l}</button>`).join("")+`</div>`)+
     `<table class="pt-t num"><thead><tr><th>Phương thức</th><th>Tổng gồm VAT</th><th>Đến HĐMB</th><th>Ngân hàng</th></tr></thead><tbody>`+
-      PLAN_ORDER.map(c=>{ const x = quoteOf(u, c, S.cs); return `<tr data-pt="${c}" class="${c===pt ? "on" : ""}" tabindex="0" aria-selected="${c===pt}"><td><b>${PLANS[c].short}</b><small>${PLANS[c].title}</small></td><td><b>${tyS(x.T)}</b></td><td>${ty(x.toHD)}</td><td>${x.bank ? ty(x.bank) : "—"}</td></tr>`; }).join("")+
+      (sh ? SH_ORDER : PLAN_ORDER).map(c=>{ const x = quoteOf(u, c, S.cs), P = planOf(c, sh); return `<tr data-pt="${c}" class="${c===pt ? "on" : ""}" tabindex="0" aria-selected="${c===pt}"><td><b>${P.short}</b><small>${P.title}</small></td><td><b>${tyS(x.T)}</b></td><td>${ty(x.toHD)}</td><td>${x.bank ? ty(x.bank) : "—"}</td></tr>`; }).join("")+
     `</tbody></table>`+
     c48Box(u)+
-    (S.cs === "thue" ? `<div class="note-box">Chủ đầu tư thuê lại <b>${t.rent} triệu/tháng × 24 tháng = ${(t.rent*24).toLocaleString("vi-VN")} triệu</b>, trong 24 tháng kể từ thông báo bàn giao. Giá căn không đổi. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.</div>` : "")+
-    (S.cs === "ck4" ? `<div class="note-box">${q.disc4 ? `Đã trừ chiết khấu thêm 4%: <b>${vnd(q.disc4)}</b> (4% trên giá sau chiết khấu ${pl.short}, chưa VAT).` : `Chiết khấu thêm 4% không áp dụng cho ${pl.short} (file check giá 14/11/2026).`}</div>` : "")+
+    (!sh && S.cs === "thue" ? `<div class="note-box">Chủ đầu tư thuê lại <b>${t.rent} triệu/tháng × 24 tháng = ${(t.rent*24).toLocaleString("vi-VN")} triệu</b>, trong 24 tháng kể từ thông báo bàn giao. Giá căn không đổi. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.</div>` : "")+
+    (sh ? (q.disc4 ? `<div class="note-box">Đã trừ chiết khấu thêm 4% theo thông báo CĐT: <b>${vnd(q.disc4)}</b> (bảng giá ${pt === "1N" ? "01Na" : "01a"}, 4% trên đơn giá sau chiết khấu ${pl.short}).</div>` : "") :
+     S.cs === "ck4" ? `<div class="note-box">${q.disc4 ? `Đã trừ chiết khấu thêm 4%: <b>${vnd(q.disc4)}</b> (4% trên giá sau chiết khấu ${pl.short}, chưa VAT).` : `Chiết khấu thêm 4% không áp dụng cho ${pl.short} (file check giá 14/11/2026).`}</div>` : "")+
     `<div><div class="small muted" style="font-weight:600;margin-bottom:4px">Tiến độ ${pl.short} · tổng ${vnd(q.T)} + phí bảo trì ${vnd(q.fee)}</div><div class="sched num">`+
-      q.rows.map((r,i)=>`<div><span>${r.n}</span><span>${r.pct}% · ${r.when}${r.fee ? `<small>gồm phí bảo trì ${vnd(r.fee)}</small>` : ""}${i===0 ? `<small>đã gồm 30 triệu cọc đăng ký</small>` : ""}</span><b>${vnd(r.net + r.vat + r.fee)}${r.src==="bank" ? `<small>ngân hàng</small>` : ""}</b></div>`).join("")+
+      q.rows.map((r,i)=>`<div><span>${r.n}</span><span>${r.pct}% · ${r.when}${r.fee ? `<small>gồm phí bảo trì ${vnd(r.fee)}</small>` : ""}${i===0 ? `<small>đã gồm ${ty(q.dep || DEPOSIT)} cọc đăng ký${sh ? ", không hoàn lại" : ""}</small>` : ""}</span><b>${vnd(r.net + r.vat + r.fee)}${r.src==="bank" ? `<small>ngân hàng</small>` : ""}</b></div>`).join("")+
     `</div></div>`+
     loanBox(u, q, pt)+
     altBox(u, pt)+
@@ -771,15 +799,16 @@ function drawUnit(){
       `<button class="btn btn-ghost" type="button" data-act="xlcf">Excel dòng tiền</button>`+
       `<button class="btn btn-ghost" type="button" data-act="xlov">Excel tổng quan</button>`+
       `<a class="btn btn-ghost wide" href="${shareLink(u, pt, S.cs)}" target="_blank" rel="noopener">Mở phiếu báo giá đầy đủ</a></div>`+
-    `<p class="small muted int">${HAS_ST ? `Trạng thái đọc trực tiếp từ rổ hàng chung lúc ${D.stockAt}. Trước khi nhận cọc vẫn xác nhận lại với admin.` : liveNote()}</p>`;
+    `<p class="small muted int">${sh && u.s < 0 ? "Shophouse chưa có trên rổ hàng chung: hỏi admin căn còn trống trước khi báo khách. " : ""}${HAS_ST ? `Trạng thái đọc trực tiếp từ rổ hàng chung lúc ${D.stockAt}. Trước khi nhận cọc vẫn xác nhận lại với admin.` : liveNote()}</p>`;
 }
 
 /* Xuất Excel cho căn đang mở: dòng tiền hằng tháng, tổng quan báo giá (xuat-excel.js) */
 function xlCtxU(u){
-  const pt = S.dpt || S.pt, q = quoteOf(u, pt, S.cs), t = TYPES[u.type], o = loanOpts(u, pt), pi = planInfo(u.code);
+  const sh = isSh(u), pt = ptOf(u, S.dpt || S.pt), cs = sh ? S.csSh : S.cs, q = quoteOf(u, pt, cs), t = TYPES[u.type], o = loanOpts(u, pt), pi = sh ? null : planInfo(u.code);
   return { unit:{ code:u.code, tower:D.towers[u.t].name, floor:u.floor, typeName:t.name, dt:u.dt, tt:u.tt, model: pi ? pi.u.m : "" },
-    pt, cs:S.cs, q, lp:loanPlan(q, o), o, today:new Date().toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}), kh:"", manual:false,
-    link:shareLink(u, pt, S.cs), rentM:t.rent, getQ:c=>quoteOf(u, c, S.cs), cmpOpts:c=>({ ...loanOpts(u, c), selfLoan: c === "1N" || c === "01" }), cmpSelf:true };
+    pt, cs, q, lp:loanPlan(q, o), o, today:new Date().toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}), kh:"", manual:false,
+    link:shareLink(u, pt, cs), rentM:t.rent, getQ:c=>quoteOf(u, c, cs), cmpOpts:c=>({ ...loanOpts(u, c), selfLoan: c === "1N" || c === "01" }), cmpSelf:true,
+    sh, plans: c => planOf(c, sh), order: sh ? SH_ORDER : PLAN_ORDER };
 }
 
 /* ---------- KẾ HOẠCH VAY (dùng loanPlan/loanHtml chung trong engine.js) ---------- */
@@ -792,7 +821,7 @@ function altUnits(u, pt, n = 3){
   const v0 = UV(u), T0 = quoteOf(u, pt, S.cs).T;
   const out = [];
   for (const x of U) {
-    if (x === u || x.type !== u.type || !avail(x)) continue;
+    if (x === u || x.type !== u.type || !canOffer(x)) continue;
     const v = UV(x), T = quoteOf(x, pt, S.cs).T, dp = Math.abs(T - T0) / T0;
     const sameStack = x.stack === u.stack, sameTower = x.t === u.t;
     const sameView = !!(v && v0 && v.kinds.some(k=>v0.kinds.includes(k))), sameDir = !!(v && v0 && v.dirs.some(d=>v0.dirs.includes(d)));
@@ -815,10 +844,10 @@ function altBox(u, pt){
   const alts = altUnits(u, pt);
   if (!alts.length) return "";
   const dTxt = d => Math.abs(d) < 5e5 ? "giá gần bằng" : `${d > 0 ? "+" : "−"}${ty(Math.abs(d))}`;
-  return `<div class="alt"><div class="small muted" style="font-weight:600;margin-bottom:6px">3 căn thay thế tương tự${HAS_ST ? " · còn trống" : ""} · cùng loại ${TYPES[u.type].name}</div><div class="list">`+
+  return `<div class="alt"><div class="small muted" style="font-weight:600;margin-bottom:6px">3 căn thay thế tương tự${isSh(u) ? " · hỏi admin căn còn trống" : HAS_ST ? " · còn trống" : ""} · cùng loại ${TYPES[u.type].name}</div><div class="list">`+
     alts.map(a=>`<button class="row" type="button" data-u="${a.x.code}"><div><div class="code">${a.x.code}</div><span class="st st0">${dTxt(a.d)}</span></div>`+
       `<div class="meta">${a.x.dt.toLocaleString("vi-VN")} m² · tầng ${a.x.floor}${a.v ? ` · ${a.v.dirs.join(", ")} · ${a.v.kinds.map(k=>VIEW_KIND[k]).join(" + ")}` : ""}${a.why.length ? `<br>${a.why.join(" · ")}` : ""}</div>`+
-      `<div class="price num">${tyS(a.T)} tỷ<small>${PLANS[pt].short}</small></div></button>`).join("")+
+      `<div class="price num">${tyS(a.T)} tỷ<small>${plU(a.x, pt).short}</small></div></button>`).join("")+
     `</div>${HAS_ST ? "" : `<p class="small muted" style="margin:4px 0 0">Chưa đọc được rổ hàng nên chưa lọc căn trống, kiểm tra trước khi gửi khách.</p>`}`+
     `<button class="btn btn-ghost btn-sm" type="button" data-act="altzalo" style="margin-top:8px">Chép tin Zalo gợi ý 3 căn này</button></div>`;
 }
@@ -826,7 +855,7 @@ function altZaloText(u, pt){
   const alts = altUnits(u, pt), t = TYPES[u.type];
   const lines = [`Em gửi anh chị thêm ${alts.length} căn cùng loại ${t.name}, giá gần căn ${u.code} để anh chị tham khảo`, ""];
   for (const a of alts) lines.push(`${a.x.code} · tòa ${D.towers[a.x.t].name} · tầng ${a.x.floor} · ${a.x.dt.toLocaleString("vi-VN")} m²${a.v ? ` · hướng ${a.v.dirs.join(", ")}, view ${a.v.kinds.map(k=>VIEW_KIND[k]).join(" và ")}` : ""} · ${tyS(a.T)} tỷ`);
-  lines.push("", `Giá theo ${PLANS[pt].short}, tổng gồm VAT, theo bảng giá hiện hành`, "Căn còn trống hay không em xác nhận lại khi anh chị chọn");
+  lines.push("", `Giá theo ${plU(u, pt).short}${isSh(u) && S.csSh === "ck4" ? ", đã trừ chiết khấu thêm 4% theo thông báo CĐT" : ""}, tổng gồm VAT, theo bảng giá hiện hành`, "Căn còn trống hay không em xác nhận lại khi anh chị chọn");
   return lines.join("\n");
 }
 /* Chênh lệch đến tháng 48 tách hai phần, không hiện tổng chi phí tiền tỷ: giá + phí bảo trì, và tiền lãi (cùng mốc tháng 48) */
@@ -838,11 +867,12 @@ function diffTxt(qa, ka, qb, kb){
 }
 /* So sánh cùng vay 50% đến tháng 48, theo giả định ở ô Kế hoạch vay */
 function c48Box(u){
-  const r = PLAN_ORDER.map(c=>{ const q = quoteOf(u, c, S.cs); return { c, q, k: costTo(q, { ...loanOpts(u, c), selfLoan: c === "1N" || c === "01" }) }; }).sort((a,b)=>a.k.total - b.k.total);
+  const sh = isSh(u), PL = c => planOf(c, sh);
+  const r = (sh ? SH_ORDER : PLAN_ORDER).map(c=>{ const q = quoteOf(u, c, S.cs); return { c, q, k: costTo(q, { ...loanOpts(u, c), selfLoan: c === "1N" || c === "01" }) }; }).sort((a,b)=>a.k.total - b.k.total);
   const best = r[0];
-  return `<details class="c48"><summary>Cùng vay 50%, tính đến tháng ${best.k.H}: tiết kiệm nhất <b>${PLANS[best.c].short}</b></summary>`+
+  return `<details class="c48"><summary>Cùng vay 50%, tính đến tháng ${best.k.H}: tiết kiệm nhất <b>${PL(best.c).short}</b></summary>`+
     `<table class="pt-t num"><thead><tr><th>Phương thức</th><th>Lãi đến T${best.k.H}</th><th>Tốn hơn</th></tr></thead><tbody>`+
-    r.map(x=>`<tr data-pt="${x.c}"><td><b>${PLANS[x.c].short}</b><small>${PLANS[x.c].title}</small></td><td>${x.k.iH >= 1 ? ty(x.k.iH) : "0"}</td><td>${x === best ? "<b>Tiết kiệm nhất</b>" : `<b>+${ty(x.k.total - best.k.total)}</b><small>${diffTxt(x.q, x.k, best.q, best.k)}</small>`}</td></tr>`).join("")+
+    r.map(x=>`<tr data-pt="${x.c}"><td><b>${PL(x.c).short}</b><small>${PL(x.c).title}</small></td><td>${x.k.iH >= 1 ? ty(x.k.iH) : "0"}</td><td>${x === best ? "<b>Tiết kiệm nhất</b>" : `<b>+${ty(x.k.total - best.k.total)}</b><small>${diffTxt(x.q, x.k, best.q, best.k)}</small>`}</td></tr>`).join("")+
     `</tbody></table><p class="small muted" style="margin:6px 0 0">Tốn hơn = chênh giá và phí bảo trì 2% + chênh lãi so với cách tiết kiệm nhất. Cột lãi và cột tốn hơn cùng tính đến tháng ${best.k.H} sau ký HĐMB, lúc mọi ưu đãi lãi đã hết. 1N, 01 tính tự vay 50%. Giả định lãi, thời hạn, tháng bàn giao, cách trả theo ô Kế hoạch vay bên dưới.${best.k.over24 ? " Bàn giao quá 24 tháng: phần lãi vượt của 02, 05 cần xác nhận với CĐT." : ""}</p></details>`;
 }
 function loanBox(u, q, pt){
@@ -852,7 +882,7 @@ function loanBox(u, q, pt){
   const f = (k, lab, mode="decimal", ph="") => `<label>${lab}<input type="text" inputmode="${mode}" data-loan="${k}" value="${esc(k === "amt" && LOAN.amtFor !== u.code ? "" : LOAN[k])}"${ph ? ` placeholder="${ph}"` : ""}></label>`;
   const head = self1N ? `Kế hoạch vay · khoản 50% là ${ty(full)}${pt === "01" ? " (đợt 3–10)" : ""}` : full ? `Kế hoạch vay · ngân hàng giải ngân ${ty(full)} (50%) theo ${PLANS[pt].short}` : "Kế hoạch vay";
   const intro = pt === "01" ? `<p class="small muted" style="margin:0">Ngân hàng giải ngân thay khách các đợt 3–10 (50% gồm VAT) theo tiến độ, khách trả lãi trên số đã giải ngân. Để trống ô số tiền vay là vay đủ. Khách vay bao nhiêu thì nhập bấy nhiêu: vượt khoản 50% thì phần vượt tính giải ngân lúc nhận nhà; khách tự thanh toán, không vay thì nhập 0.</p>`
-    : self1N ? `<p class="small muted" style="margin:0">Để trống ô số tiền vay là vay đủ khoản 50%. Khách vay bao nhiêu thì nhập bấy nhiêu: phần trong khoản 50% giải ngân trong 20 ngày sau ký HĐMB, phần vượt tính giải ngân lúc nhận nhà; vay ít hơn thì phần còn lại khách tự đóng.</p>`
+    : self1N ? `<p class="small muted" style="margin:0">Để trống ô số tiền vay là vay đủ khoản 50%. Khách vay bao nhiêu thì nhập bấy nhiêu: phần trong khoản 50% giải ngân trong ${q.sh ? 15 : 20} ngày sau ký HĐMB, phần vượt tính giải ngân lúc nhận nhà; vay ít hơn thì phần còn lại khách tự đóng.</p>`
     : full ? `<p class="small muted" style="margin:0">${PLANS[pt].short} vay đủ 50% mới hưởng trọn chính sách vay. Khách muốn vay ít hơn thì tư vấn PTTT 01 hoặc 1N, chiết khấu cao hơn và tự chọn mức vay.</p>`
     : `<p class="small muted" style="margin:0">${PLANS[pt].short}: không có khoản vay theo phương thức, khách tự đóng theo tiến độ. Khách vẫn tự vay ngân hàng được theo chính sách riêng của ngân hàng.</p>`;
   const typedL = self1N && isFinite(loanAmt(u)), overTyped = typedL && loanAmt(u) > full + 1;
@@ -884,7 +914,7 @@ function renderCompare(){
   const self = S.pt === "1N" || S.pt === "01";
   const k48 = u => costTo(quoteOf(u), { ...loanOpts(u, S.pt), selfLoan:true });
   /* Khoản vay 50%: PTTT 03, 04, 05, 02 ngân hàng giải ngân theo chính sách; 1N, 01 khách tự vay */
-  const loanOf = u => self ? selfLoanMax(quoteOf(u)) : quoteOf(u).bank;
+  const loanOf = u => self || isSh(u) ? selfLoanMax(quoteOf(u)) : quoteOf(u).bank;
   $("#cmpView").innerHTML = `<div class="cmp-wrap"><table class="cmp num"><thead><tr><th></th>${us.map(u=>`<th>${u.code}<br><button class="btn btn-ghost btn-sm" type="button" data-rm="${u.code}" style="margin-top:6px">Bỏ</button></th>`).join("")}</tr></thead><tbody>`+
     row("Tòa · tầng", u=>`${D.towers[u.t].name} · ${u.floor}`)+
     row("Loại", u=>TYPES[u.type].name)+
@@ -892,7 +922,8 @@ function renderCompare(){
     row("Thông thủy", u=>`${u.tt.toLocaleString("vi-VN")} m²`)+
     `<tr class="int"><td>Trạng thái</td>${us.map(u=>`<td><span class="st ${stOf(u)[2]}">${stOf(u)[0]}</span></td>`).join("")}</tr>`+
     sec(`Tổng gồm VAT${S.cs==="ck4" ? " · đã trừ CK 4% nếu áp dụng" : ""}`)+
-    PLAN_ORDER.map(c=>row(PLANS[c].short, u=>tyS(quoteOf(u,c,S.cs).T) + " tỷ", u=>quoteOf(u,c,S.cs).T)).join("")+
+    PLAN_ORDER.map(c=>{ const no = u => isSh(u) && !SH_ORDER.includes(c);
+      return row(PLANS[c].short, u=>no(u) ? "—" : tyS(quoteOf(u,c,S.cs).T) + " tỷ", u=>no(u) ? Infinity : quoteOf(u,c,S.cs).T); }).join("")+
     sec(`Theo ${PLANS[S.pt].short}`)+
     row("Đơn giá / m² tim tường, chưa VAT", u=>`${(quoteOf(u).N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} triệu`, u=>quoteOf(u).N/u.dt)+
     row("① Tự có đến HĐMB", u=>ty(quoteOf(u).toHD), u=>quoteOf(u).toHD)+
@@ -906,6 +937,7 @@ function renderCompare(){
       return row("Tốn hơn căn tiết kiệm nhất<br><small>đến tháng 48</small>", u=>{ const k = k48(u), d = k.total - kb.total;
         return d < 0.5 ? "<b>Tiết kiệm nhất</b>" : `+${ty(d)}<br><small>${diffTxt(quoteOf(u), k, qb, kb)}</small>`; }); })() : "")+
     `</tbody></table></div>`+
+    (us.some(isSh) ? `<p class="small muted" style="margin:6px 2px 0">Shophouse chỉ có PTTT 1N, 01${SH_ORDER.includes(S.pt) ? "" : `; phần theo ${PLANS[S.pt].short} của shophouse tính theo PTTT 01`}${S.csSh === "ck4" ? "; đã trừ chiết khấu thêm 4% theo thông báo CĐT" : ""}; tự vay ngân hàng, không có hỗ trợ lãi của CĐT.</p>` : "")+
     `<p class="small muted" style="margin:6px 2px 0">Dấu ✓: con số thấp nhất trong hàng. Đơn giá tính trên diện tích tim tường theo bảng giá, chưa VAT; sổ hồng ghi diện tích thông thủy. ③ là tổng tiền khách tự bỏ ra từ lúc ký đến trước bàn giao; ③ + ② + ④ + ⑤ = giá gồm VAT + phí bảo trì. Dòng lãi và dòng tốn hơn cùng tính đến tháng 48 sau ký HĐMB, cùng vay 50%, giả định lãi theo ô Kế hoạch vay trong chi tiết căn; tốn hơn = chênh giá và phí bảo trì + chênh lãi so với căn tiết kiệm nhất.</p>`+
     `<div class="cmp-acts" style="margin-top:10px"><button class="btn btn-primary" type="button" id="cmpZalo">Chép tin Zalo so sánh</button><button class="btn btn-ghost" type="button" id="cmpClear">Xóa hết</button></div>`;
 }
@@ -917,7 +949,8 @@ function cmpZaloText(){
   for (const u of us) {
     const q = quoteOf(u);
     out.push(`${u.code} · ${TYPES[u.type].name} · tầng ${u.floor} · ${u.dt.toLocaleString("vi-VN")} m² tim tường (${u.tt.toLocaleString("vi-VN")} m² thông thủy)`);
-    const self = S.pt === "1N" || S.pt === "01", loan = self ? selfLoanMax(q) : q.bank;
+    if (isSh(u)) out.push(`Shophouse giá theo ${plU(u, S.pt).short}${S.csSh === "ck4" && q.disc4 ? ", đã trừ chiết khấu thêm 4% theo thông báo CĐT" : ""}`);
+    const self = S.pt === "1N" || S.pt === "01" || isSh(u), loan = self ? selfLoanMax(q) : q.bank;
     out.push(`Đơn giá ${(q.N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} triệu/m² tim tường, chưa VAT`);
     out.push(`Giá gồm VAT ${vnd(q.T)}`);
     out.push(`Tự có đến ký HĐMB ${vnd(q.toHD)}`);
@@ -940,9 +973,9 @@ function renderFind(){
   const tr = v => v < 0.5 ? "0" : (Math.round(v / 1e5) / 10).toLocaleString("vi-VN") + " triệu";
   const out = []; let shortPre = 0, shortAfter = 0;
   for (const u of U) {
-    if (!avail(u) || (ty1 !== "all" && u.type !== ty1)) continue;
+    if (!canOffer(u) || (ty1 !== "all" && u.type !== ty1)) continue;
     let best = null;
-    for (const c of plans) {
+    for (const c of (isSh(u) ? plans.filter(c=>SH_ORDER.includes(c)) : plans)) {
       const q = quoteOf(u, c, S.cs);
       if (q.toHD > hd * 1e9) continue;
       const selfP = c === "1N" || c === "01";
@@ -963,12 +996,12 @@ function renderFind(){
   out.sort((a,b)=>a.q.T - b.q.T);
   const note = save ? ` · có sẵn ${String(hd).replace(".", ",")} tỷ, dành ra ${tr(save)}/tháng` : " (chưa nhập số dành ra mỗi tháng nên chỉ lọc theo tiền đến HĐMB)";
   $("#findView").innerHTML = out.length ?
-    `<p class="summary"><b>${out.length}</b> căn ${HAS_ST ? "trống " : ""}phù hợp${note}${cap >= 0 ? ` · vay tối đa ${ty(cap)}` : ""}</p><div class="list">`+
+    `<p class="summary"><b>${out.length}</b> căn ${HAS_ST && !out.some(x=>isSh(x.u)) ? "trống " : ""}phù hợp${note}${cap >= 0 ? ` · vay tối đa ${ty(cap)}` : ""}</p><div class="list">`+
     out.slice(0,80).map(x=>{
       const bg = save ? (x.cashBG >= x.bgNeed - 1 ? `bàn giao đủ ${ty(x.bgNeed)}` : `bàn giao cần ${ty(x.bgNeed)}, thiếu ${ty(x.bgNeed - Math.max(0, x.cashBG))}`) : `bàn giao cần ${ty(x.bgNeed)}`;
       const bank = x.loan ? `Vay ${ty(x.loan)} · trả ngân hàng ${x.payPre >= 0.5 ? `đến ${tr(x.payPre)}/tháng trước bàn giao, ` : ""}khoảng ${tr(x.payAfter)}/tháng sau bàn giao${S.cs === "thue" ? " (đã trừ tiền thuê)" : ""}` : "Không vay";
       return `<button class="row" type="button" data-u="${x.u.code}" data-fpt="${x.c}"><div><div class="code">${x.u.code}</div><span class="st st0">${PLANS[x.c].short}</span></div>`+
-        `<div class="meta">${TYPES[x.u.type].name} · ${x.u.dt.toLocaleString("vi-VN")} m² · tầng ${x.u.floor}<br>Đến HĐMB ${ty(x.q.toHD)}${x.extra >= 0.5 ? ` · tự đóng thêm ${ty(x.extra)} trước bàn giao` : ""} · ${bg}<br>${bank}${x.short > 0.5 ? ` · tự bù ${ty(x.short)} phần không vay` : ""}</div>`+
+        `<div class="meta">${TYPES[x.u.type].name} · ${x.u.dt.toLocaleString("vi-VN")} m² · tầng ${x.u.floor}${isSh(x.u) && x.u.s < 0 ? " · chưa có trên rổ hàng, hỏi admin" : ""}<br>Đến HĐMB ${ty(x.q.toHD)}${x.extra >= 0.5 ? ` · tự đóng thêm ${ty(x.extra)} trước bàn giao` : ""} · ${bg}<br>${bank}${x.short > 0.5 ? ` · tự bù ${ty(x.short)} phần không vay` : ""}</div>`+
         `<div class="price num">${tyS(x.q.T)} tỷ<small>tổng gồm VAT</small></div></button>`; }).join("")+`</div>`
     : `<div class="empty">${cap >= 0 && !plans.some(c=>c === "1N" || c === "01") ? `${plans.map(c=>PLANS[c].short).join(", ")} cần vay đủ 50% mới có lợi, mức vay tối đa ${ty(cap)} thấp hơn khoản vay của các căn. Khách vay ít hơn thì chọn PTTT 01 hoặc 1N.` :
         save && (shortPre || shortAfter) ? `Chưa có căn trống phù hợp. ${shortPre ? `${shortPre} lựa chọn bị hụt tiền ở các đợt trước bàn giao` : ""}${shortPre && shortAfter ? "; " : ""}${shortAfter ? `${shortAfter} lựa chọn có tiền trả ngân hàng sau bàn giao vượt ${tr(save)}/tháng` : ""}. Thử tăng tiền có sẵn, số dành ra mỗi tháng, hoặc đổi phương thức.` :
@@ -1244,6 +1277,7 @@ document.addEventListener("click", async e=>{
   if (el.dataset.pt && el.closest("#dlg")) { S.dpt = el.dataset.pt; drawUnit(); return; }
   if (el.dataset.lm && el.closest("#dlg")) { LOAN.mt = el.dataset.lm; drawUnit(); return; }
   if (el.dataset.cs !== undefined && el.closest("#dlg")) { S.cs = el.dataset.cs; drawUnit(); render(); return; }
+  if (el.dataset.cssh !== undefined && el.closest("#dlg")) { S.csSh = el.dataset.cssh; drawUnit(); render(); return; }
   const act = el.dataset.act;
   if (act === "close") closeUnit();
   if (act === "cust") { S.cust = !S.cust; render(); toast(S.cust ? "Chế độ khách xem: chỉ hiện căn còn trống" : "Đã về chế độ nội bộ"); }
@@ -1325,6 +1359,12 @@ $("#searchForm").addEventListener("submit", e=>{
     render(); $("#summary").scrollIntoView({ block:"start" }); return;
   }
   if (BY.has(code)) { msg.textContent = ""; S.tower = BY.get(code).t; S.stack = ""; S.view = "grid"; S.tab = "ro"; S.od = false; render(); openUnit(code); }
+  else if (part && part[1] === "A" && part[2] && +part[2] === 1 && D.towers.SH) {
+    /* Gõ "A1" → shophouse tầng 1 tháp A */
+    S.tower = "SH"; S.tab = "ro"; S.od = false; S.preset = ""; S.types.clear(); S.max = 0; S.stack = ""; S.st = {0:true,1:true,2:true,3:true,"-1":true};
+    S.from = FL_BANDS[0][0]; S.to = FL_BANDS[0][1]; S.view = "grid";
+    msg.textContent = ""; render(); $("#summary").scrollIntoView({ block:"start" });
+  }
   else if (part && D.towers[part[1]]) {
     /* Gõ "A" → cả tòa A; gõ "A14" → tầng 14 tòa A, hiện dạng danh sách */
     S.tower = part[1]; S.tab = "ro"; S.od = false; S.preset = ""; S.types.clear(); S.max = 0; S.stack = ""; S.st = {0:true,1:true,2:true,3:true,"-1":true};
