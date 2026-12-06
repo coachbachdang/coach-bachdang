@@ -43,20 +43,21 @@ def privacy(tv, base, dom, out_dir):
         ("<p>Hoàng Bạch Đằng, chuyên viên tư vấn căn hộ, Sàn Trung Tâm | Bcons Homes.</p>",
          f"<p>{n}, chuyên viên tư vấn căn hộ, Sàn Trung Tâm | Bcons Homes.</p>"),
         ('<p>Điện thoại, Zalo: <a href="tel:0784313668">0784 313 668</a> · Email: <a href="mailto:hoangbachdang@gmail.com">hoangbachdang@gmail.com</a></p>',
-         f'<p>Điện thoại, Zalo: <a href="tel:{tel}">{ph}</a></p>\n'
-         f'    <p>Trang này và danh sách đăng ký do anh Hoàng Bạch Đằng, chuyên viên tư vấn cùng Sàn Trung Tâm | Bcons Homes, vận hành kỹ thuật. '
-         f'Thông tin anh chị gửi qua trang này được lưu trong danh sách đăng ký do anh Bạch Đằng quản lý, có ghi người tư vấn là {n}, để {n} liên hệ tư vấn cho anh chị.</p>'),
+         f'<p>Điện thoại, Zalo: <a href="tel:{tel}">{ph}</a></p>'),
         ("      <li>Với biểu mẫu trên Facebook: các câu trả lời anh chị điền trong biểu mẫu</li>\n", ""),
         ("Bạch Đằng không thu thập số căn cước", f"{n} không thu thập số căn cước"),
         ("Bạch Đằng chỉ xử lý thông tin khi anh chị đánh dấu đồng ý", f"{n} chỉ xử lý thông tin khi anh chị đánh dấu đồng ý"),
         ("bằng cách nhắn Zalo hoặc gọi 0784 313 668.", f"bằng cách nhắn Zalo hoặc gọi {ph}."),
-        ("Bạch Đằng không mua, bán, cho thuê", f"{n} và anh Bạch Đằng không mua, bán, cho thuê"),
+        ("Bạch Đằng không mua, bán, cho thuê", f"{n} không mua, bán, cho thuê"),
         ("Vercel (lưu trữ website), Meta (khi anh chị gửi biểu mẫu trên Facebook, Instagram), Zalo", "Vercel (lưu trữ website), Zalo"),
+        # Danh sách đăng ký do người hỗ trợ kỹ thuật quản lý: nêu vai trò, không nêu tên (luật yêu cầu cho khách biết thông tin đi đến đâu)
+        ("<li>Nhà cung cấp dịch vụ kỹ thuật giúp vận hành trang: Google",
+         "<li>Người hỗ trợ kỹ thuật vận hành trang, quản lý danh sách đăng ký; người này không dùng thông tin của anh chị để liên hệ tư vấn</li>\n      <li>Nhà cung cấp dịch vụ kỹ thuật giúp vận hành trang: Google"),
         ("Để thực hiện các quyền trên, anh chị gọi hoặc nhắn Zalo 0784 313 668, hoặc gửi email hoangbachdang@gmail.com. Bạch Đằng sẽ phản hồi",
          f"Để thực hiện các quyền trên, anh chị gọi hoặc nhắn Zalo {ph}. {n} sẽ phản hồi"),
         ('nhắn "KHÔNG GỌI" qua Zalo hoặc tin nhắn tới 0784 313 668.', f'nhắn "KHÔNG GỌI" qua Zalo hoặc tin nhắn tới {ph}.'),
         ("<p>Danh sách đăng ký chỉ do Bạch Đằng quản lý, không công khai trên trang.",
-         f"<p>Danh sách đăng ký chỉ {n} và anh Bạch Đằng (người vận hành kỹ thuật) xem được, không công khai trên trang."),
+         f"<p>Danh sách đăng ký chỉ {n} và người hỗ trợ kỹ thuật vận hành trang xem được, không công khai trên trang."),
         ("Bạch Đằng không chủ động thu thập thông tin của người dưới 18 tuổi.", f"{n} không chủ động thu thập thông tin của người dưới 18 tuổi."),
         ("<p>© 2026 Bạch Đằng | 0784 313 668 · ", f"<p>© 2026 {n} | {ph} · "),
     ]
@@ -65,7 +66,7 @@ def privacy(tv, base, dom, out_dir):
         s = s.replace(a, b)
     left = [m.group(0) for m in re.finditer(r"0784 ?313 ?668|784313668|hoangbachdang@|hoangbachdang\.com|Facebook|Meta", s)]
     assert not left, f"chính sách còn: {left[:5]}"
-    assert s.count("Bạch Đằng") == 4, s.count("Bạch Đằng")   # chỉ các câu nói rõ anh Bạch Đằng vận hành, quản lý danh sách
+    assert "Bạch Đằng" not in s, "chính sách còn tên Bạch Đằng"
     open(os.path.join(out_dir, "chinh-sach-quyen-rieng-tu.html"), "w", encoding="utf-8").write(s)
 
 def build(tv):
@@ -137,7 +138,7 @@ a{{display:block;margin:10px 0;padding:12px 16px;border-radius:10px;text-decorat
 """
     open(os.path.join(out_dir, "404.html"), "w", encoding="utf-8").write(page404)
 
-    # Chính sách quyền riêng tư riêng: người tư vấn chịu trách nhiệm, nói rõ danh sách đăng ký lưu chung do Bạch Đằng quản lý
+    # Chính sách quyền riêng tư riêng: người tư vấn chịu trách nhiệm; danh sách đăng ký do người hỗ trợ kỹ thuật quản lý (không nêu tên)
     privacy(tv, base, dom, out_dir)
 
     proxy = lambda src, dst: {"source": src, "destination": ORIGIN + dst}
