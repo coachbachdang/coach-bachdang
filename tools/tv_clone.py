@@ -73,6 +73,20 @@ def build(tv):
         p = os.path.join(out_dir, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w", encoding="utf-8").write(s)
 
+    # Trang 404 riêng: gõ sai đường dẫn vẫn về trang của người tư vấn
+    page404 = f"""<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Không tìm thấy trang | Bcons Central Park · {tv['name']}</title><meta name="robots" content="noindex">
+<style>body{{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f4ee;color:#1f2a24;display:grid;place-items:center;min-height:100vh}}
+main{{max-width:420px;padding:32px 24px;text-align:center}}h1{{font-size:22px;margin:0 0 8px}}p{{margin:0 0 20px;color:#55605a}}
+a{{display:block;margin:10px 0;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600}}
+.p{{background:#1f4d3a;color:#fff}}.s{{background:#fff;color:#1f4d3a;border:1px solid #cfd8d2}}</style></head>
+<body><main><h1>Không tìm thấy trang này</h1><p>Đường dẫn có thể đã đổi. Anh chị xem thông tin dự án hoặc nhắn {tv['name']} để được gửi đúng link.</p>
+<a class="p" href="/">Trang thông tin Bcons Central Park</a><a class="s" href="/baogia-bpth/phieu">Tra giá theo mã căn</a>
+<a class="s" href="https://zalo.me/{tv['tel']}" target="_blank" rel="noopener">Nhắn Zalo {tv['name']} · {tv['phone']}</a></main></body></html>
+"""
+    open(os.path.join(out_dir, "404.html"), "w", encoding="utf-8").write(page404)
+
     proxy = lambda src, dst: {"source": src, "destination": ORIGIN + dst}
     cfg = {
         "cleanUrls": True,
