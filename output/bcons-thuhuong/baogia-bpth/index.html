@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script>window.TV = {"name": "Thu Hường", "phone": "0783 493 139", "ascii": "Thu Huong"};</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bảng giá & rổ hàng nội bộ · Bcons Central Park</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#12312c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Cùng hệ màu /BPTH. Đây là công cụ làm việc hằng ngày của sale trên điện thoại: dày thông tin, chạm nhanh, màu chỉ dùng cho trạng thái căn */
+  --ink:#12312c; --river:#1d6b63; --river-soft:#e2eeeb; --brass:#a3772c; --brass-soft:#f4ecdc;
+  --paper:#f0f3f1; --surface:#fff; --line:#d6e0db; --muted:#566a64;
+  --free-b:#1d6b63; --dep-bg:#fff2c2; --dep-b:#e8c64f; --dep-t:#6b5200; --done-bg:#fde0dc; --done-b:#eea79c; --done-t:#9b2c1f; --lock-bg:#e6eae8;
+  --display:"Playfair Display", Georgia, serif; --body:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--body);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 90px}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+
+/* Kế hoạch vay chi tiết */
+.lp{display:grid;gap:10px;min-width:0}
+.lp > *,.lp-d,.lp-w{min-width:0;max-width:100%}
+.sheet > *,#dlg .card{min-width:0}
+.lp-h{font-size:.84rem;color:var(--muted)}
+.lp-h b{color:var(--ink)}
+.lp-t{width:100%;border-collapse:collapse;font-size:.88rem}
+.lp-t td{padding:8px 0;border-bottom:1px dashed var(--line);vertical-align:top;text-align:left}
+.lp-t td.r{text-align:right;white-space:nowrap;padding-left:10px}
+.lp-t small{display:block;color:var(--muted);font-size:.74rem;white-space:normal;font-weight:400}
+.lp-note{font-size:.76rem;color:var(--muted);margin:0}
+.lp-d summary{cursor:pointer;font-weight:600;font-size:.86rem;color:var(--river);padding:6px 0}
+.lp-w{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+.lp-t2{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}
+.lp-t2 th{position:sticky;top:0;background:#f7faf8;font-weight:600;color:var(--muted);padding:6px 8px;text-align:left;white-space:nowrap;font-size:.74rem}
+.lp-t2 td{padding:6px 8px;border-top:1px solid var(--line);white-space:nowrap;text-align:left}
+.lp-t2 .r{text-align:right}
+.lp-t2 tr.bg td{background:var(--brass-soft)}
+.lp-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lp-in label{display:grid;gap:3px;font-size:.72rem;font-weight:600;color:var(--muted)}
+.lp-in input{padding:8px 10px;font-size:.95rem;width:100%}
+.lp-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lp-seg button{border:0;background:var(--surface);padding:7px 12px;font:600 .82rem var(--body);color:var(--ink);cursor:pointer}
+.lp-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--river)}
+h1{font-size:1.45rem;line-height:1.2;margin:2px 0 0;font-weight:700}
+h2{font-size:1.05rem;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid transparent;padding:10px 14px;font-weight:600;font-size:.9rem;white-space:nowrap;text-decoration:none}
+.btn-primary{background:var(--river);color:#fff}
+.btn-primary:hover{background:#155a53}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--river)}
+.btn-sm{padding:7px 11px;font-size:.82rem;border-radius:8px}
+input[type=text],input[type=password],input[type=number],select{width:100%;background:#fbfdfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:1rem}
+input:focus,select:focus{outline:none;border-color:var(--river);box-shadow:0 0 0 3px rgba(29,107,99,.15)}
+
+/* Khóa */
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate .card{max-width:400px;width:100%;display:grid;gap:14px;padding:24px}
+.gate .err{color:#a3321f;font-size:.86rem;min-height:1.2em}
+.chk{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--muted)}
+.chk input{accent-color:var(--river);width:18px;height:18px}
+
+/* Đầu trang */
+.top{display:grid;gap:12px}
+.top-row{display:flex;gap:12px;align-items:flex-start}
+.mark{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none}
+.top-actions{margin-left:auto;display:flex;gap:6px}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.icon-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#eef3f0;border-radius:999px;padding:5px 11px;font-size:.82rem;color:var(--muted)}
+.pill b{color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2e9a6a;box-shadow:0 0 0 3px rgba(46,154,106,.18)}
+.search{display:flex;gap:8px}
+.search input{text-transform:uppercase}
+.search-msg{font-size:.82rem;color:#a3321f;min-height:1em}
+
+.banner{display:flex;gap:10px;align-items:flex-start;background:#fbecea;border:1px solid #efc2bb;border-radius:14px;padding:12px 14px;font-size:.86rem;color:#5c2a22}
+.banner b{color:#3f1a14}
+.banner button{margin-left:auto;background:none;border:0;font-size:1.1rem;line-height:1;color:#7a3a30;padding:2px 4px}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 14px;font-weight:600;font-size:.9rem}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab .cnt{display:inline-block;min-width:20px;border-radius:999px;background:var(--brass);color:#fff;font-size:.72rem;padding:1px 6px;margin-left:4px}
+
+/* Gợi ý, thẻ tòa */
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preset{border:1.5px solid var(--river);background:var(--surface);color:var(--river);border-radius:12px;padding:10px;font-weight:600;font-size:.9rem;text-align:center}
+.preset[aria-pressed=true]{background:var(--river);color:#fff}
+@media (min-width:760px){.presets{grid-template-columns:repeat(4,1fr)}}
+.preset.wide{grid-column:1/-1}
+.grp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:14px 2px 6px}
+.grp-h:first-child{margin-top:2px}
+.grp-h h3{font-size:1rem}
+.towers{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.towers::-webkit-scrollbar{display:none}
+.tw{flex:none;min-width:200px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.tw[aria-pressed=true]{border:2px solid var(--river);padding:11px 13px}
+.tw .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tw .h b{font-size:1.02rem}
+.tw .h span{font-size:.8rem;color:var(--muted)}
+.tw .p{font-size:.86rem;color:var(--muted)}
+.tw .p b{color:var(--ink);font-size:1rem}
+.tw .p em{font-style:normal;font-weight:700;color:var(--brass)}
+
+/* Bộ lọc */
+.filters{display:grid;gap:12px}
+.frow{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center}
+.frow > span{font-size:.82rem;font-weight:600;color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-weight:600;font-size:.86rem}
+.chip[aria-pressed=true]{background:var(--river);border-color:var(--river);color:#fff}
+.fsel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fsel label{display:grid;gap:4px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.fsel select{font-size:.92rem;padding:9px 10px}
+.vrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 14px;font-weight:600;font-size:.88rem}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.more label{display:grid;gap:4px;font-size:.78rem;font-weight:600;color:var(--muted)}
+@media (max-width:520px){.more{grid-template-columns:1fr 1fr}}
+
+.summary{font-size:.95rem}
+.summary b{font-weight:700}
+.legend{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.legend::-webkit-scrollbar{display:none}
+.lg{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-weight:600;font-size:.86rem}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.lg[aria-pressed=false]{opacity:.45}
+.lg[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.i-free{border:2px solid var(--free-b);background:#fff}
+.i-dep{background:var(--dep-b)}
+.i-done{background:#d9534a}
+.i-lock{background:#9aa5a0}
+
+/* Sơ đồ tầng */
+[data-panel]{grid-template-columns:minmax(0,1fr)}
+[data-panel] > *{min-width:0}
+.grid-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);max-height:72vh;-webkit-overflow-scrolling:touch}
+.fg{border-collapse:separate;border-spacing:5px;font-size:.8rem}
+.fg th{position:sticky;top:0;background:var(--surface);z-index:2;font-weight:600;color:var(--muted);padding:6px 2px;text-align:center;white-space:nowrap}
+.fg th small{display:block;font-weight:500;font-size:.68rem}
+.fg th.fl,.fg td.fl{position:sticky;left:0;background:var(--surface);z-index:1;font-weight:700;color:var(--muted);text-align:center;min-width:34px}
+.fg th.fl{z-index:3}
+.cell{width:64px;height:48px;border-radius:9px;border:1px solid var(--line);background:#fff;display:grid;place-content:center;text-align:center;line-height:1.15;padding:0}
+.cell b{font-size:.74rem;font-weight:600;color:var(--muted)}
+.cell span{font-size:.86rem;font-weight:700}
+.cell.s0{border:2px solid var(--free-b)}
+.cell.s0 b{color:var(--river)}
+.cell.s1{background:var(--dep-bg);border-color:var(--dep-b);color:var(--dep-t)}
+.cell.s2{background:var(--done-bg);border-color:var(--done-b);color:var(--done-t)}
+.cell.s3{background:var(--lock-bg);color:var(--muted);background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(0,0,0,.05) 5px 7px)}
+.cell.sx{border-style:dashed;color:var(--muted)}
+.cell.sn{border:1px solid #b9cbc5}
+.cell.od{box-shadow:0 0 0 2px #d9534a;position:relative}
+.cell.od::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#d9534a}
+body.cust .cell.od{box-shadow:none}body.cust .cell.od::after{display:none}
+.pill-btn{border:0;cursor:pointer;font:inherit}
+.pill-btn.err{background:#fbecea;color:#9b2c1f}
+.pill-btn.err .dot{background:#d9534a;box-shadow:0 0 0 3px rgba(217,83,74,.18)}
+.today{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--ink);background:var(--surface);border-radius:14px;padding:11px 14px;font-size:.92rem}
+.today b{font-weight:700}
+.today .go{margin-left:auto;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.today[aria-pressed=true]{background:var(--ink);color:#fff}
+.today[aria-pressed=true] .go{color:#cfe0da}
+.unk{font-size:.78rem;color:#8a4b12}
+.cell.sn b{color:var(--river)}
+.cell.dim{opacity:.28}
+.cell.hit{box-shadow:0 0 0 3px var(--brass)}
+.cell.none{border:0;background:transparent;cursor:default}
+.tower-h{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px}
+.tower-h h2{font-size:1.05rem}
+
+/* Danh sách */
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.row .code{font-weight:700;font-size:1rem}
+.row .meta{font-size:.8rem;color:var(--muted)}
+.row .price{font-weight:700;text-align:right}
+.row .price small{display:block;font-weight:500;font-size:.74rem;color:var(--muted)}
+.st{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.st0{background:var(--river-soft);color:var(--river)}
+.st1{background:var(--dep-bg);color:var(--dep-t)}
+.st2{background:var(--done-bg);color:var(--done-t)}
+.st3{background:var(--lock-bg);color:var(--muted)}
+.stx{background:#eef1ef;color:var(--muted)}
+
+/* Ngăn chi tiết căn */
+.ov{position:fixed;inset:0;background:rgba(10,30,26,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:640px;max-height:88vh;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));display:grid;gap:14px;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+@media (min-width:760px){.ov{align-items:center}.sheet{border-radius:20px}}
+.sh-top{display:flex;align-items:center;gap:10px;position:sticky;top:-18px;z-index:5;background:var(--surface);margin:-18px -16px 0;padding:14px 16px 10px;border-bottom:1px solid var(--line);border-radius:20px 20px 0 0}
+.sh-top .ttl{flex:1;min-width:0}
+.sh-top .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sh-top .sub{font-size:.8rem;color:var(--muted);margin-top:2px}
+@media (max-width:759px){
+  .ov{align-items:stretch;background:var(--surface)}
+  .sheet{max-width:none;max-height:none;height:100%;height:100dvh;border-radius:0;animation:none}
+  .sh-top{border-radius:0;padding-top:calc(12px + env(safe-area-inset-top))}
+}
+.sh-top .sub b{color:var(--ink)}
+.sh-top h2{font-size:1.4rem}
+.sh-top .x{margin-left:auto}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:#fbfdfc;padding:8px 10px}
+.facts span{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.facts b{font-size:.92rem}
+.pt-t{width:100%;border-collapse:collapse;font-size:.88rem}
+.c48{border:1px solid var(--line);border-radius:12px;padding:4px 12px 10px;background:#fbfdfc}
+.c48 summary{cursor:pointer;font-size:.86rem;padding:8px 0;list-style-position:inside}
+.c48 small{display:block;font-size:.72rem;color:var(--muted);font-weight:400}
+.pt-t th{font-size:.72rem;color:var(--muted);font-weight:600;text-align:right;padding:6px 6px;border-bottom:1px solid var(--line)}
+.pt-t th:first-child{text-align:left}
+.pt-t td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.pt-t td:first-child{text-align:left;white-space:normal}
+.pt-t td:first-child small{display:block;color:var(--muted);font-size:.72rem}
+.pt-t tr{cursor:pointer}
+.pt-t tr.on td{background:var(--river-soft)}
+.pt-t tr.on td:first-child{box-shadow:inset 3px 0 0 var(--river)}
+.sched{display:grid;gap:4px;font-size:.85rem}
+.sched div{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.sched div b{text-align:right;white-space:nowrap}
+.sched small{display:block;color:var(--muted);font-size:.74rem}
+.note-box{border-left:3px solid var(--brass);background:#fcf8ef;padding:10px 12px;border-radius:0 10px 10px 0;font-size:.85rem}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts .wide{grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:.88rem;z-index:80;max-width:90vw;text-align:center}
+
+/* So sánh, tìm căn, biến động */
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.cmp{border-collapse:collapse;font-size:.86rem;min-width:100%}
+.cmp th,.cmp td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--muted);font-weight:500;position:sticky;left:0;background:var(--surface)}
+.cmp thead th{font-size:1rem;color:var(--ink)}
+.cmp tr.sec td{background:#f5f8f6;font-weight:700;color:var(--ink);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.cmp td.best{color:var(--river);font-weight:700}
+@media (max-width:520px){
+  .cmp{font-size:.76rem}
+  .cmp th,.cmp td{padding:7px 5px}
+  .cmp thead th{font-size:.84rem}
+  .cmp th:first-child,.cmp td:first-child{white-space:normal;min-width:88px;max-width:104px}
+  .cmp .st{white-space:normal;font-size:.68rem}
+  .cmp tr.sec td{letter-spacing:.02em}
+}
+.cmp td.best::after{content:" ✓";font-size:.75em}
+.cmp-acts{display:flex;gap:8px;flex-wrap:wrap}
+.find{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.find label{display:grid;gap:4px;font-size:.78rem;font-weight:600;color:var(--muted)}
+@media (min-width:760px){.find{grid-template-columns:repeat(4,1fr)}}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:.92rem}
+.chg{display:grid;gap:6px}
+.chg h3{font-size:.92rem;margin:10px 0 2px}
+
+/* Chế độ khách xem: ẩn thông tin nội bộ */
+body.cust .int{display:none!important}
+body.cust .cell.s1,body.cust .cell.s2,body.cust .cell.s3{background:#eef1ef;border-color:#e2e7e4;color:#b3bdb8;background-image:none}
+body.cust .cell.s1 span,body.cust .cell.s2 span,body.cust .cell.s3 span{visibility:hidden}
+.cust-bar{display:none}
+body.cust .cust-bar{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:12px;padding:9px 12px;font-size:.86rem}
+body.cust .cust-bar button{margin-left:auto}
+</style>
+</head>
+<body>
+
+<!-- Màn hình khóa: dữ liệu giá từng căn và rổ hàng được mã hóa, chỉ giải mã trên máy khi nhập đúng mật khẩu -->
+<section class="gate" id="gate">
+  <form class="card" id="gateForm" autocomplete="off">
+    <div class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 30 30"><rect x="3" y="9" width="6" height="18" rx="1" fill="#7fc4b8"/><rect x="12" y="3" width="6" height="24" rx="1" fill="#7fc4b8"/><rect x="21" y="7" width="6" height="20" rx="1" fill="#7fc4b8"/><rect x="1" y="27" width="28" height="2" rx="1" fill="#d9b871"/></svg></div>
+    <div>
+      <div class="eyebrow">Bcons Central Park · nội bộ</div>
+      <h1>Bảng giá & rổ hàng</h1>
+    </div>
+    <p class="small muted">Trang dành cho đội tư vấn. Giá từng căn và trạng thái cọc là thông tin nội bộ: không gửi đường dẫn này cho khách. Gửi khách bằng nút "Gửi phiếu cho khách" trong từng căn.</p>
+    <label class="small" for="pw" style="font-weight:600">Mật khẩu</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label class="chk"><input type="checkbox" id="remember" checked>Ghi nhớ trên máy này</label>
+    <div class="err" id="gateErr" role="alert"></div>
+    <button class="btn btn-primary" type="submit" id="gateBtn">Mở bảng giá</button>
+    <a class="small" href="/baogia-bpth/phieu" style="color:var(--river)">Khách hàng: xem phiếu báo giá tham khảo</a>
+  </form>
+</section>
+
+<main class="wrap" id="app" hidden>
+  <div class="cust-bar" role="status"><span>Đang ở chế độ khách xem: chỉ hiện giá căn còn trống, ẩn thông tin nội bộ</span><button class="btn btn-sm btn-ghost" type="button" data-act="cust" style="color:var(--ink)">Thoát</button></div>
+
+  <header class="card top" style="margin-top:10px">
+    <div class="top-row">
+      <div class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 30 30"><rect x="3" y="9" width="6" height="18" rx="1" fill="#7fc4b8"/><rect x="12" y="3" width="6" height="24" rx="1" fill="#7fc4b8"/><rect x="21" y="7" width="6" height="20" rx="1" fill="#7fc4b8"/><rect x="1" y="27" width="28" height="2" rx="1" fill="#d9b871"/></svg></div>
+      <div>
+        <div class="eyebrow">236 Phan Trung · TP. Đồng Nai</div>
+        <h1>Bảng giá & rổ hàng</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" data-act="cust" id="custBtn" aria-pressed="false" title="Chế độ khách xem" aria-label="Chế độ khách xem">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button class="icon-btn int" type="button" id="lockBtn" title="Khóa lại" aria-label="Khóa lại">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pills">
+      <button class="pill pill-btn int" type="button" id="stockBtn" title="Đọc lại rổ hàng"><i class="dot"></i>Rổ hàng <b id="stockAt"></b></button>
+      <span class="pill"><b id="unitCount"></b> căn trong bảng giá</span>
+      <span class="pill int">Giá theo <b id="priceSrc"></b></span>
+    </div>
+    <form class="search" id="searchForm" autocomplete="off">
+      <input type="text" id="q" placeholder="A14-23 · A3-02 đến A22-02" inputmode="text" spellcheck="false" aria-label="Mã căn, tầng hoặc trục căn">
+      <button class="btn btn-primary" type="submit">Tra giá</button>
+    </form>
+    <div class="search-msg" id="searchMsg" role="status"></div>
+  </header>
+
+  <div class="banner int" id="banner" style="margin-top:12px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b5483a" stroke-width="2" style="flex:none;margin-top:1px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
+    <div><b>Trang nội bộ cho sale, không phải trang chính thức của công ty hay Chủ đầu tư.</b> Giá và trạng thái căn chỉ để tham khảo: luôn kiểm tra lại báo giá mã căn và rổ hàng chính thức trước khi báo khách hoặc nhận cọc.</div>
+    <button type="button" id="bannerX" aria-label="Ẩn thông báo">×</button>
+  </div>
+
+  <button class="today int" type="button" id="today" aria-pressed="false" hidden style="margin-top:12px"></button>
+
+  <nav class="tabs" role="tablist" aria-label="Chức năng" style="margin-top:12px">
+    <button class="tab" role="tab" data-tab="ro" aria-selected="true">Rổ hàng</button>
+    <button class="tab" role="tab" data-tab="ss" aria-selected="false">So sánh căn<span class="cnt" id="cmpCnt" hidden></span></button>
+    <button class="tab" role="tab" data-tab="tim" aria-selected="false">Tính vốn & tìm căn</button>
+    <button class="tab int" role="tab" data-tab="bd" aria-selected="false">Biến động rổ hàng</button>
+  </nav>
+
+  <!-- TAB RỔ HÀNG -->
+  <section data-panel="ro" style="display:grid;gap:12px;margin-top:12px">
+    <div>
+      <div class="small muted" style="font-weight:600;margin-bottom:6px">Gợi ý cho khách</div>
+      <div class="presets" id="presets">
+        <button class="preset" type="button" data-p="von" aria-pressed="false">Vốn ít</button>
+        <button class="preset" type="button" data-p="thue" aria-pressed="false">Đầu tư cho thuê</button>
+        <button class="preset" type="button" data-p="gd" aria-pressed="false">Gia đình</button>
+        <button class="preset" type="button" data-p="o" aria-pressed="false">Mua để ở (giảm 4%)</button>
+        <button class="preset wide" type="button" id="top5Btn" aria-pressed="false">Top 5 căn trống rẻ nhất mỗi loại</button>
+      </div>
+      <p class="small muted" id="presetNote" style="margin:6px 2px 0"></p>
+    </div>
+
+    <div class="towers" id="towers" role="group" aria-label="Chọn tòa"></div>
+
+    <div class="card filters">
+      <div class="frow"><span>Loại</span><div class="chips" id="fType"></div></div>
+      <div class="frow"><span>Tối đa</span><div class="chips" id="fMax"></div></div>
+      <div class="frow"><span>Tầng</span><div class="chips" id="fFl"></div></div>
+      <div class="frow"><span>Hướng</span><div class="chips" id="fDir"></div></div>
+      <div class="frow"><span>View</span><div class="chips" id="fVw"></div></div>
+      <div class="fsel">
+        <label>Giá theo<select id="fPt"></select></label>
+        <label>Căn số<select id="fStack"></select></label>
+        <label>Chính sách 12/TB<select id="fCs"><option value="0">Chưa áp dụng</option><option value="thue">Thuê lại 24 tháng</option><option value="ck4">Chiết khấu thêm 4%</option></select></label>
+      </div>
+      <div class="vrow">
+        <div class="seg" role="group" aria-label="Kiểu xem"><button type="button" data-v="list" aria-pressed="false">Danh sách</button><button type="button" data-v="grid" aria-pressed="true">Sơ đồ tầng</button></div>
+        <button class="btn btn-ghost btn-sm" type="button" id="moreBtn" aria-expanded="false">Lọc thêm</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="resetBtn">Xóa lọc</button>
+      </div>
+      <div class="more" id="more" hidden>
+        <label>Từ tầng<select id="fFrom"></select></label>
+        <label>Đến tầng<select id="fTo"></select></label>
+        <label>Sắp xếp danh sách<select id="fSort"><option value="price">Giá thấp đến cao</option><option value="top5">Top 5 rẻ nhất mỗi loại</option><option value="toHD">Tự có đến HĐMB</option><option value="area">Diện tích lớn đến nhỏ</option><option value="code">Mã căn</option></select></label>
+      </div>
+    </div>
+
+    <div class="summary" id="summary"></div>
+    <div class="legend int" id="legend" role="group" aria-label="Lọc theo trạng thái"></div>
+    <div class="unk int" id="unk" hidden></div>
+    <div id="view"></div>
+  </section>
+
+  <!-- TAB SO SÁNH -->
+  <section data-panel="ss" hidden style="display:grid;gap:12px;margin-top:12px">
+    <form class="search" id="cmpForm" autocomplete="off">
+      <input type="text" id="cmpQ" placeholder="Thêm mã căn, VD A13-23, A4-01" spellcheck="false" aria-label="Thêm mã căn để so sánh">
+      <button class="btn btn-primary" type="submit">Thêm</button>
+    </form>
+    <p class="small muted" id="cmpMsg" style="margin:0">So sánh tối đa 3 căn cạnh nhau. Gõ mã căn ở trên, nhiều mã thì cách nhau bằng dấu phẩy; hoặc mở một căn ở tab Rổ hàng và bấm "So sánh".</p>
+    <div class="fsel">
+      <label class="small muted" style="display:grid;gap:4px;font-weight:600">Tính theo<select id="cmpPt"></select></label>
+      <label class="small muted" style="display:grid;gap:4px;font-weight:600">Chính sách 12/TB<select id="cmpCs"><option value="0">Chưa áp dụng</option><option value="thue">Thuê lại 24 tháng</option><option value="ck4">Chiết khấu thêm 4%</option></select></label>
+    </div>
+    <div id="cmpView"></div>
+  </section>
+
+  <!-- TAB TÍNH VỐN & TÌM CĂN -->
+  <section data-panel="tim" hidden style="display:grid;gap:12px;margin-top:12px">
+    <div class="card" style="display:grid;gap:12px">
+      <h2>Khách có bao nhiêu vốn thì chọn được căn nào</h2>
+      <div class="find">
+        <label>Tiền có sẵn đến khi ký HĐMB (tỷ)<input type="text" inputmode="decimal" id="vHD" placeholder="0,5"></label>
+        <label>Mỗi tháng dành ra được (triệu)<input type="text" inputmode="decimal" id="vSave" placeholder="Không bắt buộc"></label>
+        <label>Khách vay tối đa (tỷ)<input type="text" inputmode="decimal" id="vLoan" placeholder="Đủ 50%"></label>
+        <label>Phương thức<select id="vPt"><option value="all">Mọi phương thức trừ 02</option></select></label>
+        <label>Loại căn<select id="vType"><option value="all">Tất cả loại</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="v1nLoan" checked>Khách 1N, 01 tự vay ngân hàng khoản 50%</label>
+      <p class="small muted">Ô thứ nhất: tiền khách có sẵn để đóng đến lúc ký HĐMB, gồm cọc đăng ký, đợt 1 và đợt 2. Ô thứ hai: mỗi tháng khách dành ra được bao nhiêu từ thu nhập để đóng các đợt theo tiến độ và trả ngân hàng; để trống thì chỉ lọc theo tiền đến HĐMB.</p>
+      <p class="small muted">Căn được giữ lại khi: đủ tiền đến HĐMB, các tháng trước bàn giao không tháng nào hụt tiền (tiền có sẵn còn dư cộng số dành ra mỗi tháng, trừ các đợt tự đóng và tiền trả ngân hàng), và tiền trả ngân hàng sau bàn giao không vượt số dành ra mỗi tháng. Đợt bàn giao 25% và phí bảo trì ghi riêng đủ hay thiếu bao nhiêu để khách chuẩn bị hoặc vay thêm.</p>
+      <p class="small muted">Ô vay tối đa: để trống là vay đủ 50%. Vay ít hơn mức 50% của căn thì PTTT 03, 04, 05 bị loại (cần vay đủ 50% mới có lợi), chỉ còn 01 và 1N, phần không vay khách tự đóng. Chỉ xét căn còn trống; mỗi căn hiện phương thức có tổng giá thấp nhất mà khách theo được. Lãi suất, tháng bàn giao, thời hạn vay theo ô Kế hoạch vay trong chi tiết căn; chính sách theo bộ lọc.</p>
+    <div id="findView"></div>
+  </section>
+
+  <!-- TAB BIẾN ĐỘNG -->
+  <section data-panel="bd" hidden style="display:grid;gap:12px;margin-top:12px">
+    <div id="chgView"></div>
+  </section>
+</main>
+
+<div class="ov" id="ov" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" id="dlg"></div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* Đường dẫn phiếu báo giá kiểu cũ (/baogia-bpth?gia=...) chuyển sang trang phiếu cho khách */
+(function(){ var q = new URLSearchParams(location.search); if (q.has("gia") || q.has("pt") || q.has("loai") || q.has("ma")) location.replace("/baogia-bpth/phieu" + location.search + location.hash); })();
+</script>
+<script src="/baogia-bpth/engine.js"></script>
+<script src="/baogia-bpth/plans.js"></script>
+<script src="/baogia-bpth/xuat-excel.js"></script>
+<script>
+"use strict";
+const DATA_URL = "/baogia-bpth/data.enc.json";
+const PHIEU_URL = location.origin + "/baogia-bpth/phieu";
+const KEY_STORE = "bpth-key-v1";
+/* Hướng, view theo bản vẽ mặt bằng tầng (plans.js: unitView); tầng chia ba nhóm */
+const DIRS = ["Đông", "Tây", "Nam", "Bắc"], DIR_KEY = { "Đông":"d", "Tây":"t", "Nam":"n", "Bắc":"b" };
+let FL_BANDS = [];
+const UV = u => u._v === undefined ? (u._v = unitView(u.code)) : u._v;
+const STATUS = { 0:["Còn trống","s0","st0"], 1:["Đã cọc","s1","st1"], 2:["Hoàn tất cọc","s2","st2"], 3:["Lock","s3","st3"], "-1":["Chưa có trong rổ hàng","sx","stx"] };
+const MAXES = [0, 2.5, 3, 3.5, 4, 5];
+const TYPE_SHORT = { st:"Studio", "1pn":"1PN", "2pn1":"2PN 1WC", "2pn2":"2PN 2WC", "3pn":"3PN", sh:"Shophouse" };
+/* Shophouse tầng 1 tháp A: chỉ PTTT 1N, 01 (chọn PTTT khác thì tính theo 01); chiết khấu thêm 4% theo thông báo CĐT, mặc định áp dụng */
+const isSh = u => u.type === "sh";
+const ptOf = (u, pt) => isSh(u) && !SH_ORDER.includes(pt) ? "01" : pt;
+const plU = (u, pt) => planOf(ptOf(u, pt), isSh(u));
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const store = { get(k){ try { return localStorage.getItem(k); } catch(_) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(_) {} }, del(k){ try { localStorage.removeItem(k); } catch(_) {} } };
+
+/* ---------- GIẢI MÃ ---------- */
+const b64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+let ENC = null;
+async function loadEnc(){
+  if (ENC) return ENC;
+  const r = await fetch(DATA_URL, { cache:"no-store" });
+  if (!r.ok) throw new Error("no-data");
+  ENC = await r.json(); return ENC;
+}
+async function keyFromPw(pw, enc){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name:"PBKDF2", salt:b64(enc.salt), iterations:enc.iter, hash:"SHA-256" }, base, { name:"AES-GCM", length:256 }, true, ["decrypt"]);
+}
+async function decryptWith(key, enc){
+  const pt = await crypto.subtle.decrypt({ name:"AES-GCM", iv:b64(enc.iv) }, key, b64(enc.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function tryRemembered(){
+  const saved = store.get(KEY_STORE); if (!saved) return null;
+  try {
+    const { salt, k } = JSON.parse(saved); const enc = await loadEnc();
+    if (salt !== enc.salt) { store.del(KEY_STORE); return null; }     /* dữ liệu đã đổi mật khẩu */
+    const key = await crypto.subtle.importKey("raw", b64(k), "AES-GCM", true, ["decrypt"]);
+    return await decryptWith(key, enc);
+  } catch(_) { store.del(KEY_STORE); return null; }
+}
+$("#gateForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const btn = $("#gateBtn"), err = $("#gateErr");
+  btn.disabled = true; btn.textContent = "Đang mở…"; err.textContent = "";
+  try {
+    const enc = await loadEnc();
+    const key = await keyFromPw($("#pw").value.trim(), enc);
+    const data = await decryptWith(key, enc);
+    if ($("#remember").checked) store.set(KEY_STORE, JSON.stringify({ salt:enc.salt, k: toB64(await crypto.subtle.exportKey("raw", key)) }));
+    start(data);
+  } catch(ex) {
+    err.textContent = ex && ex.message === "no-data" ? "Chưa có dữ liệu bảng giá. Báo Bạch Đằng cập nhật." : "Mật khẩu chưa đúng.";
+    btn.disabled = false; btn.textContent = "Mở bảng giá";
+  }
+});
+$("#lockBtn").addEventListener("click", ()=>{ store.del(KEY_STORE); location.reload(); });
+
+/* ---------- TRẠNG THÁI GIAO DIỆN ---------- */
+const S = { csSh:"ck4", od:false, tower:"all", types:new Set(), dirs:new Set(), vw:new Set(), max:0, pt:"1N", cs:"0", view:"grid", st:{0:true,1:true,2:true,3:true,"-1":true}, from:3, to:22, stack:"", sort:"price", preset:"", cust:false, cmp:[], tab:"ro", open:null, dpt:null };
+let D = null, U = [], BY = new Map(), HAS_ST = false;
+const avail = u => HAS_ST ? u.s === 0 : true;
+/* Shophouse chưa có trên rổ hàng chung vẫn được tìm và gợi ý, kèm nhắc hỏi admin căn còn trống */
+const canOffer = u => avail(u) || (isSh(u) && u.s < 0);
+
+/* Shophouse tầng 1 tháp A: rổ hàng mã hóa chưa có dòng shophouse, lấy giá từ bảng giá công khai gia-can.json (cùng nguồn trang phiếu, khớp bảng giá SH tháp A) */
+async function addShophouse(){
+  if (U.some(isSh)) return;
+  try {
+    const r = await fetch("/baogia-bpth/gia-can.json", { cache:"no-store" }); if (!r.ok) return;
+    const g = await r.json();
+    const rows = Object.entries(g.u || {}).filter(([c, v])=>v[0] === "sh");
+    if (!rows.length) return;
+    D.towers.SH = { name: (D.towers.A && D.towers.A.name) || "Orchid", sh:true };
+    for (const [code, [type, dt, tt, dg]] of rows) U.push({ code, t:"SH", floor:1, stack:code.split("-")[1], type, dt, tt, net:Math.round(dg * tt), s:-1, dg, _v:null });
+  } catch(_) {}
+}
+async function start(data){
+  D = data;
+  U = data.units.map(a=>({ code:a[0], t:a[1], floor:a[2], stack:a[3], type:a[4], dt:a[5], tt:a[6], net:a[7], s:a[8], dg:a[9] }));
+  await addShophouse();
+  HAS_ST = !!data.stockAt;
+  document.body.classList.toggle("nost", !HAS_ST);
+  U.forEach(u=>BY.set(u.code, u));
+  $("#gate").hidden = true; $("#app").hidden = false;
+  $("#unitCount").textContent = U.length.toLocaleString("vi-VN");
+  $("#priceSrc").textContent = data.priceSrc || "";
+  const floors = [...new Set(U.map(u=>u.floor))].sort((a,b)=>a-b);
+  S.from = floors[0] || 3; S.to = floors[floors.length-1] || 22;
+  $("#fFrom").innerHTML = floors.map(f=>`<option value="${f}">${f}</option>`).join("");
+  $("#fTo").innerHTML = floors.map(f=>`<option value="${f}">${f}</option>`).join("");
+  $("#fFrom").value = S.from; $("#fTo").value = S.to;
+  $("#fPt").innerHTML = PLAN_ORDER.map(c=>`<option value="${c}">${PLANS[c].short} · ${PLANS[c].tag}</option>`).join("");
+  $("#cmpPt").innerHTML = $("#fPt").innerHTML;
+  $("#vPt").innerHTML += PLAN_ORDER.filter(c=>c!=="02").map(c=>`<option value="${c}">${PLANS[c].short} · ${PLANS[c].title}</option>`).join("");
+  $("#vType").innerHTML += Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join("");
+  $("#fType").innerHTML = `<button class="chip" type="button" data-t="" aria-pressed="true">Tất cả</button>` + Object.keys(TYPES).map(k=>`<button class="chip" type="button" data-t="${k}" aria-pressed="false">${TYPE_SHORT[k]}</button>`).join("");
+  const fl0 = floors[0] || 3, fl1 = floors[floors.length-1] || 22;
+  FL_BANDS = [[fl0, fl1, "Tất cả"], [fl0, 8, `Thấp ${fl0}–8`], [9, 15, "Giữa 9–15"], [16, fl1, `Cao 16–${fl1}`]];
+  $("#fFl").innerHTML = FL_BANDS.map(([a,b,l])=>`<button class="chip" type="button" data-fl="${a}-${b}" aria-pressed="false">${l}</button>`).join("");
+  $("#fDir").innerHTML = `<button class="chip" type="button" data-dir="" aria-pressed="true">Tất cả</button>` + DIRS.map(d=>`<button class="chip" type="button" data-dir="${d}" aria-pressed="false">${d}</button>`).join("");
+  $("#fVw").innerHTML = `<button class="chip" type="button" data-vw="" aria-pressed="true">Tất cả</button>` + [["noi","Nội khu"],["ngoai","Ngoại khu"],["goc","Căn góc"]].map(([k,l])=>`<button class="chip" type="button" data-vw="${k}" aria-pressed="false">${l}</button>`).join("");
+  $("#fMax").innerHTML = MAXES.map(m=>`<button class="chip" type="button" data-m="${m}" aria-pressed="${m===0}">${m ? "≤ " + m.toLocaleString("vi-VN") + " tỷ" : "Tất cả"}</button>`).join("");
+  try { if (sessionStorage.getItem("bpth-banner") === "x") $("#banner").hidden = true; } catch(_){}
+  readHash();
+  render();
+  startLive();
+}
+
+/* ---------- TÍNH GIÁ (có bộ nhớ đệm theo PTTT + chính sách) ---------- */
+const QC = new Map();
+function quoteOf(u, pt = S.pt, cs = S.cs){
+  const sh = isSh(u);
+  if (sh) { pt = ptOf(u, pt); cs = S.csSh; }
+  const k = u.code + "|" + pt + "|" + cs;
+  let q = QC.get(k);
+  if (!q) { q = computeQuote(0, pt, cs, { dg:u.dg, tt:u.tt, sh }, sh); QC.set(k, q); }
+  return q;
+}
+const T = (u, pt, cs) => quoteOf(u, pt, cs).T;
+const tyS = v => (v/1e9).toLocaleString("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function baseMatch(u){
+  if (S.types.size && !S.types.has(u.type)) return false;
+  if (u.floor < S.from || u.floor > S.to) return false;
+  if (S.stack && u.stack !== S.stack) return false;
+  if (S.max && T(u) > S.max * 1e9) return false;
+  if (S.dirs.size || S.vw.size) {
+    const v = UV(u); if (!v) return false;
+    if (S.dirs.size && !v.dirs.some(d=>S.dirs.has(d))) return false;
+    const ks = [...S.vw].filter(k=>k !== "goc");
+    if (ks.length && !ks.some(k=>v.kinds.includes(k))) return false;
+    if (S.vw.has("goc") && !v.corner) return false;
+  }
+  return true;
+}
+function stMatch(u){ if (!HAS_ST) return true; if (S.od) return !!u.od; return S.cust ? u.s === 0 : !!S.st[u.s]; }
+const match = u => baseMatch(u) && stMatch(u);
+const inTower = u => S.tower === "all" || u.t === S.tower;
+
+/* ---------- VẼ ---------- */
+/* Trục căn: danh sách theo tòa đang chọn; đổi tòa mà trục không có thì bỏ lọc trục */
+function renderStackSel(){
+  const us = U.filter(inTower);
+  const stacks = [...new Set(us.map(u=>u.stack))].sort();
+  if (S.stack && !stacks.includes(S.stack)) S.stack = "";
+  const lab = st => { if (S.tower === "all") return st; const ts = new Set(us.filter(u=>u.stack === st).map(u=>u.type)); return ts.size === 1 ? `${st} · ${TYPE_SHORT[[...ts][0]]}` : st; };
+  $("#fStack").innerHTML = `<option value="">Tất cả</option>` + stacks.map(st=>`<option value="${st}">${lab(st)}</option>`).join("");
+  $("#fStack").value = S.stack;
+}
+function render(){
+  renderStackSel();
+  $$("#fType .chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.t ? S.types.has(b.dataset.t) : S.types.size === 0)));
+  $$("#fMax .chip").forEach(b=>b.setAttribute("aria-pressed", String(+b.dataset.m === S.max)));
+  $$("#fFl .chip").forEach(b=>{ const [a,c] = b.dataset.fl.split("-").map(Number); b.setAttribute("aria-pressed", String(a === S.from && c === S.to)); });
+  $$("#fDir .chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.dir ? S.dirs.has(b.dataset.dir) : S.dirs.size === 0)));
+  $$("#fVw .chip").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.vw ? S.vw.has(b.dataset.vw) : S.vw.size === 0)));
+  $$(".seg button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.v === S.view)));
+  $$("#presets .preset").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.p === S.preset)));
+  $("#top5Btn").setAttribute("aria-pressed", String(S.sort === "top5" && S.view === "list"));
+  $("#fPt").value = S.pt; $("#fCs").value = S.cs; $("#cmpPt").value = S.pt; $("#cmpCs").value = S.cs; $("#fFrom").value = S.from; $("#fTo").value = S.to; $("#fSort").value = S.sort;
+  document.body.classList.toggle("cust", S.cust); $("#custBtn").setAttribute("aria-pressed", String(S.cust));
+  $$(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
+  $$("[data-panel]").forEach(p=>p.hidden = p.dataset.panel !== S.tab);
+  const cc = $("#cmpCnt"); cc.hidden = !S.cmp.length; cc.textContent = S.cmp.length;
+  renderTowers(); renderSummary(); renderLegend(); paintToday();
+  if (S.tab === "ro") (S.view === "grid" ? renderGrid : renderList)();
+  if (S.tab === "ss") renderCompare();
+  if (S.tab === "tim") renderFind();
+  if (S.tab === "bd") renderChanges();
+  writeHash();
+}
+
+function renderTowers(){
+  const towers = Object.keys(D.towers);
+  const card = (key, name) => {
+    const us = U.filter(u=>(key==="all" || u.t===key) && baseMatch(u));
+    const free = us.filter(avail);
+    const min = free.length ? Math.min(...free.map(u=>T(u))) : 0;
+    return `<button class="tw" type="button" data-tw="${key}" aria-pressed="${S.tower===key}"><div class="h"><b>${name}</b><span>${us.length} căn</span></div>`+
+      `<div class="p">${HAS_ST ? `Trống <b>${free.length}</b>` : `Khớp lọc <b>${free.length}</b>`}${min ? ` · từ <em>${tyS(min)} tỷ</em>` : ""}</div></button>`;
+  };
+  $("#towers").innerHTML = card("all", `Cả ${towers.filter(k=>!D.towers[k].sh).length} tòa${D.towers.SH ? " + shophouse" : ""}`) + towers.map(k=>card(k, D.towers[k].sh ? "Shophouse · tầng 1 tháp A" : `Tòa ${k} · ${D.towers[k].name}`)).join("");
+}
+
+function renderSummary(){
+  const us = U.filter(u=>inTower(u) && match(u));
+  const free = us.filter(avail).length;
+  const parts = [];
+  parts.push(S.tower === "all" ? "cả các tòa" : D.towers[S.tower] && D.towers[S.tower].sh ? "shophouse tầng 1 tháp A" : `tòa ${S.tower}`);
+  if (S.types.size) parts.push([...S.types].map(k=>TYPE_SHORT[k]).join(", "));
+  if (S.max) parts.push(`≤ ${S.max.toLocaleString("vi-VN")} tỷ`);
+  if (S.from !== +$("#fFrom").options[0]?.value || S.to !== +$("#fTo").options[$("#fTo").options.length-1]?.value) parts.push(`tầng ${S.from}–${S.to}`);
+  if (S.stack) parts.push(`căn số ${S.stack}`);
+  if (S.dirs.size) parts.push(`hướng ${[...S.dirs].join(", ")}`);
+  if (S.vw.size) parts.push([...S.vw].map(k=>({ noi:"view nội khu", ngoai:"view ngoại khu", goc:"căn góc" })[k]).join(", "));
+  if (S.sort === "top5" && S.view === "list") parts.push("top 5 rẻ nhất mỗi loại");
+  const cs = (S.cs === "thue" ? " · chọn thuê lại" : S.cs === "ck4" ? (NO_CK4.includes(S.pt) ? " · CK 4% không áp dụng PTTT này" : " · đã trừ CK 4%") : "") +
+    (us.some(isSh) ? ` · shophouse theo ${SH_ORDER.includes(S.pt) ? PLANS[S.pt].short : "PTTT 01"}${S.csSh === "ck4" ? ", đã trừ CK 4% theo TB CĐT" : ""}` : "");
+  $("#summary").innerHTML = (HAS_ST ? `<b>${free}</b> căn trống` + (S.cust ? "" : ` / ${us.length} căn đang hiện`) : `<b>${us.length}</b> căn`) + ` · ${parts.join(" · ")} · giá theo <b>${PLANS[S.pt].short}</b>${cs}` +
+    (HAS_ST ? (S.od ? `<div class="small int" style="margin-top:4px">Đang lọc: cọc quá hạn hoàn tất, có thể sắp bung. Bấm lại thanh "Hôm nay" để bỏ lọc.</div>` : "") : `<div class="small int" style="color:#8a4b12;margin-top:4px">${liveNote()}</div>`);
+}
+
+const ALL_ST = [0,1,2,3,-1];
+function renderLegend(){
+  $("#legend").hidden = !HAS_ST; if (!HAS_ST) return;
+  const us = U.filter(u=>inTower(u) && baseMatch(u));
+  const n = s => us.filter(u=>u.s===s).length;
+  const keys = [0,1,2,3,-1].filter(s=>s===0 || n(s));
+  const icon = { 0:"i-free", 1:"i-dep", 2:"i-done", 3:"i-lock", "-1":"i-lock" };
+  const allOn = ALL_ST.every(s=>S.st[s]);
+  /* Đang xem tất cả thì các nhãn trạng thái để trơn; bấm một nhãn là chỉ xem trạng thái đó */
+  $("#legend").innerHTML = `<button class="lg" type="button" data-s="all" aria-pressed="${allOn}">Tất cả ${us.length}</button>` +
+    keys.map(s=>`<button class="lg" type="button" data-s="${s}" aria-pressed="${!allOn && !!S.st[s]}"><i class="${icon[s]}"></i>${STATUS[s][0]} ${n(s)}</button>`).join("");
+}
+
+function cellHtml(u){
+  const st = HAS_ST ? (STATUS[u.s] || STATUS["-1"]) : ["Kiểm tra rổ hàng","sn","stx"];
+  const ok = match(u);
+  return `<button class="cell ${st[1]}${ok ? "" : " dim"}${HAS_ST && u.od ? " od" : ""}" type="button" data-u="${u.code}" aria-label="${u.code}, ${TYPES[u.type].name}, ${st[0]}, ${tyS(T(u))} tỷ"><b>${u.stack}</b><span>${tyS(T(u))}</span></button>`;
+}
+function renderGrid(){
+  const towers = S.tower === "all" ? Object.keys(D.towers) : [S.tower];
+  $("#view").innerHTML = towers.map(t=>{
+    const us = U.filter(u=>u.t===t);
+    if (!us.length) return "";
+    const stacks = [...new Set(us.map(u=>u.stack))].sort();
+    const floors = [...new Set(us.map(u=>u.floor))].sort((a,b)=>b-a).filter(f=>f>=S.from && f<=S.to);
+    const typeOf = s => { const ts = new Set(us.filter(u=>u.stack===s).map(u=>u.type)); return ts.size === 1 ? TYPE_SHORT[[...ts][0]] : "nhiều loại"; };
+    const vis = stacks.filter(s=>us.some(u=>u.stack===s && baseMatch(u)));
+    const cols = vis.length ? vis : stacks;
+    const map = new Map(us.map(u=>[u.floor + "-" + u.stack, u]));
+    const head = `<tr><th class="fl">Tầng</th>${cols.map(s=>`<th>${s}<small>${typeOf(s)}</small></th>`).join("")}</tr>`;
+    const body = floors.map(f=>`<tr><td class="fl">${f}</td>${cols.map(s=>{ const u = map.get(f + "-" + s); return `<td>${u ? cellHtml(u) : `<span class="cell none"></span>`}</td>`; }).join("")}</tr>`).join("");
+    const free = us.filter(u=>avail(u) && baseMatch(u)).length;
+    return `<div class="tower-h"><h2>${D.towers[t].sh ? `Shophouse · tầng 1 tháp A ${D.towers[t].name}` : `Tòa ${t} · ${D.towers[t].name}`}</h2><span class="small muted">${free} căn ${HAS_ST ? "trống " : ""}khớp lọc</span></div><div class="grid-wrap"><table class="fg num"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  }).join("") || `<div class="empty">Không có căn nào khớp bộ lọc.</div>`;
+  if (towers.some(t=>U.some(u=>u.t===t))) $("#view").insertAdjacentHTML("beforeend", `<p class="small muted" style="margin:8px 2px 0">Ô để trống: căn chưa có trong bảng giá đợt này. Số trên ô: vị trí căn và tổng giá gồm VAT (tỷ).</p>`);
+}
+
+let listLimit = 60;
+function sortUnits(us){
+  const by = { price:(a,b)=>T(a)-T(b), toHD:(a,b)=>quoteOf(a).toHD - quoteOf(b).toHD, area:(a,b)=>b.dt-a.dt, code:(a,b)=>a.t.localeCompare(b.t) || a.floor-b.floor || a.stack.localeCompare(b.stack) };
+  return us.sort(by[S.sort] || by.price);
+}
+const stOf = u => HAS_ST ? (STATUS[u.s] || STATUS["-1"]) : ["Kiểm tra rổ hàng","sn","stx"];
+function rowHtml(u, extra=""){
+  const st = stOf(u); const q = quoteOf(u);
+  return `<button class="row" type="button" data-u="${u.code}"><div><div class="code">${u.code}</div><span class="st ${st[2]} int">${st[0]}</span></div>`+
+    `<div class="meta">${TYPES[u.type].name} · ${u.dt.toLocaleString("vi-VN")} m² · tầng ${u.floor}${UV(u) ? ` · ${UV(u).dirs.join(", ")} · ${UV(u).kinds.map(k=>VIEW_KIND[k]).join(" + ")}${UV(u).corner ? " · góc" : ""}` : ""}<br>Tự có đến HĐMB ${ty(q.toHD)}${extra}</div>`+
+    `<div class="price num">${tyS(q.T)} tỷ<small>${plU(u, S.pt).short}</small></div></button>`;
+}
+/* Top 5 rẻ nhất mỗi loại căn, theo tòa, bộ lọc, trạng thái và giá theo PTTT đang chọn */
+function renderTop5(){
+  const all = U.filter(u=>inTower(u) && match(u));
+  const onlyFree = HAS_ST && ALL_ST.every(s=>!!S.st[s] === (s === 0));
+  const html = Object.keys(TYPES).filter(k=>!S.types.size || S.types.has(k)).map(k=>{
+    const us = all.filter(u=>u.type === k).sort((a,b)=>T(a)-T(b));
+    if (!us.length) return "";
+    return `<div class="grp-h"><h3>${TYPES[k].name}</h3><span class="small muted">${Math.min(5, us.length)} rẻ nhất / ${us.length} căn ${onlyFree ? "trống" : "khớp lọc"}</span></div>` +
+      `<div class="list">${us.slice(0, 5).map(u=>rowHtml(u)).join("")}</div>`;
+  }).join("");
+  $("#view").innerHTML = html || `<div class="empty">Không có căn nào khớp bộ lọc.</div>`;
+}
+function renderList(){
+  if (S.sort === "top5") return renderTop5();
+  const us = sortUnits(U.filter(u=>inTower(u) && match(u)));
+  $("#view").innerHTML = us.length ? `<div class="list">${us.slice(0, listLimit).map(u=>rowHtml(u)).join("")}</div>` +
+    (us.length > listLimit ? `<div style="text-align:center;margin-top:10px"><button class="btn btn-ghost" type="button" id="moreList">Xem thêm ${Math.min(60, us.length - listLimit)} căn</button></div>` : "")
+    : `<div class="empty">Không có căn nào khớp bộ lọc.</div>`;
+}
+
+/* ---------- CHI TIẾT CĂN ---------- */
+function shareLink(u, pt, cs){
+  const sh = isSh(u); pt = ptOf(u, pt); if (sh) cs = S.csSh;
+  const g = u.net + Math.round(u.net * VAT_RATE);
+  const p = new URLSearchParams({ ma:u.code, loai:u.type, dt:String(u.dt).replace(".", ","), gia:g.toLocaleString("vi-VN"), theo:"02", pt, cs, dg:u.dg, tt:String(u.tt).replace(".", ",") });
+  const L = { r1:LOAN.r1, yr:LOAN.y, mt:LOAN.mt, th:LOAN.M, ls:LOAN.r0, n0:LOAN.n0 }, DEF = { r1:"11", yr:"30", mt:"goc", th:"24", ls:"10,7", n0:"18" };
+  for (const [k,v] of Object.entries(L)) if (v && v !== DEF[k]) p.set(k, v);
+  if ((pt === "1N" || pt === "01") && LOAN.amt && LOAN.amtFor === u.code) p.set("vt", LOAN.amt);
+  if (LOAN.bg) { p.set("vbg", "1"); if (LOAN.r2) p.set("r2", LOAN.r2); }
+  if (cs === "0" && !sh) p.delete("cs");   /* phiếu shophouse luôn ghi rõ lựa chọn chiết khấu 4% */
+  return PHIEU_URL + "?" + p.toString();
+}
+function zaloText(u, pt, cs){
+  const sh = isSh(u); pt = ptOf(u, pt); if (sh) cs = S.csSh;
+  const q = quoteOf(u, pt, cs), pl = planOf(pt, sh), t = TYPES[u.type];
+  const lines = [
+    "Báo giá tham khảo Bcons Central Park",
+    sh ? `Căn ${u.code} · shophouse tầng 1 tháp A ${D.towers[u.t].name}` : `Căn ${u.code} · tòa ${D.towers[u.t].name} · tầng ${u.floor} · ${t.name}`,
+    `Diện tích tim tường ${u.dt.toLocaleString("vi-VN")} m², thông thủy ${u.tt.toLocaleString("vi-VN")} m²`,
+    `Phương thức: ${pl.short} · ${pl.title}`,
+    cs === "thue" && !sh ? `Chủ đầu tư thuê lại ${t.rent} triệu/tháng x 24 tháng = ${(t.rent*24).toLocaleString("vi-VN")} triệu, giá căn không đổi` : (cs === "ck4" && q.disc4 ? `Đã trừ chiết khấu thêm 4%${sh ? " theo thông báo CĐT" : ""}: ${vnd(q.disc4)}` : ""),
+    "",
+    `Tổng giá trị gồm VAT: ${vnd(q.T)}`,
+    `Phí bảo trì 2%: ${vnd(q.fee)}`,
+    `Tự có đến khi ký HĐMB: ${vnd(q.toHD)}`,
+    q.bank ? `Ngân hàng giải ngân: ${vnd(q.bank)}` : "",
+    ...loanBrief(loanPlan(q, loanOpts(u, pt))),
+    "",
+    "Tiến độ thanh toán",
+    ...q.rows.map(r=>`Đợt ${r.n} · ${r.pct}% · ${r.when}: ${vnd(r.net + r.vat + r.fee)}${r.src==="bank" ? " (ngân hàng)" : ""}${r.fee ? " (gồm phí bảo trì)" : ""}${sh && r.n === 1 ? ` (đã gồm ${ty(q.dep)} cọc đăng ký, không hoàn lại)` : ""}`),
+    "",
+    "Giá trị ràng buộc theo báo giá mã căn của Chủ đầu tư và HĐMB",
+    `Xem phiếu đầy đủ: ${shareLink(u, pt, cs)}`,
+    "Thu Hường · 0783 493 139"
+  ];
+  return lines.join("\n").replace(/\n{3,}/g,"\n\n").replace(/^\n+|\n+$/g,"");
+}
+function openUnit(code){
+  const u = BY.get(code); if (!u) return;
+  S.open = code; if (!S.dpt) S.dpt = S.pt;
+  drawUnit(); $("#ov").hidden = false; document.body.style.overflow = "hidden";
+  setTimeout(()=>$("#dlg .x")?.focus(), 30);
+}
+function closeUnit(){ $("#ov").hidden = true; document.body.style.overflow = ""; const c = S.open; S.open = null; S.dpt = null; writeHash(); const el = document.querySelector(`[data-u="${c}"]`); el && el.focus(); }
+function drawUnit(){
+  const u = BY.get(S.open); const st = stOf(u); const t = TYPES[u.type];
+  const sh = isSh(u), pt = ptOf(u, S.dpt), q = quoteOf(u, pt, S.cs), pl = planOf(pt, sh);
+  const iBG = q.rows.length - 2;
+  $("#dlg").innerHTML =
+    `<div class="sh-top"><div class="ttl"><div class="row1"><h2 id="dTitle">${u.code}</h2><span class="st ${st[2]} int">${st[0]}</span></div><div class="sub">${t.name} · ${pl.short} · <b>${tyS(q.T)} tỷ</b></div></div><button class="icon-btn x" type="button" data-act="close" aria-label="Đóng">✕</button></div>`+
+    `<div class="facts"><div><span>Tòa</span><b>${sh ? "A" : u.t} · ${D.towers[u.t].name}</b></div><div><span>Tầng</span><b>${u.floor}</b></div><div><span>Loại</span><b>${t.name}</b></div>`+
+    `<div><span>Tim tường</span><b>${u.dt.toLocaleString("vi-VN")} m²</b></div><div><span>Thông thủy</span><b>${u.tt.toLocaleString("vi-VN")} m²</b></div><div><span>Giá/m² tim tường, chưa VAT</span><b>${(q.N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} tr</b></div></div>`+
+    (!sh && unitView(u.code) ? `<p class="small" style="margin:-4px 0 0">${unitViewTxt(u.code)}<br><span class="muted">${VIEW_NOTE}</span></p>` : "")+
+    (!sh && planInfo(u.code) ? `<details class="c48"${S.planOpen ? " open" : ""} id="plD"><summary>Mặt bằng căn và vị trí trên tầng · mẫu <b>${planInfo(u.code).u.m}</b></summary>${planBlockHtml(u.code)}</details>` : "")+
+    (HAS_ST && (u.coc || u.dl || u.ht) ? `<p class="small int" style="margin:-4px 0 0">${u.coc ? `Cọc ngày ${esc(u.coc)}` : ""}${u.dl ? ` · hạn hoàn tất ${esc(u.dl)}` : ""}${u.ht ? ` · đã vào tiền ${esc(u.ht)}` : ""}${u.od ? ` · <b style="color:#9b2c1f">quá hạn, có thể sắp bung</b>` : ""}</p>` : "")+
+    (sh ? `<div class="note-box">Shophouse: chỉ PTTT 1N, 01; không có phương thức vay được Chủ đầu tư hỗ trợ lãi, khách tự vay ngân hàng được. Cọc đăng ký <b>50 triệu, không hoàn lại</b>, kết chuyển vào đợt 1; hoàn tất đợt 1 (5%) trong 7 ngày kể từ ngày cọc.</div>`+
+      `<div class="seg" role="group" aria-label="Chiết khấu thêm 4% shophouse" style="width:100%;display:grid;grid-template-columns:repeat(2,1fr)">`+
+      [["0","Không áp dụng"],["ck4","CK thêm 4% · TB CĐT"]].map(([v,l])=>`<button type="button" data-cssh="${v}" aria-pressed="${S.csSh===v}">${l}</button>`).join("")+`</div>`
+    : `<div class="seg" role="group" aria-label="Chính sách 12/TB" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr)">`+
+      [["0","Chưa áp dụng"],["thue","Thuê lại 24 th"],["ck4","CK thêm 4%"]].map(([v,l])=>`<button type="button" data-cs="${v}" aria-pressed="${S.cs===v}">${l}</button>`).join("")+`</div>`)+
+    `<table class="pt-t num"><thead><tr><th>Phương thức</th><th>Tổng gồm VAT</th><th>Đến HĐMB</th><th>Ngân hàng</th></tr></thead><tbody>`+
+      (sh ? SH_ORDER : PLAN_ORDER).map(c=>{ const x = quoteOf(u, c, S.cs), P = planOf(c, sh); return `<tr data-pt="${c}" class="${c===pt ? "on" : ""}" tabindex="0" aria-selected="${c===pt}"><td><b>${P.short}</b><small>${P.title}</small></td><td><b>${tyS(x.T)}</b></td><td>${ty(x.toHD)}</td><td>${x.bank ? ty(x.bank) : "—"}</td></tr>`; }).join("")+
+    `</tbody></table>`+
+    c48Box(u)+
+    (!sh && S.cs === "thue" ? `<div class="note-box">Chủ đầu tư thuê lại <b>${t.rent} triệu/tháng × 24 tháng = ${(t.rent*24).toLocaleString("vi-VN")} triệu</b>, trong 24 tháng kể từ thông báo bàn giao. Giá căn không đổi. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.</div>` : "")+
+    (sh ? (q.disc4 ? `<div class="note-box">Đã trừ chiết khấu thêm 4% theo thông báo CĐT: <b>${vnd(q.disc4)}</b> (bảng giá ${pt === "1N" ? "01Na" : "01a"}, 4% trên đơn giá sau chiết khấu ${pl.short}).</div>` : "") :
+     S.cs === "ck4" ? `<div class="note-box">${q.disc4 ? `Đã trừ chiết khấu thêm 4%: <b>${vnd(q.disc4)}</b> (4% trên giá sau chiết khấu ${pl.short}, chưa VAT).` : `Chiết khấu thêm 4% không áp dụng cho ${pl.short} (file check giá 14/11/2026).`}</div>` : "")+
+    `<div><div class="small muted" style="font-weight:600;margin-bottom:4px">Tiến độ ${pl.short} · tổng ${vnd(q.T)} + phí bảo trì ${vnd(q.fee)}</div><div class="sched num">`+
+      q.rows.map((r,i)=>`<div><span>${r.n}</span><span>${r.pct}% · ${r.when}${r.fee ? `<small>gồm phí bảo trì ${vnd(r.fee)}</small>` : ""}${i===0 ? `<small>đã gồm ${ty(q.dep || DEPOSIT)} cọc đăng ký${sh ? ", không hoàn lại" : ""}</small>` : ""}</span><b>${vnd(r.net + r.vat + r.fee)}${r.src==="bank" ? `<small>ngân hàng</small>` : ""}</b></div>`).join("")+
+    `</div></div>`+
+    loanBox(u, q, pt)+
+    altBox(u, pt)+
+    `<div class="acts"><button class="btn btn-primary wide" type="button" data-act="share">Gửi phiếu cho khách</button>`+
+      `<button class="btn btn-ghost" type="button" data-act="zalo">Chép tin Zalo</button>`+
+      `<button class="btn btn-ghost" type="button" data-act="cmp">${S.cmp.includes(u.code) ? "Bỏ khỏi so sánh" : "So sánh"}</button>`+
+      `<button class="btn btn-ghost" type="button" data-act="xlcf">Excel dòng tiền</button>`+
+      `<button class="btn btn-ghost" type="button" data-act="xlov">Excel tổng quan</button>`+
+      `<a class="btn btn-ghost wide" href="${shareLink(u, pt, S.cs)}" target="_blank" rel="noopener">Mở phiếu báo giá đầy đủ</a></div>`+
+    `<p class="small muted int">${sh && u.s < 0 ? "Shophouse chưa có trên rổ hàng chung: hỏi admin căn còn trống trước khi báo khách. " : ""}${HAS_ST ? `Trạng thái đọc trực tiếp từ rổ hàng chung lúc ${D.stockAt}. Trước khi nhận cọc vẫn xác nhận lại với admin.` : liveNote()}</p>`;
+}
+
+/* Xuất Excel cho căn đang mở: dòng tiền hằng tháng, tổng quan báo giá (xuat-excel.js) */
+function xlCtxU(u){
+  const sh = isSh(u), pt = ptOf(u, S.dpt || S.pt), cs = sh ? S.csSh : S.cs, q = quoteOf(u, pt, cs), t = TYPES[u.type], o = loanOpts(u, pt), pi = sh ? null : planInfo(u.code);
+  return { unit:{ code:u.code, tower:D.towers[u.t].name, floor:u.floor, typeName:t.name, dt:u.dt, tt:u.tt, model: pi ? pi.u.m : "" },
+    pt, cs, q, lp:loanPlan(q, o), o, today:new Date().toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}), kh:"", manual:false,
+    link:shareLink(u, pt, cs), rentM:t.rent, getQ:c=>quoteOf(u, c, cs), cmpOpts:c=>({ ...loanOpts(u, c), selfLoan: c === "1N" || c === "01" }), cmpSelf:true,
+    sh, plans: c => planOf(c, sh), order: sh ? SH_ORDER : PLAN_ORDER };
+}
+
+/* ---------- KẾ HOẠCH VAY (dùng loanPlan/loanHtml chung trong engine.js) ---------- */
+const LOAN = { r1:"11", y:"30", mt:"goc", M:"24", r0:"10,7", n0:"18", amt:"", amtFor:"", bg:false, r2:"" };
+/* Số tiền vay chỉ áp dụng cho căn đang nhập; mở căn khác thì về mức tối đa của phương thức */
+const loanAmt = u => LOAN.amt && LOAN.amtFor === u.code ? parseMoney(LOAN.amt) : NaN;
+function loanOpts(u, pt){ return { M:parseNum(LOAN.M), years:parseNum(LOAN.y), r1:parseNum(LOAN.r1), r0:parseNum(LOAN.r0), n0:parseNum(LOAN.n0), method:LOAN.mt, selfLoan: pt === "1N" || pt === "01", rent: S.cs === "thue" ? TYPES[u.type].rent * 1e6 : 0, amt: loanAmt(u), amtExact: true, addBG: LOAN.bg, r2: parseNum(LOAN.r2) }; }
+/* Căn thay thế tương tự: cùng loại, còn trống; ưu tiên giá gần, cùng trục (căn số), cùng tòa, cùng hướng và view, diện tích và tầng gần */
+function altUnits(u, pt, n = 3){
+  const v0 = UV(u), T0 = quoteOf(u, pt, S.cs).T;
+  const out = [];
+  for (const x of U) {
+    if (x === u || x.type !== u.type || !canOffer(x)) continue;
+    const v = UV(x), T = quoteOf(x, pt, S.cs).T, dp = Math.abs(T - T0) / T0;
+    const sameStack = x.stack === u.stack, sameTower = x.t === u.t;
+    const sameView = !!(v && v0 && v.kinds.some(k=>v0.kinds.includes(k))), sameDir = !!(v && v0 && v.dirs.some(d=>v0.dirs.includes(d)));
+    const score = 100 - 45 * Math.min(1, dp / 0.08) - 15 * Math.min(1, Math.abs(x.dt - u.dt) / u.dt / 0.08) - 10 * Math.min(1, Math.abs(x.floor - u.floor) / 12)
+      + (sameStack ? 12 : 0) + (sameTower ? 6 : 0) + (sameView ? 10 : 0) + (sameDir ? 8 : 0) + (v && v0 && v.corner === v0.corner ? 4 : 0);
+    const why = [sameStack ? `cùng căn số ${x.stack}` : sameTower ? "cùng tòa" : "", sameDir ? "cùng hướng" : "", sameView ? "cùng view" : ""].filter(Boolean);
+    out.push({ x, T, d:T - T0, score, why, v });
+  }
+  /* Chỉ giữ căn giá và diện tích gần (lệch tối đa 10%, thiếu thì nới 20%); tối đa 2 căn cùng căn số, căn còn lại khác trục */
+  const near = lim => out.filter(a=>Math.abs(a.d) / T0 <= lim && Math.abs(a.x.dt - u.dt) / u.dt <= lim);
+  let pool = near(0.1); if (pool.length < n) pool = near(0.2); if (pool.length < n) pool = out;
+  const pick = []; let same = 0;
+  for (const a of pool.sort((a, b)=>b.score - a.score)) {
+    if (a.x.stack === u.stack) { if (same >= n - 1) continue; same++; }
+    pick.push(a); if (pick.length >= n) break;
+  }
+  return pick;
+}
+function altBox(u, pt){
+  const alts = altUnits(u, pt);
+  if (!alts.length) return "";
+  const dTxt = d => Math.abs(d) < 5e5 ? "giá gần bằng" : `${d > 0 ? "+" : "−"}${ty(Math.abs(d))}`;
+  return `<div class="alt"><div class="small muted" style="font-weight:600;margin-bottom:6px">3 căn thay thế tương tự${isSh(u) ? " · hỏi admin căn còn trống" : HAS_ST ? " · còn trống" : ""} · cùng loại ${TYPES[u.type].name}</div><div class="list">`+
+    alts.map(a=>`<button class="row" type="button" data-u="${a.x.code}"><div><div class="code">${a.x.code}</div><span class="st st0">${dTxt(a.d)}</span></div>`+
+      `<div class="meta">${a.x.dt.toLocaleString("vi-VN")} m² · tầng ${a.x.floor}${a.v ? ` · ${a.v.dirs.join(", ")} · ${a.v.kinds.map(k=>VIEW_KIND[k]).join(" + ")}` : ""}${a.why.length ? `<br>${a.why.join(" · ")}` : ""}</div>`+
+      `<div class="price num">${tyS(a.T)} tỷ<small>${plU(a.x, pt).short}</small></div></button>`).join("")+
+    `</div>${HAS_ST ? "" : `<p class="small muted" style="margin:4px 0 0">Chưa đọc được rổ hàng nên chưa lọc căn trống, kiểm tra trước khi gửi khách.</p>`}`+
+    `<button class="btn btn-ghost btn-sm" type="button" data-act="altzalo" style="margin-top:8px">Chép tin Zalo gợi ý 3 căn này</button></div>`;
+}
+function altZaloText(u, pt){
+  const alts = altUnits(u, pt), t = TYPES[u.type];
+  const lines = [`Em gửi anh chị thêm ${alts.length} căn cùng loại ${t.name}, giá gần căn ${u.code} để anh chị tham khảo`, ""];
+  for (const a of alts) lines.push(`${a.x.code} · tòa ${D.towers[a.x.t].name} · tầng ${a.x.floor} · ${a.x.dt.toLocaleString("vi-VN")} m²${a.v ? ` · hướng ${a.v.dirs.join(", ")}, view ${a.v.kinds.map(k=>VIEW_KIND[k]).join(" và ")}` : ""} · ${tyS(a.T)} tỷ`);
+  lines.push("", `Giá theo ${plU(u, pt).short}${isSh(u) && S.csSh === "ck4" ? ", đã trừ chiết khấu thêm 4% theo thông báo CĐT" : ""}, tổng gồm VAT, theo bảng giá hiện hành`, "Căn còn trống hay không em xác nhận lại khi anh chị chọn");
+  return lines.join("\n");
+}
+/* Chênh lệch đến tháng 48 tách hai phần, không hiện tổng chi phí tiền tỷ: giá + phí bảo trì, và tiền lãi (cùng mốc tháng 48) */
+function diffTxt(qa, ka, qb, kb){
+  const dp = (qa.T + qa.fee) - (qb.T + qb.fee), di = ka.iH - kb.iH, a = [];
+  if (Math.abs(dp) >= 5e5) a.push(`giá và phí bảo trì ${dp > 0 ? "cao" : "thấp"} hơn ${ty(Math.abs(dp))}`);
+  if (Math.abs(di) >= 5e5) a.push(`lãi ${di > 0 ? "nhiều" : "ít"} hơn ${ty(Math.abs(di))}`);
+  return a.join("<br>");
+}
+/* So sánh cùng vay 50% đến tháng 48, theo giả định ở ô Kế hoạch vay */
+function c48Box(u){
+  const sh = isSh(u), PL = c => planOf(c, sh);
+  const r = (sh ? SH_ORDER : PLAN_ORDER).map(c=>{ const q = quoteOf(u, c, S.cs); return { c, q, k: costTo(q, { ...loanOpts(u, c), selfLoan: c === "1N" || c === "01" }) }; }).sort((a,b)=>a.k.total - b.k.total);
+  const best = r[0];
+  return `<details class="c48"><summary>Cùng vay 50%, tính đến tháng ${best.k.H}: tiết kiệm nhất <b>${PL(best.c).short}</b></summary>`+
+    `<table class="pt-t num"><thead><tr><th>Phương thức</th><th>Lãi đến T${best.k.H}</th><th>Tốn hơn</th></tr></thead><tbody>`+
+    r.map(x=>`<tr data-pt="${x.c}"><td><b>${PL(x.c).short}</b><small>${PL(x.c).title}</small></td><td>${x.k.iH >= 1 ? ty(x.k.iH) : "0"}</td><td>${x === best ? "<b>Tiết kiệm nhất</b>" : `<b>+${ty(x.k.total - best.k.total)}</b><small>${diffTxt(x.q, x.k, best.q, best.k)}</small>`}</td></tr>`).join("")+
+    `</tbody></table><p class="small muted" style="margin:6px 0 0">Tốn hơn = chênh giá và phí bảo trì 2% + chênh lãi so với cách tiết kiệm nhất. Cột lãi và cột tốn hơn cùng tính đến tháng ${best.k.H} sau ký HĐMB, lúc mọi ưu đãi lãi đã hết. 1N, 01 tính tự vay 50%. Giả định lãi, thời hạn, tháng bàn giao, cách trả theo ô Kế hoạch vay bên dưới.${best.k.over24 ? " Bàn giao quá 24 tháng: phần lãi vượt của 02, 05 cần xác nhận với CĐT." : ""}</p></details>`;
+}
+function loanBox(u, q, pt){
+  const p = loanPlan(q, loanOpts(u, pt));
+  const self1N = pt === "1N" || pt === "01";
+  const full = self1N ? selfLoanMax(q) : q.bank;
+  const f = (k, lab, mode="decimal", ph="") => `<label>${lab}<input type="text" inputmode="${mode}" data-loan="${k}" value="${esc(k === "amt" && LOAN.amtFor !== u.code ? "" : LOAN[k])}"${ph ? ` placeholder="${ph}"` : ""}></label>`;
+  const head = self1N ? `Kế hoạch vay · khoản 50% là ${ty(full)}${pt === "01" ? " (đợt 3–10)" : ""}` : full ? `Kế hoạch vay · ngân hàng giải ngân ${ty(full)} (50%) theo ${PLANS[pt].short}` : "Kế hoạch vay";
+  const intro = pt === "01" ? `<p class="small muted" style="margin:0">Ngân hàng giải ngân thay khách các đợt 3–10 (50% gồm VAT) theo tiến độ, khách trả lãi trên số đã giải ngân. Để trống ô số tiền vay là vay đủ. Khách vay bao nhiêu thì nhập bấy nhiêu: vượt khoản 50% thì phần vượt tính giải ngân lúc nhận nhà; khách tự thanh toán, không vay thì nhập 0.</p>`
+    : self1N ? `<p class="small muted" style="margin:0">Để trống ô số tiền vay là vay đủ khoản 50%. Khách vay bao nhiêu thì nhập bấy nhiêu: phần trong khoản 50% giải ngân trong ${q.sh ? 15 : 20} ngày sau ký HĐMB, phần vượt tính giải ngân lúc nhận nhà; vay ít hơn thì phần còn lại khách tự đóng.</p>`
+    : full ? `<p class="small muted" style="margin:0">${PLANS[pt].short} vay đủ 50% mới hưởng trọn chính sách vay. Khách muốn vay ít hơn thì tư vấn PTTT 01 hoặc 1N, chiết khấu cao hơn và tự chọn mức vay.</p>`
+    : `<p class="small muted" style="margin:0">${PLANS[pt].short}: không có khoản vay theo phương thức, khách tự đóng theo tiến độ. Khách vẫn tự vay ngân hàng được theo chính sách riêng của ngân hàng.</p>`;
+  const typedL = self1N && isFinite(loanAmt(u)), overTyped = typedL && loanAmt(u) > full + 1;
+  const bg = typedL ? (overTyped ? `<div class="lp-in">${f("r2","Lãi phần vay vượt 50% %/năm","decimal",LOAN.r1 || "11")}</div>` : "") : `<label class="chk"><input type="checkbox" data-loan-bg${LOAN.bg ? " checked" : ""}>Vay thêm đợt bàn giao 25% (${ty(q.atBG - q.fee)}), lãi suất khách tự thỏa thuận với ngân hàng</label>` +
+    (LOAN.bg ? `<div class="lp-in">${f("r2","Lãi phần vay thêm %/năm","decimal",LOAN.r1 || "11")}</div>` : "");
+  const ins = (self1N ? f("amt","Số tiền vay (tỷ)","decimal",tyS(full)) : "") + (p ? f("r1","Lãi sau ưu đãi %/năm") + f("y","Thời hạn vay (năm)","numeric") + f("M","Tháng HĐMB → bàn giao","numeric") + (self1N && p.base ? f("r0","Ưu đãi ngân hàng %/năm") + f("n0","Số tháng ưu đãi","numeric") : "") : "");
+  return `<div class="card" style="padding:12px;display:grid;gap:10px;background:#fbfdfc"><div class="small" style="font-weight:700">${head}</div>${intro}`+
+    (ins ? `<div class="lp-in">${ins}</div>` : "") + bg +
+    (p ? `<div class="lp-seg" role="group" aria-label="Cách trả"><button type="button" data-lm="goc" aria-pressed="${LOAN.mt !== "deu" && LOAN.mt !== "bac"}">Gốc đều</button><button type="button" data-lm="deu" aria-pressed="${LOAN.mt === "deu"}">Trả đều</button><button type="button" data-lm="bac" aria-pressed="${LOAN.mt === "bac"}">Bậc thang</button></div>` + loanHtml(p)
+       : (full ? `<p class="small muted" style="margin:0">Khách không vay, tự đóng toàn bộ theo tiến độ.</p>` : "")) + `</div>`;
+}
+document.addEventListener("toggle", e=>{ if (e.target.id === "plD") S.planOpen = e.target.open; }, true);
+document.addEventListener("change", e=>{
+  if (e.target.matches && e.target.matches("#dlg [data-loan-bg]")) { LOAN.bg = e.target.checked; drawUnit(); return; }
+  const k = e.target.dataset && e.target.dataset.loan;
+  if (k) { LOAN[k] = e.target.value.trim(); if (k === "amt") LOAN.amtFor = S.open; drawUnit(); }
+});
+
+/* ---------- SO SÁNH ---------- */
+function renderCompare(){
+  const us = S.cmp.map(c=>BY.get(c)).filter(Boolean);
+  if (!us.length) { $("#cmpView").innerHTML = `<div class="empty">Chưa có căn nào để so sánh. Gõ mã căn vào ô phía trên, ví dụ A13-23, A4-01, rồi bấm Thêm.</div>`; return; }
+  /* best: hàm trả số để so; số nhỏ nhất được đánh dấu ✓ (chỉ khi có từ 2 căn) */
+  const row = (lab, f, best) => {
+    const v = best && us.length > 1 ? us.map(best) : null, min = v ? Math.min(...v) : 0;
+    return `<tr><td>${lab}</td>${us.map((u,i)=>`<td${v && v[i] === min && v.filter(x=>x === min).length < us.length ? ` class="best"` : ""}>${f(u)}</td>`).join("")}</tr>`;
+  };
+  const sec = lab => `<tr class="sec"><td colspan="${us.length+1}">${lab}</td></tr>`;
+  const self = S.pt === "1N" || S.pt === "01";
+  const k48 = u => costTo(quoteOf(u), { ...loanOpts(u, S.pt), selfLoan:true });
+  /* Khoản vay 50%: PTTT 03, 04, 05, 02 ngân hàng giải ngân theo chính sách; 1N, 01 khách tự vay */
+  const loanOf = u => self || isSh(u) ? selfLoanMax(quoteOf(u)) : quoteOf(u).bank;
+  $("#cmpView").innerHTML = `<div class="cmp-wrap"><table class="cmp num"><thead><tr><th></th>${us.map(u=>`<th>${u.code}<br><button class="btn btn-ghost btn-sm" type="button" data-rm="${u.code}" style="margin-top:6px">Bỏ</button></th>`).join("")}</tr></thead><tbody>`+
+    row("Tòa · tầng", u=>`${D.towers[u.t].name} · ${u.floor}`)+
+    row("Loại", u=>TYPES[u.type].name)+
+    row("Tim tường", u=>`${u.dt.toLocaleString("vi-VN")} m²`)+
+    row("Thông thủy", u=>`${u.tt.toLocaleString("vi-VN")} m²`)+
+    `<tr class="int"><td>Trạng thái</td>${us.map(u=>`<td><span class="st ${stOf(u)[2]}">${stOf(u)[0]}</span></td>`).join("")}</tr>`+
+    sec(`Tổng gồm VAT${S.cs==="ck4" ? " · đã trừ CK 4% nếu áp dụng" : ""}`)+
+    PLAN_ORDER.map(c=>{ const no = u => isSh(u) && !SH_ORDER.includes(c);
+      return row(PLANS[c].short, u=>no(u) ? "—" : tyS(quoteOf(u,c,S.cs).T) + " tỷ", u=>no(u) ? Infinity : quoteOf(u,c,S.cs).T); }).join("")+
+    sec(`Theo ${PLANS[S.pt].short}`)+
+    row("Đơn giá / m² tim tường, chưa VAT", u=>`${(quoteOf(u).N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} triệu`, u=>quoteOf(u).N/u.dt)+
+    row("① Tự có đến HĐMB", u=>ty(quoteOf(u).toHD), u=>quoteOf(u).toHD)+
+    row(self ? "② Tự vay ngân hàng 50%" : "② Ngân hàng cho vay 50%", u=>ty(loanOf(u)))+
+    row("③ Tự có trước bàn giao<br><small>gồm ①, không tính ②</small>", u=>ty(quoteOf(u).selfBefore + quoteOf(u).bank - loanOf(u)), u=>quoteOf(u).selfBefore + quoteOf(u).bank - loanOf(u))+
+    row("④ Đóng khi bàn giao<br><small>25% + phí bảo trì 2%</small>", u=>ty(quoteOf(u).atBG), u=>quoteOf(u).atBG)+
+    row("⑤ Đóng khi nhận sổ 5%", u=>ty(quoteOf(u).atGCN))+
+    (S.cs === "thue" ? row("Thuê lại 24 tháng", u=>`${(TYPES[u.type].rent*24).toLocaleString("vi-VN")} triệu`) : "")+
+    row("Lãi khách trả đến tháng 48<br><small>cùng vay 50%</small>", u=>ty(k48(u).iH), u=>k48(u).iH)+
+    (us.length > 1 ? (()=>{ const bu = us.reduce((a, b)=>k48(b).total < k48(a).total ? b : a), kb = k48(bu), qb = quoteOf(bu);
+      return row("Tốn hơn căn tiết kiệm nhất<br><small>đến tháng 48</small>", u=>{ const k = k48(u), d = k.total - kb.total;
+        return d < 0.5 ? "<b>Tiết kiệm nhất</b>" : `+${ty(d)}<br><small>${diffTxt(quoteOf(u), k, qb, kb)}</small>`; }); })() : "")+
+    `</tbody></table></div>`+
+    (us.some(isSh) ? `<p class="small muted" style="margin:6px 2px 0">Shophouse chỉ có PTTT 1N, 01${SH_ORDER.includes(S.pt) ? "" : `; phần theo ${PLANS[S.pt].short} của shophouse tính theo PTTT 01`}${S.csSh === "ck4" ? "; đã trừ chiết khấu thêm 4% theo thông báo CĐT" : ""}; tự vay ngân hàng, không có hỗ trợ lãi của CĐT.</p>` : "")+
+    `<p class="small muted" style="margin:6px 2px 0">Dấu ✓: con số thấp nhất trong hàng. Đơn giá tính trên diện tích tim tường theo bảng giá, chưa VAT; sổ hồng ghi diện tích thông thủy. ③ là tổng tiền khách tự bỏ ra từ lúc ký đến trước bàn giao; ③ + ② + ④ + ⑤ = giá gồm VAT + phí bảo trì. Dòng lãi và dòng tốn hơn cùng tính đến tháng 48 sau ký HĐMB, cùng vay 50%, giả định lãi theo ô Kế hoạch vay trong chi tiết căn; tốn hơn = chênh giá và phí bảo trì + chênh lãi so với căn tiết kiệm nhất.</p>`+
+    `<div class="cmp-acts" style="margin-top:10px"><button class="btn btn-primary" type="button" id="cmpZalo">Chép tin Zalo so sánh</button><button class="btn btn-ghost" type="button" id="cmpClear">Xóa hết</button></div>`;
+}
+/* Tin Zalo so sánh 2–3 căn cho khách: không trạng thái nội bộ, không dấu chấm cuối câu */
+function cmpZaloText(){
+  const us = S.cmp.map(c=>BY.get(c)).filter(Boolean), pl = PLANS[S.pt];
+  const cs = S.cs === "thue" ? ", chọn Chủ đầu tư thuê lại 24 tháng" : S.cs === "ck4" && !NO_CK4.includes(S.pt) ? ", đã trừ chiết khấu thêm 4%" : "";
+  const out = [`So sánh ${us.length} căn Bcons Central Park, giá theo ${pl.short} (${pl.title})${cs}`, ""];
+  for (const u of us) {
+    const q = quoteOf(u);
+    out.push(`${u.code} · ${TYPES[u.type].name} · tầng ${u.floor} · ${u.dt.toLocaleString("vi-VN")} m² tim tường (${u.tt.toLocaleString("vi-VN")} m² thông thủy)`);
+    if (isSh(u)) out.push(`Shophouse giá theo ${plU(u, S.pt).short}${S.csSh === "ck4" && q.disc4 ? ", đã trừ chiết khấu thêm 4% theo thông báo CĐT" : ""}`);
+    const self = S.pt === "1N" || S.pt === "01" || isSh(u), loan = self ? selfLoanMax(q) : q.bank;
+    out.push(`Đơn giá ${(q.N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} triệu/m² tim tường, chưa VAT`);
+    out.push(`Giá gồm VAT ${vnd(q.T)}`);
+    out.push(`Tự có đến ký HĐMB ${vnd(q.toHD)}`);
+    if (loan) out.push(`${self ? "Tự vay ngân hàng" : "Ngân hàng cho vay"} 50%: ${vnd(loan)}`);
+    out.push(`Tổng tự có trước bàn giao ${vnd(q.selfBefore + q.bank - loan)}`);
+    out.push("");
+  }
+  out.push("Giá tham khảo theo bảng giá hiện hành, có thể điều chỉnh theo đợt mở bán. Anh chị chọn căn nào em gửi báo giá chính thức của căn đó");
+  return out.join("\n").replace(/\.(?=\n|$)/g, "");
+}
+
+/* ---------- TÍNH VỐN & TÌM CĂN ---------- */
+function renderFind(){
+  const hd = parseNum($("#vHD").value), sv = parseNum($("#vSave").value);
+  if (!(hd > 0)) { $("#findView").innerHTML = `<div class="empty">Nhập số tiền khách có sẵn đến khi ký HĐMB để tìm căn.</div>`; return; }
+  const save = sv > 0 ? (sv >= 1e5 ? sv : sv * 1e6) : 0;
+  const plans = $("#vPt").value === "all" ? PLAN_ORDER.filter(c=>c!=="02") : [$("#vPt").value];
+  const ty1 = $("#vType").value, loan1N = $("#v1nLoan").checked;
+  const capIn = $("#vLoan").value.trim(), cap = capIn ? parseMoney(capIn) : -1;
+  const tr = v => v < 0.5 ? "0" : (Math.round(v / 1e5) / 10).toLocaleString("vi-VN") + " triệu";
+  const out = []; let shortPre = 0, shortAfter = 0;
+  for (const u of U) {
+    if (!canOffer(u) || (ty1 !== "all" && u.type !== ty1)) continue;
+    let best = null;
+    for (const c of (isSh(u) ? plans.filter(c=>SH_ORDER.includes(c)) : plans)) {
+      const q = quoteOf(u, c, S.cs);
+      if (q.toHD > hd * 1e9) continue;
+      const selfP = c === "1N" || c === "01";
+      const fullL = selfP ? (loan1N ? selfLoanMax(q) : 0) : q.bank;
+      /* PTTT có vay theo chính sách (03, 04, 05) chỉ xét khi khách vay đủ 50% */
+      if (!selfP && fullL && cap >= 0 && cap < fullL) continue;
+      const loan = cap >= 0 ? Math.min(fullL, cap) : fullL;
+      if (best && q.T >= best.q.T) continue;
+      const M = Math.min(48, Math.max(1, Math.round(parseNum(LOAN.M) || 24)));
+      const o = { ...loanOpts(u, c), selfLoan: selfP && loan1N, amt: selfP ? (loan1N ? loan : 0) : NaN, amtExact:false, addBG:false, until: M + 36 };
+      const sim = findSim(q, loanPlan(q, o), M, save, hd * 1e9, o.rent);
+      if (save && !sim.okPre) { shortPre++; continue; }
+      if (save && sim.payAfter > save + 1) { shortAfter++; continue; }
+      best = { c, q, loan, short: fullL - loan, M, ...sim };
+    }
+    if (best) out.push({ u, ...best });
+  }
+  out.sort((a,b)=>a.q.T - b.q.T);
+  const note = save ? ` · có sẵn ${String(hd).replace(".", ",")} tỷ, dành ra ${tr(save)}/tháng` : " (chưa nhập số dành ra mỗi tháng nên chỉ lọc theo tiền đến HĐMB)";
+  $("#findView").innerHTML = out.length ?
+    `<p class="summary"><b>${out.length}</b> căn ${HAS_ST && !out.some(x=>isSh(x.u)) ? "trống " : ""}phù hợp${note}${cap >= 0 ? ` · vay tối đa ${ty(cap)}` : ""}</p><div class="list">`+
+    out.slice(0,80).map(x=>{
+      const bg = save ? (x.cashBG >= x.bgNeed - 1 ? `bàn giao đủ ${ty(x.bgNeed)}` : `bàn giao cần ${ty(x.bgNeed)}, thiếu ${ty(x.bgNeed - Math.max(0, x.cashBG))}`) : `bàn giao cần ${ty(x.bgNeed)}`;
+      const bank = x.loan ? `Vay ${ty(x.loan)} · trả ngân hàng ${x.payPre >= 0.5 ? `đến ${tr(x.payPre)}/tháng trước bàn giao, ` : ""}khoảng ${tr(x.payAfter)}/tháng sau bàn giao${S.cs === "thue" ? " (đã trừ tiền thuê)" : ""}` : "Không vay";
+      return `<button class="row" type="button" data-u="${x.u.code}" data-fpt="${x.c}"><div><div class="code">${x.u.code}</div><span class="st st0">${PLANS[x.c].short}</span></div>`+
+        `<div class="meta">${TYPES[x.u.type].name} · ${x.u.dt.toLocaleString("vi-VN")} m² · tầng ${x.u.floor}${isSh(x.u) && x.u.s < 0 ? " · chưa có trên rổ hàng, hỏi admin" : ""}<br>Đến HĐMB ${ty(x.q.toHD)}${x.extra >= 0.5 ? ` · tự đóng thêm ${ty(x.extra)} trước bàn giao` : ""} · ${bg}<br>${bank}${x.short > 0.5 ? ` · tự bù ${ty(x.short)} phần không vay` : ""}</div>`+
+        `<div class="price num">${tyS(x.q.T)} tỷ<small>tổng gồm VAT</small></div></button>`; }).join("")+`</div>`
+    : `<div class="empty">${cap >= 0 && !plans.some(c=>c === "1N" || c === "01") ? `${plans.map(c=>PLANS[c].short).join(", ")} cần vay đủ 50% mới có lợi, mức vay tối đa ${ty(cap)} thấp hơn khoản vay của các căn. Khách vay ít hơn thì chọn PTTT 01 hoặc 1N.` :
+        save && (shortPre || shortAfter) ? `Chưa có căn trống phù hợp. ${shortPre ? `${shortPre} lựa chọn bị hụt tiền ở các đợt trước bàn giao` : ""}${shortPre && shortAfter ? "; " : ""}${shortAfter ? `${shortAfter} lựa chọn có tiền trả ngân hàng sau bàn giao vượt ${tr(save)}/tháng` : ""}. Thử tăng tiền có sẵn, số dành ra mỗi tháng, hoặc đổi phương thức.` :
+        "Chưa có căn trống phù hợp với mức vốn này. Thử tăng tiền đến HĐMB hoặc chọn phương thức vay."}</div>`;
+}
+/* Dòng tiền theo tháng cho tìm căn: tiền có sẵn còn dư + dành ra mỗi tháng − đợt tự đóng − trả ngân hàng (trừ tiền thuê).
+   Đợt bàn giao 25% và phí bảo trì tính riêng: đủ hay thiếu. Sau bàn giao: tiền trả ngân hàng lớn nhất trong 36 tháng. */
+function findSim(q, lp, M, save, cash0, rentFix){
+  const k = q.rows.length, iBG = k - 2, selfRows = SELF_ROWS[q.code] || [];
+  const trBy = new Map(); if (lp) for (const t of lp.tr) if (!t.ext) trBy.set(t.off, (trBy.get(t.off) || 0) + t.amt);
+  const due = new Map(); let pre = 0, selfPre = 0;
+  q.rows.forEach((r, i)=>{
+    if (i >= iBG) return;
+    const m = xlRowMonth(r, i, k, M);
+    const bank = r.src === "bank" ? r.pay : (lp && selfRows.includes(i) ? trBy.get(Math.round(r.month || 0)) || 0 : 0);
+    const s = r.pay - bank; selfPre += s;
+    if (m < 0) pre += s; else due.set(m, (due.get(m) || 0) + s);
+  });
+  const lm = new Map(); if (lp) for (const x of lp.months) lm.set(x.t, x);
+  let cash = cash0 - pre - (due.get(0) || 0), okPre = cash >= -1, payPre = 0, payAfter = 0;
+  for (let m = 1; m <= M; m++) {
+    const x = lm.get(m), pay = x ? x.pay : 0;
+    cash += save - (due.get(m) || 0) - pay;
+    payPre = Math.max(payPre, pay);
+    if (cash < -1) okPre = false;
+  }
+  for (let m = M + 1; m <= M + 36; m++) {
+    const x = lm.get(m), net = x ? x.pay - x.rent : (rentFix && m <= M + 24 ? -rentFix : 0);
+    payAfter = Math.max(payAfter, net);
+  }
+  return { okPre, payPre, payAfter, bgNeed: q.rows[iBG].pay, cashBG: cash, extra: selfPre - q.toHD };
+}
+let findT = 0;
+const renderFindSoon = () => { clearTimeout(findT); findT = setTimeout(renderFind, 250); };
+
+/* ---------- BIẾN ĐỘNG ---------- */
+function renderChanges(){
+  if (!HAS_ST) { $("#chgView").innerHTML = `<div class="empty">${liveNote()}</div>`; return; }
+  if (!D.prev) { $("#chgView").innerHTML = `<div class="empty">Đây là lần đầu máy này mở bảng giá. Từ lần mở sau, các căn đổi trạng thái (bung cọc, mới cọc, hoàn tất cọc) kể từ lần trước sẽ hiện ở đây.</div>`; return; }
+  const groups = { bung:[], moi:[], ht:[], khac:[] };
+  for (const u of U) {
+    const p = D.prev[u.code]; if (p === undefined || p === u.s) continue;
+    if (u.s === 0) groups.bung.push([u,p]); else if (u.s === 1) groups.moi.push([u,p]); else if (u.s === 2) groups.ht.push([u,p]); else groups.khac.push([u,p]);
+  }
+  const sect = (title, arr) => arr.length ? `<h3>${title} (${arr.length})</h3><div class="list">${arr.map(([u,p])=>rowHtml(u, ` · trước: ${(STATUS[p]||STATUS["-1"])[0]}`)).join("")}</div>` : "";
+  const html = sect("Về trống, có thể chào lại", groups.bung) + sect("Mới cọc", groups.moi) + sect("Hoàn tất cọc", groups.ht) + sect("Thay đổi khác", groups.khac);
+  $("#chgView").innerHTML = `<p class="small muted">So với lần anh chị mở trang trước trên máy này (${D.prevAt || "chưa rõ"}) đến ${D.stockAt}.</p><div class="chg">${html || `<div class="empty">Không có căn nào đổi trạng thái.</div>`}</div>`;
+}
+
+/* ---------- GỢI Ý CHO KHÁCH ---------- */
+const PRESETS = {
+  von:  { types:["st","1pn"], max:3, pt:"05", cs:"0", note:"Căn ≤ 3 tỷ, giá theo PTTT 05: vay 3 lần, Chủ đầu tư hỗ trợ lãi, tự có đến HĐMB khoảng 11% giá trị. Mở tab Tính vốn & tìm căn để tính đúng số tiền khách có." },
+  thue: { types:["st","1pn"], max:0, pt:"1N", cs:"thue", note:"Studio và 1PN, chọn Chủ đầu tư thuê lại 12 triệu/tháng × 24 tháng. Đây là cam kết trong văn bản của Chủ đầu tư, không quy ra tỷ suất cho khách." },
+  gd:   { types:["2pn2","3pn"], max:0, pt:"1N", cs:"0", note:"2PN 2WC và 3PN cho gia đình nhiều thế hệ hoặc có con." },
+  o:    { types:["2pn1","2pn2","3pn"], max:0, pt:"1N", cs:"ck4", note:"Khách mua để ở: chọn chiết khấu thêm 4% thay cho thuê lại, giá theo PTTT 1N." }
+};
+function applyPreset(k){
+  if (S.preset === k) { S.preset = ""; $("#presetNote").textContent = ""; render(); return; }
+  const p = PRESETS[k]; S.preset = k; S.od = false; S.types = new Set(p.types); S.max = p.max; S.pt = p.pt; S.cs = p.cs; S.stack = "";
+  S.st = {0:true,1:false,2:false,3:false,"-1":false}; S.view = "list"; S.sort = "price"; listLimit = 60;
+  $("#presetNote").textContent = p.note; render();
+}
+
+/* ---------- ĐƯỜNG DẪN (giữ bộ lọc khi tải lại, không chứa dữ liệu) ---------- */
+/* Đọc cú pháp trục căn trong ô tìm: "A3-02 đến A22-02", "A3-02 - A22-02", "A3-02..A22-02", "A*-02", "trục A-02" */
+function parseStack(raw){
+  let s = raw.toUpperCase().trim();
+  s = s.replace(/\s+(ĐẾN|DEN|TỚI|TOI|-|–|—|→|->|~)\s+/g, "|").replace(/ĐẾN|DEN|TỚI|TOI|→|->|~|\.\.|–|—/g, "|").replace(/\s+/g, "");
+  let m = s.match(/^([A-E])(\d{1,2})-(\d{1,2})\|([A-E])?(\d{1,2})(?:-(\d{1,2}))?$/);
+  if (m) {
+    if (m[4] && m[4] !== m[1]) return { err:"Hai mã phải cùng một tòa, ví dụ A3-02 đến A22-02" };
+    if (m[6] && +m[6] !== +m[3]) return { err:"Hai mã phải cùng trục (cùng số sau dấu gạch), ví dụ A3-02 đến A22-02" };
+    const a = +m[2], b = +m[5];
+    return { t:m[1], stack:m[3].padStart(2, "0"), from:Math.min(a, b), to:Math.max(a, b) };
+  }
+  m = s.match(/^(?:([A-E])[*X]-?|(?:TRỤC|TRUC)([A-E])?-?)(\d{1,2})$/);
+  if (m) { const t = m[1] || m[2] || (S.tower !== "all" ? S.tower : ""); if (!t) return { err:"Gõ kèm tòa, ví dụ trục A-02" }; return { t, stack:m[3].padStart(2, "0") }; }
+  return null;
+}
+function writeHash(){
+  const h = new URLSearchParams();
+  if (S.tower !== "all") h.set("t", S.tower);
+  if (S.types.size) h.set("l", [...S.types].join("."));
+  if (S.max) h.set("m", S.max);
+  if (S.pt !== "1N") h.set("pt", S.pt);
+  if (S.cs !== "0") h.set("cs", S.cs);
+  if (S.view !== "grid") h.set("v", S.view);
+  if (S.stack) h.set("tr", S.stack);
+  if (S.dirs.size) h.set("hg", [...S.dirs].map(d=>DIR_KEY[d]).join(""));
+  if (S.vw.size) h.set("vw", [...S.vw].join("."));
+  if (FL_BANDS.length && (S.from !== FL_BANDS[0][0] || S.to !== FL_BANDS[0][1])) h.set("tg", `${S.from}-${S.to}`);
+  if (S.sort === "top5") h.set("s", "top5");
+  if (S.tab !== "ro") h.set("tab", S.tab);
+  if (S.cmp.length) h.set("ss", S.cmp.join("."));
+  if (S.open) h.set("u", S.open);
+  history.replaceState(null, "", location.pathname + (h.toString() ? "#" + h.toString() : ""));
+}
+function readHash(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("t") && D.towers[h.get("t")]) S.tower = h.get("t");
+  if (h.get("l")) S.types = new Set(h.get("l").split(".").filter(k=>TYPES[k]));
+  if (h.get("m") && MAXES.includes(+h.get("m"))) S.max = +h.get("m");
+  if (PLANS[h.get("pt")]) S.pt = h.get("pt");
+  if (["thue","ck4"].includes(h.get("cs"))) S.cs = h.get("cs");
+  if (h.get("v") === "list") S.view = "list";
+  if (/^\d{1,2}$/.test(h.get("tr") || "")) S.stack = h.get("tr").padStart(2, "0");
+  if (h.get("s") === "top5") S.sort = "top5";
+  if (h.get("hg")) S.dirs = new Set([...h.get("hg")].map(c=>DIRS.find(d=>DIR_KEY[d] === c)).filter(Boolean));
+  if (h.get("vw")) S.vw = new Set(h.get("vw").split(".").filter(k=>["noi","ngoai","goc"].includes(k)));
+  { const m = /^(\d{1,2})-(\d{1,2})$/.exec(h.get("tg") || ""); if (m && +m[1] <= +m[2]) { S.from = +m[1]; S.to = +m[2]; } }
+  if (["ss","tim","bd"].includes(h.get("tab"))) S.tab = h.get("tab");
+  if (h.get("ss")) S.cmp = h.get("ss").split(".").filter(c=>BY.has(c)).slice(0,3);
+  if (h.get("u") && BY.has(h.get("u"))) setTimeout(()=>openUnit(h.get("u")), 0);
+}
+
+/* ---------- RỔ HÀNG TRỰC TIẾP (Apps Script chỉ đọc, gọi bằng mã khóa nằm trong dữ liệu đã mã hóa) ---------- */
+const LIVE = { state: "off", t: 0, err: "", unknown: {} };
+const SEEN = "bpth-seen-v1";
+const normTxt = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/\s+/g, " ").trim().toUpperCase();
+function normSt(raw){
+  const t = normTxt(raw);
+  if (!t || /^[-–—.]+$/.test(t) || t.includes("TRONG")) return 0;   /* rổ hàng ghi "-" cho căn trống */
+  if (t.includes("LOCK") || t.includes("KHOA")) return 3;
+  if (t.startsWith("HT") || t.includes("HOANTHANH") || t.includes("HOAN THANH") || t.includes("HOAN TAT") || t.includes("TTDC") || t.includes("D1")) return 2;
+  if (t.includes("COC") || t.includes("BOOK") || t.includes("GIU")) return 1;
+  return -1;
+}
+function parseVN(s){ const m = String(s || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (!m) return null; let y = +m[3]; if (y < 100) y += 2000; return new Date(y, +m[2] - 1, +m[1]); }
+const hhmm = d => d.toLocaleTimeString("vi-VN", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false });
+function liveNote(){
+  if (!D || !D.live) return "Chưa kết nối rổ hàng trực tiếp: kiểm tra căn còn trống trên rổ hàng chung trước khi báo khách.";
+  if (LIVE.state === "load") return "Đang đọc rổ hàng chung…";
+  if (LIVE.state === "err") return `Không đọc được rổ hàng chung (${LIVE.err}). Bấm nút Rổ hàng ở đầu trang để thử lại, hoặc mở rổ hàng chung để kiểm tra.`;
+  return "Kiểm tra căn còn trống trên rổ hàng chung trước khi báo khách.";
+}
+function paintStock(){
+  const b = $("#stockBtn"), at = $("#stockAt"), dot = b.querySelector(".dot");
+  b.classList.toggle("err", LIVE.state === "err");
+  dot.style.cssText = LIVE.state === "ok" ? "" : (LIVE.state === "err" ? "" : "background:#b9c3be;box-shadow:none");
+  at.textContent = LIVE.state === "ok" ? `trực tiếp · ${D.stockAt}` : LIVE.state === "load" ? "đang đọc…" : LIVE.state === "err" ? "lỗi, bấm để thử lại" : (D.live ? "chưa đọc" : "chưa kết nối");
+}
+let liveBusy = false;
+async function fetchLive(fresh){
+  if (!D.live || liveBusy) return;
+  liveBusy = true; if (!HAS_ST) LIVE.state = "load"; paintStock();
+  try {
+    const j = D.live.gviz ? await readGviz() : await readScript(fresh);
+    if (!j.ok) throw new Error(j.error === "unauthorized" ? "sai mã khóa" : (j.error || "dữ liệu lỗi"));
+    applyLive(j);
+    LIVE.state = "ok"; LIVE.err = ""; LIVE.t = Date.now();
+  } catch (ex) {
+    LIVE.state = HAS_ST ? "ok" : "err"; LIVE.err = (ex && ex.message) || "mất kết nối";
+    if (HAS_ST) toast("Chưa đọc lại được rổ hàng, đang hiện lần đọc lúc " + D.stockAt);
+  }
+  liveBusy = false; paintStock(); render(); if (S.open) drawUnit();
+}
+/* Cách 1: đọc thẳng Google Sheets (rổ hàng chung chia sẻ "ai có link đều xem được"), chỉ lấy các cột trạng thái */
+const GV_COLS = ["MA CAN", "TINH TRANG", "NGAY COC", "DEADLINE HT TTDC", "NGAY HT", "THEO DOI QUA HAN", "TINH TRANG SAU CHECK"];
+const GV_LETTERS = ["B", "F", "H", "I", "J", "K", "P"];   /* vị trí cột hiện tại của tab DATA, dùng khi không đọc được tiêu đề */
+async function readGviz(){
+  const L = D.live, base = L.base || "https://docs.google.com";
+  const url = `${base}/spreadsheets/d/${L.gviz}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(L.sheet || "DATA")}&range=${L.range || "A2:P2000"}&headers=1&_=${Date.now()}`;
+  const r = await fetch(url, { cache:"no-store" });
+  if (!r.ok) throw new Error("Google trả lỗi " + r.status);
+  const txt = await r.text();
+  const m = txt.match(/setResponse\(([\s\S]*)\);?\s*$/);
+  if (!m) throw new Error("rổ hàng không cho đọc (kiểm tra quyền chia sẻ)");
+  const res = JSON.parse(m[1]);
+  if (res.status === "error") throw new Error((res.errors && res.errors[0] && (res.errors[0].detailed_message || res.errors[0].message)) || "Google báo lỗi");
+  const cols = res.table.cols.map(c=>({ id:c.id, label:normTxt(c.label) }));
+  const idx = GV_COLS.map((name, j)=>{ let i = cols.findIndex(c=>c.label.indexOf(name) === 0); if (i < 0) i = cols.findIndex(c=>c.id === GV_LETTERS[j]); return i; });
+  if (idx[0] < 0 || idx[1] < 0) throw new Error("không thấy cột MÃ CĂN hoặc TÌNH TRẠNG");
+  const cell = (row, i) => { if (i < 0) return ""; const c = row.c[i]; if (!c) return ""; return String(c.f != null ? c.f : (c.v != null ? c.v : "")).trim(); };
+  const rows = [];
+  for (const row of res.table.rows) {
+    if (!row || !row.c) continue;
+    const code = cell(row, idx[0]).toUpperCase();
+    if (!/^[A-E]\d{1,2}-\d{2}$/.test(code)) continue;
+    rows.push(idx.map((i, j)=> j === 0 ? code : cell(row, i)));
+  }
+  if (!rows.length) throw new Error("rổ hàng trống hoặc đổi cấu trúc");
+  return { ok:true, rows };
+}
+/* Cách 2 (dự phòng): Apps Script chỉ đọc, gọi bằng mã khóa */
+async function readScript(fresh){
+  const url = D.live.url + (D.live.url.includes("?") ? "&" : "?") + "k=" + encodeURIComponent(D.live.k) + (fresh ? "&fresh=1" : "") + "&_=" + Date.now();
+  const r = await fetch(url, { redirect:"follow", cache:"no-store" });
+  return r.json();
+}
+
+function applyLive(j){
+  const seen = new Set(); const unknown = {}; const today = new Date(); today.setHours(0,0,0,0);
+  for (const row of j.rows) {
+    const [code, st, coc, dl, ht, qh, stSau] = row; const u = BY.get(code); if (!u) continue; seen.add(code);
+    const s2 = normTxt(stSau) ? normSt(stSau) : -9;
+    u.s = s2 >= 0 ? s2 : normSt(st);
+    if (u.s < 0) { const k = (st || "").trim() || "(trống)"; unknown[k] = (unknown[k] || 0) + 1; }
+    u.coc = coc || ""; u.dl = dl || ""; u.ht = ht || "";
+    const d = parseVN(dl);
+    u.od = u.s === 1 && (normTxt(qh).includes("QUA HAN") || (!!d && d < today));
+  }
+  for (const u of U) if (!seen.has(u.code)) { u.s = -1; u.od = false; }
+  LIVE.unknown = unknown;
+  const now = new Date(); D.stockAt = `${hhmm(now)} ${now.toLocaleDateString("vi-VN")}`;
+  /* Mốc so sánh cho tab Biến động: lần mở trước trên máy này */
+  if (!HAS_ST) {
+    try { const prev = JSON.parse(store.get(SEEN) || "null"); if (prev && prev.st) { D.prev = prev.st; D.prevAt = prev.at; } } catch(_){}
+    const cur = {}; U.forEach(u=>cur[u.code] = u.s); store.set(SEEN, JSON.stringify({ at:D.stockAt, st:cur }));
+  }
+  HAS_ST = true; document.body.classList.remove("nost");
+}
+function paintToday(){
+  const el = $("#today"); if (!HAS_ST) { el.hidden = true; return; }
+  const od = U.filter(u=>u.od).length;
+  const chg = D.prev ? U.filter(u=>D.prev[u.code] !== undefined && D.prev[u.code] !== u.s).length : 0;
+  const bung = D.prev ? U.filter(u=>u.s === 0 && D.prev[u.code] !== undefined && D.prev[u.code] !== 0).length : 0;
+  el.hidden = !(od || chg);
+  el.setAttribute("aria-pressed", String(S.od));
+  el.innerHTML = `<span><b>Hôm nay</b> · ${od ? `<b>${od}</b> cọc quá hạn, có thể sắp bung` : "không có cọc quá hạn"}${chg ? ` · ${chg} căn đổi trạng thái từ lần mở trước${bung ? `, ${bung} căn mới bung` : ""}` : ""}</span><span class="go">${S.od ? "Bỏ lọc" : (od ? "Xem căn quá hạn" : "")}</span>`;
+  const unk = Object.entries(LIVE.unknown); const ue = $("#unk");
+  ue.hidden = !unk.length;
+  ue.textContent = unk.length ? "Tình trạng trên rổ hàng chưa nhận dạng được: " + unk.map(([k,n])=>`"${k}" ${n} căn`).join(", ") + ". Báo Bạch Đằng để cập nhật." : "";
+}
+function startLive(){
+  paintStock();
+  if (!D.live) return;
+  fetchLive();
+  setInterval(()=>{ if (!document.hidden) fetchLive(); }, 90000);
+  document.addEventListener("visibilitychange", ()=>{ if (!document.hidden && Date.now() - LIVE.t > 30000) fetchLive(); });
+}
+
+/* ---------- SỰ KIỆN ---------- */
+let toastT;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(()=>t.hidden = true, 3500); }
+async function copy(text, msg){
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch(_) { const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast(msg); } catch(e){ toast("Trình duyệt không cho chép tự động"); } ta.remove(); }
+}
+document.addEventListener("click", async e=>{
+  const el = e.target.closest("button, a, tr[data-pt]"); if (!el) return;
+  if (el.dataset.u) {
+    if (el.dataset.fpt) {
+      S.dpt = el.dataset.fpt;
+      /* Mang mức vay tối đa từ tab Tính vốn sang Kế hoạch vay của căn, nếu thấp hơn mức của phương thức */
+      const v = $("#vLoan").value.trim();
+      if (v && (el.dataset.fpt === "1N" || el.dataset.fpt === "01") && parseMoney(v) < selfLoanMax(quoteOf(BY.get(el.dataset.u), el.dataset.fpt, S.cs))) { LOAN.amt = v; LOAN.amtFor = el.dataset.u; }
+    }
+    openUnit(el.dataset.u); return;
+  }
+  if (el.dataset.tw) { S.tower = el.dataset.tw; render(); return; }
+  if (el.dataset.t !== undefined && el.closest("#fType")) { const k = el.dataset.t; if (!k) S.types.clear(); else S.types.has(k) ? S.types.delete(k) : S.types.add(k); S.preset = ""; S.od = false; render(); return; }
+  if (el.dataset.m !== undefined) { S.max = +el.dataset.m; S.preset = ""; S.od = false; render(); return; }
+  if (el.dataset.fl !== undefined) { const [a,c] = el.dataset.fl.split("-").map(Number); S.from = a; S.to = c; render(); return; }
+  if (el.dataset.dir !== undefined) { const k = el.dataset.dir; if (!k) S.dirs.clear(); else S.dirs.has(k) ? S.dirs.delete(k) : S.dirs.add(k); render(); return; }
+  if (el.dataset.vw !== undefined) { const k = el.dataset.vw; if (!k) S.vw.clear(); else S.vw.has(k) ? S.vw.delete(k) : S.vw.add(k); render(); return; }
+  if (el.dataset.v) { S.view = el.dataset.v; render(); return; }
+  if (el.dataset.s !== undefined && el.closest("#legend")) {
+    S.od = false;
+    const k = el.dataset.s, allOn = ALL_ST.every(s=>S.st[s]);
+    if (k === "all") ALL_ST.forEach(s=>S.st[s] = true);
+    else if (allOn) ALL_ST.forEach(s=>S.st[s] = String(s) === k);   // đang xem tất cả: bấm một nhãn là chỉ xem nhãn đó
+    else {
+      S.st[k] = !S.st[k];                                             // đang lọc: bấm thêm để cộng hoặc bỏ trạng thái
+      if (!ALL_ST.some(s=>S.st[s])) ALL_ST.forEach(s=>S.st[s] = true);
+    }
+    render(); return;
+  }
+  if (el.dataset.p) { applyPreset(el.dataset.p); return; }
+  if (el.dataset.tab) { S.tab = el.dataset.tab; render(); return; }
+  if (el.dataset.rm) { S.cmp = S.cmp.filter(c=>c!==el.dataset.rm); render(); return; }
+  if (el.id === "cmpZalo") { copy(cmpZaloText(), "Đã chép bảng so sánh. Dán vào Zalo."); return; }
+  if (el.id === "cmpClear") { S.cmp = []; render(); return; }
+  if (el.dataset.pt && el.closest("#dlg")) { S.dpt = el.dataset.pt; drawUnit(); return; }
+  if (el.dataset.lm && el.closest("#dlg")) { LOAN.mt = el.dataset.lm; drawUnit(); return; }
+  if (el.dataset.cs !== undefined && el.closest("#dlg")) { S.cs = el.dataset.cs; drawUnit(); render(); return; }
+  if (el.dataset.cssh !== undefined && el.closest("#dlg")) { S.csSh = el.dataset.cssh; drawUnit(); render(); return; }
+  const act = el.dataset.act;
+  if (act === "close") closeUnit();
+  if (act === "cust") { S.cust = !S.cust; render(); toast(S.cust ? "Chế độ khách xem: chỉ hiện căn còn trống" : "Đã về chế độ nội bộ"); }
+  if (act === "altzalo") { const u = BY.get(S.open); if (u) copy(altZaloText(u, S.dpt || S.pt), "Đã chép tin Zalo gợi ý căn"); return; }
+  if (act === "xlcf" || act === "xlov") {
+    const u = BY.get(S.open); if (!u) return;
+    try { const r = await xlDeliver(act === "xlcf" ? xlCashBook(xlCtxU(u)) : xlOverviewBook(xlCtxU(u))); if (r === "download") toast("Đã tải file Excel"); }
+    catch (_) { toast("Chưa tạo được file Excel trên trình duyệt này"); }
+    return;
+  }
+  if (act === "share" || act === "zalo" || act === "cmp") {
+    const u = BY.get(S.open);
+    if (act === "share") {
+      const url = shareLink(u, S.dpt, S.cs);
+      if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title:`Báo giá căn ${u.code}`, url }); return; } catch(_){} }
+      copy(url, "Đã chép đường dẫn phiếu báo giá cho khách");
+    }
+    if (act === "zalo") copy(zaloText(u, S.dpt, S.cs), "Đã chép báo giá. Dán vào Zalo.");
+    if (act === "cmp") {
+      if (S.cmp.includes(u.code)) S.cmp = S.cmp.filter(c=>c!==u.code);
+      else { if (S.cmp.length >= 3) S.cmp.shift(); S.cmp.push(u.code); toast(`Đã thêm ${u.code} vào so sánh (${S.cmp.length}/3). Xem ở tab So sánh căn`); }
+      drawUnit(); render();
+    }
+  }
+  if (el.id === "moreList") { listLimit += 60; renderList(); }
+  if (el.id === "moreBtn") { const m = $("#more"); m.hidden = !m.hidden; el.setAttribute("aria-expanded", String(!m.hidden)); }
+  if (el.id === "resetBtn") { Object.assign(S, { od:false, tower:"all", types:new Set(), dirs:new Set(), vw:new Set(), max:0, pt:"1N", cs:"0", st:{0:true,1:true,2:true,3:true,"-1":true}, preset:"", sort:"price", stack:"" }); S.from = +$("#fFrom").options[0].value; S.to = +$("#fTo").options[$("#fTo").options.length-1].value; $("#presetNote").textContent = ""; render(); }
+  if (el.id === "stockBtn") { fetchLive(true); return; }
+  if (el.id === "today") { S.od = !S.od; if (S.od) { S.tab = "ro"; S.view = "list"; S.sort = "code"; } render(); return; }
+  if (el.id === "bannerX") { $("#banner").hidden = true; try { sessionStorage.setItem("bpth-banner","x"); } catch(_){} }
+});
+$("#ov").addEventListener("click", e=>{ if (e.target.id === "ov") closeUnit(); });
+document.addEventListener("keydown", e=>{
+  if (e.key === "Escape" && !$("#ov").hidden) closeUnit();
+  const tr = e.target.closest && e.target.closest("#dlg tr[data-pt]");
+  if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); S.dpt = tr.dataset.pt; drawUnit(); $(`#dlg tr[data-pt="${S.dpt}"]`)?.focus(); }
+});
+$("#fPt").addEventListener("change", e=>{ S.pt = e.target.value; S.preset = ""; render(); });
+$("#fCs").addEventListener("change", e=>{ S.cs = e.target.value; S.preset = ""; render(); });
+$("#fFrom").addEventListener("change", e=>{ S.from = +e.target.value; if (S.from > S.to) S.to = S.from; render(); });
+$("#fTo").addEventListener("change", e=>{ S.to = +e.target.value; if (S.to < S.from) S.from = S.to; render(); });
+$("#fSort").addEventListener("change", e=>{ S.sort = e.target.value; if (S.view !== "list") S.view = "list"; if (S.sort === "top5") onlyFreeIfAll(); render(); });
+$("#fStack").addEventListener("change", e=>{ S.stack = e.target.value; render(); });
+/* Top 5 rẻ nhất: đang xem mọi trạng thái thì chuyển sang chỉ căn trống */
+function onlyFreeIfAll(){ if (HAS_ST && ALL_ST.every(s=>S.st[s])) ALL_ST.forEach(s=>S.st[s] = s === 0); S.od = false; }
+$("#top5Btn").addEventListener("click", ()=>{
+  if (S.sort === "top5" && S.view === "list") { S.sort = "price"; render(); return; }
+  S.sort = "top5"; S.view = "list"; S.tab = "ro"; S.preset = ""; $("#presetNote").textContent = ""; onlyFreeIfAll(); render();
+  $("#summary").scrollIntoView({ block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+["#vHD","#vSave","#vLoan"].forEach(s=>$(s).addEventListener("input", renderFindSoon));
+["#vPt","#vType","#v1nLoan"].forEach(s=>$(s).addEventListener("change", renderFind));
+$("#cmpPt").addEventListener("change", e=>{ S.pt = e.target.value; S.preset = ""; render(); });
+$("#cmpCs").addEventListener("change", e=>{ S.cs = e.target.value; S.preset = ""; render(); });
+$("#cmpForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const raws = $("#cmpQ").value.split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean);
+  const ok = [], bad = [];
+  for (const r of raws) { const p = parseUnit(r); const c = p ? p.code : r.toUpperCase(); (BY.has(c) ? ok : bad).push(c); }
+  for (const c of ok) if (!S.cmp.includes(c)) { if (S.cmp.length >= 3) S.cmp.shift(); S.cmp.push(c); }
+  $("#cmpMsg").textContent = (ok.length ? `Đã thêm ${ok.join(", ")}.` : "") + (bad.length ? ` Không có mã ${bad.join(", ")} trong bảng giá.` : "") + (S.cmp.length >= 3 && ok.length ? " Tối đa 3 căn, căn thêm trước nhất được bỏ ra." : "");
+  if (ok.length) $("#cmpQ").value = "";
+  render();
+});
+$("#searchForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const raw = $("#q").value.trim(); const p = parseUnit(raw); const code = p ? p.code : raw.toUpperCase().replace(/\s+/g, "");
+  const msg = $("#searchMsg");
+  const part = code.match(/^([A-E])-?(\d{1,2})?$/);
+  const sk = parseStack(raw);
+  if (sk && sk.err) { msg.textContent = sk.err; return; }
+  if (sk) {
+    /* Trục căn: "A3-02 đến A22-02" hoặc cả trục "A*-02" */
+    const fl = U.filter(u=>u.t===sk.t).map(u=>u.floor), lo = Math.min(...fl), hi = Math.max(...fl);
+    S.tower = sk.t; S.stack = sk.stack; S.tab = "ro"; S.od = false; S.preset = ""; S.types.clear(); S.max = 0; S.st = {0:true,1:true,2:true,3:true,"-1":true};
+    S.from = Math.max(lo, Math.min(hi, sk.from ?? lo)); S.to = Math.max(S.from, Math.min(hi, sk.to ?? hi)); S.view = "list"; S.sort = "code";
+    const n = U.filter(u=>u.t===sk.t && u.stack===sk.stack && u.floor>=S.from && u.floor<=S.to).length;
+    msg.textContent = n ? "" : `Tòa ${sk.t} không có trục ${sk.stack} trong bảng giá đợt này`;
+    render(); $("#summary").scrollIntoView({ block:"start" }); return;
+  }
+  if (BY.has(code)) { msg.textContent = ""; S.tower = BY.get(code).t; S.stack = ""; S.view = "grid"; S.tab = "ro"; S.od = false; render(); openUnit(code); }
+  else if (part && part[1] === "A" && part[2] && +part[2] === 1 && D.towers.SH) {
+    /* Gõ "A1" → shophouse tầng 1 tháp A */
+    S.tower = "SH"; S.tab = "ro"; S.od = false; S.preset = ""; S.types.clear(); S.max = 0; S.stack = ""; S.st = {0:true,1:true,2:true,3:true,"-1":true};
+    S.from = FL_BANDS[0][0]; S.to = FL_BANDS[0][1]; S.view = "grid";
+    msg.textContent = ""; render(); $("#summary").scrollIntoView({ block:"start" });
+  }
+  else if (part && D.towers[part[1]]) {
+    /* Gõ "A" → cả tòa A; gõ "A14" → tầng 14 tòa A, hiện dạng danh sách */
+    S.tower = part[1]; S.tab = "ro"; S.od = false; S.preset = ""; S.types.clear(); S.max = 0; S.stack = ""; S.st = {0:true,1:true,2:true,3:true,"-1":true};
+    const fl = U.filter(u=>u.t===part[1]).map(u=>u.floor);
+    if (part[2]) { S.from = S.to = +part[2]; S.view = "list"; S.sort = "code"; } else { S.from = Math.min(...fl); S.to = Math.max(...fl); S.view = "grid"; }
+    msg.textContent = ""; render(); $("#summary").scrollIntoView({ block:"start" });
+  }
+  else msg.textContent = p && !p.open ? `Tháp ${p.tower} chưa mở bán trong giai đoạn 1` : `Không có mã căn ${code || "này"}. Gõ đủ mã như A14-23, "A14" để xem cả tầng 14 tòa A, hoặc "A3-02 đến A22-02" để xem một trục căn`;
+});
+
+/* Khởi động: thử khóa đã ghi nhớ trên máy */
+(async ()=>{
+  if (!window.crypto || !crypto.subtle) { $("#gateErr").textContent = "Trình duyệt này không hỗ trợ giải mã. Mở bằng Chrome hoặc Safari bản mới."; return; }
+  const data = await tryRemembered();
+  if (data) start(data); else setTimeout(()=>$("#pw").focus(), 50);
+})();
+</script>
+</body>
+</html>

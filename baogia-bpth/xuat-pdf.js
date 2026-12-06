@@ -118,7 +118,7 @@ async function sheetToPdf(el, name, meta = {}){
       pages.push([y, end, rh]); y = end;
     }
     const n = pages.length, stripW = Math.round(CW * 12);
-    const foot = i => pdfStrip(meta.foot || "Bạch Đằng · Chuyên viên tư vấn căn hộ · 0784 313 668", `Trang ${i + 1}/${n}`, stripW, 60, "top");
+    const foot = i => pdfStrip(meta.foot || (TV_NAME + " · Chuyên viên tư vấn căn hộ · " + TV_PHONE), `Trang ${i + 1}/${n}`, stripW, 60, "top");
     const head = meta.head ? pdfStrip(meta.head, "Bcons Central Park", stripW, 60, "bottom") : null;
     pages.forEach(([a, b, rh], i)=>{
       const hh = rh ? rh.hb - rh.ha : 0;
@@ -132,7 +132,7 @@ async function sheetToPdf(el, name, meta = {}){
       doc.addImage(part.toDataURL("image/jpeg", 0.9), "JPEG", M, yTop, CW, part.height / pxPerMm);
       doc.addImage(foot(i), "PNG", M, 297 - FOOT + 1, CW, 5);
     });
-    doc.setProperties({ title:name.replace(/\.pdf$/, ""), author:"Bach Dang 0784 313 668", subject:"Bao gia tham khao Bcons Central Park" });
+    doc.setProperties({ title:name.replace(/\.pdf$/, ""), author:TV_ASCII + " " + TV_PHONE, subject:"Bao gia tham khao Bcons Central Park" });
     return doc.output("blob");
   } finally { ifr.remove(); }
 }

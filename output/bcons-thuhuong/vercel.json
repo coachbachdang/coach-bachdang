@@ -1,0 +1,48 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/BPTH/index.html"
+    },
+    {
+      "source": "/bpth",
+      "destination": "/BPTH/index.html"
+    },
+    {
+      "source": "/bpth/",
+      "destination": "/BPTH/index.html"
+    },
+    {
+      "source": "/BPTH/img/:path*",
+      "destination": "https://hoangbachdang.com/BPTH/img/:path*"
+    },
+    {
+      "source": "/baogia-bpth/plan/:path*",
+      "destination": "https://hoangbachdang.com/baogia-bpth/plan/:path*"
+    },
+    {
+      "source": "/baogia-bpth/vendor/:path*",
+      "destination": "https://hoangbachdang.com/baogia-bpth/vendor/:path*"
+    },
+    {
+      "source": "/baogia-bpth/:file(engine\\.js|plans\\.js|xuat-excel\\.js|xuat-pdf\\.js|gia-can\\.json|data\\.enc\\.json)",
+      "destination": "https://hoangbachdang.com/baogia-bpth/:file"
+    },
+    {
+      "source": "/chinh-sach-quyen-rieng-tu",
+      "destination": "https://hoangbachdang.com/chinh-sach-quyen-rieng-tu"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}
