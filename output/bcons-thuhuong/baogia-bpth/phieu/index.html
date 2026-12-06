@@ -437,6 +437,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--river);b
               <label class="chk"><input type="checkbox" id="g-consent">Tôi đồng ý để Thu Hường liên hệ qua điện thoại hoặc Zalo (<a href="/chinh-sach-quyen-rieng-tu" target="_blank" rel="noopener">chính sách quyền riêng tư</a>)</label>
               <div class="err" id="gErr" role="alert"></div>
               <button type="button" class="btn btn-primary" id="gBtn">Xem giá căn này</button>
+              <button type="button" class="btn btn-ghost" id="gZalo">Ngại để số? Hỏi căn này qua Zalo</button>
+              <p class="note" style="margin:0">Bấm là câu hỏi được chép sẵn và mở Zalo của Thu Hường, anh chị dán vào rồi gửi. Không cần để lại số điện thoại.</p>
             </div>
             <div class="hint" id="lookMsg" role="status"></div>
           </div>
@@ -727,6 +729,27 @@ if (typeof document !== "undefined") {
   /* Nguồn khách: link quảng cáo gắn ?nguon=qc-fb để phân biệt với khách từ Zalo, Facebook tự nhiên */
   const NGUON = (qs.get("nguon") || "").replace(/[^\w-]/g, "").slice(0, 30);
   const SRC = location.host + location.pathname + " · TV Thu Hường" + (NGUON ? " · nguồn " + NGUON : "");
+  /* Ghi nhận ẩn danh căn được quan tâm (chính sách quyền riêng tư mục 10): mã căn, nút bấm, nguồn, mã ngẫu nhiên của trình duyệt.
+     Không gửi họ tên, số điện thoại. Khi khách để lại số, danh sách căn đã tra trên máy này được gửi kèm yêu cầu tư vấn. */
+  const TRACK_URL = "/api/xem-can";
+  const VID = (()=>{ try { let v = localStorage.getItem("bpth-vid"); if (!/^[a-z0-9]{10}$/.test(v || "")) { const a = new Uint8Array(10); crypto.getRandomValues(a); v = Array.from(a, x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x % 36]).join(""); localStorage.setItem("bpth-vid", v); } return v; } catch(_) { return ""; } })();
+  const REF = (()=>{ try { const h = document.referrer ? new URL(document.referrer).host : ""; return h === location.host ? "" : h; } catch(_) { return ""; } })();
+  const tracked = new Set();
+  function track(ev, x){
+    if (!VID || !x || !x.ma) return;
+    const k = ev + "|" + x.ma; if (tracked.has(k)) return; tracked.add(k);
+    try {
+      const body = JSON.stringify(Object.assign({ v:VID, ev, site:location.host, nguon:NGUON || (qs.get("utm_source") || "").replace(/[^\w-]/g, "").slice(0, 30), ref:REF }, x));
+      if (!(navigator.sendBeacon && navigator.sendBeacon(TRACK_URL, new Blob([body], { type:"text/plain" }))))
+        fetch(TRACK_URL, { method:"POST", body, keepalive:true, headers:{ "Content-Type":"text/plain" } }).catch(()=>{});
+    } catch(_){}
+  }
+  const SEEN_KEY = "bpth-da-tra";
+  const seen = {
+    get(){ try { const a = JSON.parse(localStorage.getItem(SEEN_KEY) || "[]"); return Array.isArray(a) ? a.filter(c=>/^[A-E]\d{1,2}-\d{2}$/.test(c)) : []; } catch(_) { return []; } },
+    add(c){ try { const a = seen.get().filter(x=>x !== c); a.push(c); localStorage.setItem(SEEN_KEY, JSON.stringify(a.slice(-20))); } catch(_){} }
+  };
+  const daTra = except => { const a = seen.get().filter(c=>c !== except); return a.length ? "Đã tra trên máy này: " + a.join(", ") : ""; };
   for (const k of Object.keys(state)) if (qs.has(k)) state[k] = qs.get(k);
   if (!TYPES[state.loai]) state.loai = "2pn2";
   if (!PLANS[state.pt]) state.pt = "1N";
@@ -1121,12 +1144,14 @@ if (typeof document !== "undefined") {
     if (!p) { msg.className = "hint warn"; msg.textContent = "Nhập mã căn dạng A14-23 rồi bấm Tra giá."; $("#ma").focus(); return; }
     if (!p.open) { msg.className = "hint warn"; msg.textContent = `Tháp ${p.tower} chưa mở bán trong giai đoạn 1.`; return; }
     const who = khStore.get();
-    if (!who) { $("#gateBox").hidden = false; msg.textContent = ""; setTimeout(()=>$("#g-name").focus(), 30); return; }
+    if (!who) { track("cong", { ma:p.code }); seen.add(p.code); $("#gateBox").hidden = false; msg.textContent = ""; setTimeout(()=>$("#g-name").focus(), 30); return; }
     try { await loadPrices(); } catch(_) { msg.className = "hint warn"; msg.textContent = "Chưa tải được bảng giá, anh chị thử lại sau ít phút."; return; }
     const row = PRICES.u[p.code];
     if (!row) { msg.className = "hint warn"; msg.textContent = `Căn ${p.code} chưa có trong bảng giá đợt này. Gửi mã căn ở cuối trang để Thu Hường kiểm tra.`; return; }
     const [type, dt, tt, dg] = row; const n = Math.round(dg * tt), g = n + Math.round(n * VAT_RATE);
     Object.assign(state, { ma:p.code, loai:type, dt:String(dt).replace(".", ","), gia:giaTy(g), theo:"02", dg:String(dg), tt:String(tt).replace(".", ",") });
+    track("gia", { ma:p.code, loai:type, pt:state.pt });
+    const prevSeen = daTra(p.code); seen.add(p.code);
     if (!state.kh && who.name) state.kh = who.name;
     syncInputs(); render();
     $("#gateBox").hidden = true;
@@ -1136,7 +1161,7 @@ if (typeof document !== "undefined") {
       looked.add(p.code); const q = last && last.q;
       sendLead({ name:who.name, phone:who.phone, need:"Tra giá theo mã căn", type:`${p.code} · ${TYPES[type].name}`,
         goal:`${PLANS[state.pt].short}${state.cs==="thue" ? " · thuê lại 24 tháng" : state.cs==="ck4" ? " · chiết khấu thêm 4%" : ""}`,
-        budget: q ? `Theo bảng giá ${ty(q.T)} gồm VAT` : "", time:"", note:"Phiếu: " + shareUrl(), website:"", source: SRC });
+        budget: q ? `Theo bảng giá ${ty(q.T)} gồm VAT` : "", time:"", note:["Phiếu: " + shareUrl(), prevSeen].filter(Boolean).join(" | "), website:"", source: SRC });
     }
     $("#sheet").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start" });
   }
@@ -1150,9 +1175,16 @@ if (typeof document !== "undefined") {
     if (!/^(0|\+84)\d{9}$/.test(phone)) { err.textContent = "Số điện thoại cần 10 số, bắt đầu bằng 0."; $("#g-phone").focus(); return; }
     if (!$("#g-consent").checked) { err.textContent = "Anh chị đánh dấu đồng ý để Thu Hường liên hệ."; return; }
     err.textContent = ""; khStore.set({ name, phone });
+    { const p0 = parseUnit($("#ma").value); if (p0) track("de-so", { ma:p0.code }); }
     if (!$("#f-name").value) $("#f-name").value = name;
     if (!$("#f-phone").value) $("#f-phone").value = phone;
     await doLookup();
+  });
+  $("#gZalo").addEventListener("click", ()=>{
+    const p = parseUnit($("#ma").value), code = p ? p.code : "";
+    if (code) track("zalo", { ma:code });
+    copy(`Chào chị Thu Hường, cho tôi hỏi giá căn ${code || "…"} dự án Bcons Central Park`, "Đã chép câu hỏi. Dán vào khung chat Zalo rồi gửi.");
+    window.open("https://zalo.me/0783493139", "_blank", "noopener");
   });
   { const w = khStore.get(); if (w) { if (!$("#f-name").value) $("#f-name").value = w.name; if (!$("#f-phone").value) $("#f-phone").value = w.phone; } }
 
@@ -1170,10 +1202,11 @@ if (typeof document !== "undefined") {
     const data = {
       name, phone, need:"Nhận báo giá chính thức theo mã căn",
       type: f.unit.value.trim(), goal: last ? `${last.pl.short}${state.cs==="thue" ? " · thuê lại 24 tháng" : state.cs==="ck4" ? " · chiết khấu thêm 4%" : ""}` : "",
-      budget: q ? (last.manual ? `Khách tự nhập giá ${ty(q.T)} (chưa phải giá căn)` : `Theo bảng giá ${ty(q.T)} gồm VAT`) : "", time:"", note: [f.note.value.trim(), "Phiếu: " + shareUrl()].filter(Boolean).join(" | "),
+      budget: q ? (last.manual ? `Khách tự nhập giá ${ty(q.T)} (chưa phải giá căn)` : `Theo bảng giá ${ty(q.T)} gồm VAT`) : "", time:"", note: [f.note.value.trim(), "Phiếu: " + shareUrl(), daTra("")].filter(Boolean).join(" | "),
       website: f.website.value, source: SRC
     };
     $("#done").hidden = false;
+    if (state.ma) track("de-so", { ma:state.ma });
     if (LEAD_ENDPOINT){
       try {
         await fetch(LEAD_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});

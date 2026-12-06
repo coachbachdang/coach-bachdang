@@ -1372,7 +1372,9 @@ if (typeof document !== "undefined") {
     if (!/^(0|\+84)\d{9}$/.test(phone)){ err.textContent = "Số điện thoại cần 10 số, bắt đầu bằng 0. Ví dụ 0784313668."; f.phone.focus(); return; }
     if (!$("#f-consent").checked){ err.textContent = "Anh chị đánh dấu đồng ý để Bạch Đằng liên hệ."; return; }
     err.textContent = "";
-    const data = { name, phone, need:f.need.value, type:f.type.value, goal:f.goal.value, budget:f.budget.value, time:f.time.value.trim(), note:f.note.value.trim(), website:f.website.value, source:location.host + location.pathname };
+    /* Căn khách đã tra trên phiếu báo giá cùng trình duyệt (chính sách quyền riêng tư mục 10) */
+    const daTra = (()=>{ try { const a = JSON.parse(localStorage.getItem("bpth-da-tra") || "[]"); return Array.isArray(a) && a.length ? "Đã tra trên máy này: " + a.filter(c=>/^[A-E]\d{1,2}-\d{2}$/.test(c)).join(", ") : ""; } catch(_) { return ""; } })();
+    const data = { name, phone, need:f.need.value, type:f.type.value, goal:f.goal.value, budget:f.budget.value, time:f.time.value.trim(), note:[f.note.value.trim(), daTra].filter(Boolean).join(" | "), website:f.website.value, source:location.host + location.pathname };
     lastMsg = [
       `Chào anh Bạch Đằng, tôi là ${data.name}, SĐT ${data.phone}.`,
       `Nhu cầu: ${data.need}`,

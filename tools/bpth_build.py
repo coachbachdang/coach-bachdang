@@ -74,10 +74,11 @@ def main():
     pw = os.environ.get("BPTH_PASS")
     if not pw or len(pw) < 6: sys.exit("Thiếu BPTH_PASS (ít nhất 6 ký tự)")
     units = read_prices(a.checkgia)
-    prev = prev_at = None
+    prev = prev_at = old_xem = None
     if os.path.exists(a.out):
         try:
             old = decrypt(json.load(open(a.out)), pw)
+            old_xem = old.get("xemKey")
             if old.get("stockAt"):
                 prev = {u[0]: u[8] for u in old["units"]}; prev_at = old["stockAt"]
         except Exception:
@@ -91,6 +92,9 @@ def main():
     data = {"v": 1, "builtAt": datetime.now(timezone(timedelta(hours=7))).strftime("%d/%m/%Y %H:%M"),
             "priceSrc": a.price_src, "stockAt": stock_at, "towers": towers, "units": units}
     if prev and stock_at: data["prev"], data["prevAt"] = prev, prev_at
+    # Khóa đọc lượt xem ẩn danh (api/xem-can): giữ khóa cũ; đổi khóa thì sửa cả READ_HASH trong api/xem-can.js
+    xem = os.environ.get("BPTH_XEM_KEY") or old_xem
+    if xem: data["xemKey"] = xem
     if a.live_gviz:
         data["live"] = {"gviz": a.live_gviz, "sheet": a.live_sheet}
         if a.live_base: data["live"]["base"] = a.live_base
