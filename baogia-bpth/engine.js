@@ -1,6 +1,10 @@
 /* Bcons Central Park: dữ liệu chính sách và hàm tính báo giá dùng chung cho /baogia-bpth và /baogia-bpth/phieu */
 /* ---------- DỮ LIỆU (bảng giá áp dụng từ 07/11/2026; TB 11/TB-ĐTTH; TB 12/TB-ĐTTH) ---------- */
 const VAT_RATE = 0.10, FEE_RATE = 0.02, CK4 = 0.04, MGMT_FEE = 11000, DEPOSIT = 30000000, DEPOSIT_SH = 50000000, CAP_RATE = 6.9;
+/* Người tư vấn đứng tên trên phiếu, Excel, PDF: trang nhân bản (ví dụ trang của Thu Hường) đặt window.TV trước khi tải file này */
+var TV_NAME = (typeof window !== "undefined" && window.TV && window.TV.name) || "Bạch Đằng";
+var TV_PHONE = (typeof window !== "undefined" && window.TV && window.TV.phone) || "0784 313 668";
+var TV_ASCII = (typeof window !== "undefined" && window.TV && window.TV.ascii) || "Bach Dang";
 /* Cọc đăng ký: căn hộ 30 triệu; shophouse 50 triệu, không hoàn lại, hoàn tất đợt 1 (5%) trong 7 ngày kể từ ngày cọc */
 function depositOf(sh){ return sh ? DEPOSIT_SH : DEPOSIT; }
 
@@ -26,7 +30,7 @@ const PLANS = {
     steps:[[5,T_TT,"self"],[15,T_HD,"self"],[50,"Trong 20 ngày kể từ ngày ký HĐMB (gộp đợt 3–10)","self",0],[25,T_BG,"self"],[5,T_GCN,"self"]],
     loan:"Không vay theo CĐT; được tự vay ngân hàng",
     policy:["Phương án thanh toán nhanh của PTTT 01 theo Thông báo 11/TB-ĐTTH ngày 05/11/2026: gộp đợt 3 đến đợt 10 thành 50% giá trị căn hộ (đã gồm VAT), trả trong 20 ngày kể từ ngày ký HĐMB.",
-            "Chiết khấu lũy tiến 12,5% trên giá PTTT 02 chưa VAT, chưa phí bảo trì. Giới hạn 200 căn hộ đầu tiên chọn phương án này; Bạch Đằng xác nhận còn áp dụng khi chọn căn.",
+            "Chiết khấu lũy tiến 12,5% trên giá PTTT 02 chưa VAT, chưa phí bảo trì. Giới hạn 200 căn hộ đầu tiên chọn phương án này; " + TV_NAME + " xác nhận còn áp dụng khi chọn căn.",
             "Khoản 50% có thể tự vay ngân hàng theo chính sách riêng của ngân hàng; khách tự làm việc với ngân hàng."] },
   "01": { short:"PTTT 01", title:"Tự thanh toán theo tiến độ", tag:"CK 8,5%", disc:.085, discLabel:"Chiết khấu PTTT 01 8,5%", discNote:"trên giá PTTT 02 chưa VAT",
     steps:[[5,T_TT,"self"],[15,T_HD,"self"],[5,"Tháng 2 sau HĐMB","self",2],[5,"Tháng 4 sau HĐMB","self",4],[5,"Tháng 6 sau HĐMB","self",6],[10,"Tháng 8 sau HĐMB","self",8],[5,"Tháng 10 sau HĐMB","self",10],[5,"Tháng 12 sau HĐMB","self",12],[5,"Tháng 14 sau HĐMB","self",14],[10,"Tháng 18 sau HĐMB","self",18],[25,T_BG,"self"],[5,T_GCN,"self"]],
@@ -185,11 +189,11 @@ function nextSteps(q, code, hasLoan){
     title: `Bước tiếp theo để sở hữu ${code ? "căn " + code : sh ? "shophouse" : "căn hộ"}`,
     inspire: `Một quyết định lớn trở nên nhẹ nhàng khi anh chị nhìn rõ từng con số. ${unitTxt} cần ${ty(q.toHD)} đến lúc ký HĐMB, phần còn lại đã chia theo tiến độ${hasLoan ? " và kế hoạch vay" : ""} trong phiếu này. Mỗi mã căn chỉ có một, căn đã có người cọc thì không còn để chọn. Khi thấy phù hợp với gia đình mình, anh chị bắt đầu bằng khoản cọc đăng ký ${depTy} cho đúng căn đã chọn.${sh ? " Cọc đăng ký shophouse không hoàn lại, nên anh chị cân nhắc kỹ trước khi chuyển." : ""}`,
     steps: [
-      [`Cọc đăng ký ${vnd(dep)}${sh ? ", không hoàn lại" : ""}`, `cho đúng mã căn${code ? " " + code : ""}. Chuyển khoản vào tài khoản công ty Bcons Homes (đơn vị phân phối) theo thông tin Bạch Đằng gửi trực tiếp, không chuyển vào tài khoản cá nhân. Khoản này ${sh ? "không hoàn lại và " : ""}được kết chuyển vào đợt 1.`],
+      [`Cọc đăng ký ${vnd(dep)}${sh ? ", không hoàn lại" : ""}`, `cho đúng mã căn${code ? " " + code : ""}. Chuyển khoản vào tài khoản công ty Bcons Homes (đơn vị phân phối) theo thông tin ${TV_NAME} gửi trực tiếp, không chuyển vào tài khoản cá nhân. Khoản này ${sh ? "không hoàn lại và " : ""}được kết chuyển vào đợt 1.`],
       [sh ? "Ký Thỏa thuận đăng ký trong 7 ngày" : "Ký Thỏa thuận đăng ký", `${sh ? "kể từ ngày cọc, " : ""}đóng đủ đợt 1: ${vnd(r0.pay)} (5% giá chưa VAT, đã gồm ${depTy} cọc đăng ký). Người đứng tên mang theo căn cước công dân.`],
-      ["Ký Hợp đồng mua bán", `theo thông báo của Chủ đầu tư, khi dự án xong móng và có văn bản đủ điều kiện bán; đóng đợt 2: ${vnd(r1.pay)}.${hasLoan ? " Hồ sơ vay làm theo yêu cầu của ngân hàng, Bạch Đằng hỗ trợ kết nối." : ""}`]
+      ["Ký Hợp đồng mua bán", `theo thông báo của Chủ đầu tư, khi dự án xong móng và có văn bản đủ điều kiện bán; đóng đợt 2: ${vnd(r1.pay)}.${hasLoan ? " Hồ sơ vay làm theo yêu cầu của ngân hàng, " + TV_NAME + " hỗ trợ kết nối." : ""}`]
     ],
-    note: sh ? `Cọc đăng ký shophouse ${depTy} không hoàn lại; đợt 1 (5%, đã gồm khoản cọc) hoàn tất trong 7 ngày kể từ ngày cọc. Trước khi chuyển tiền, Bạch Đằng gửi văn bản Thỏa thuận để anh chị đọc kỹ.` : "Trước khi chuyển tiền, Bạch Đằng gửi văn bản Thỏa thuận để anh chị đọc kỹ, gồm điều kiện hoàn hoặc không hoàn từng khoản.",
+    note: sh ? `Cọc đăng ký shophouse ${depTy} không hoàn lại; đợt 1 (5%, đã gồm khoản cọc) hoàn tất trong 7 ngày kể từ ngày cọc. Trước khi chuyển tiền, ${TV_NAME} gửi văn bản Thỏa thuận để anh chị đọc kỹ.` : "Trước khi chuyển tiền, " + TV_NAME + " gửi văn bản Thỏa thuận để anh chị đọc kỹ, gồm điều kiện hoàn hoặc không hoàn từng khoản.",
     sign: "Bcons Central Park · Vị thế trung tâm - Nâng tầm đẳng cấp"
   };
 }

@@ -1,0 +1,95 @@
+"""Nhân bản trang Bcons Central Park cho chuyên viên tư vấn khác, mỗi người một dự án Vercel riêng.
+
+Mỗi người trong TVS có thư mục output/<slug>/ làm Root Directory của dự án Vercel tên <slug>
+(trang chạy ở https://<slug>.vercel.app). Thư mục chỉ chứa 3 trang HTML đã đổi tên, số điện thoại,
+và vercel.json. Ảnh, bảng giá (gia-can.json), dữ liệu nội bộ, engine.js, xuất Excel, PDF được lấy
+thẳng từ hoangbachdang.com (vercel.json rewrite), nên giá và chính sách luôn là bản mới nhất.
+Khách để lại thông tin trên trang nhân bản vẫn về cùng Google Sheet, cột nguồn ghi tên miền và tên người tư vấn.
+
+SAU MỖI LẦN SỬA BPTH/index.html, baogia-bpth/index.html, baogia-bpth/phieu/index.html: chạy lại
+  python3 -I tools/tv_clone.py
+rồi commit cả thư mục output/<slug>/ trong cùng lần sửa.
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ORIGIN = "https://hoangbachdang.com"
+
+TVS = [
+    {"slug": "bcons-thuhuong", "name": "Thu Hường", "greet": "chị Thu Hường", "ascii": "Thu Huong",
+     "phone": "0783 493 139", "tel": "0783493139"},
+]
+
+ME_NAME, ME_PHONE, ME_TEL = "Bạch Đằng", "0784 313 668", "0784313668"
+
+def build(tv):
+    dom = tv.get("domain") or f'{tv["slug"]}.vercel.app'
+    base = f"https://{dom}"
+    out_dir = os.path.join(ROOT, "output", tv["slug"])
+    tv_js = '<script>window.TV = ' + json.dumps({"name": tv["name"], "phone": tv["phone"], "ascii": tv["ascii"]}, ensure_ascii=False) + ';</script>'
+    src_tag = ' + " · TV ' + tv["name"] + '"'
+
+    def common(s):
+        # Thẻ meta, đường dẫn tuyệt đối: về tên miền của người tư vấn
+        s = s.replace(f'href="{ORIGIN}/BPTH"', f'href="{base}/BPTH"')
+        s = s.replace(f'href="{ORIGIN}/baogia-bpth/phieu"', f'href="{base}/baogia-bpth/phieu"')
+        s = s.replace(f'content="{ORIGIN}/baogia-bpth/phieu"', f'content="{base}/baogia-bpth/phieu"')
+        s = s.replace(f'"{ORIGIN}/baogia-bpth/phieu"', 'location.origin + "/baogia-bpth/phieu"')
+        s = s.replace(f'"{ORIGIN}/baogia-bpth"', 'location.origin + "/baogia-bpth"')
+        s = s.replace('>hoangbachdang.com/BPTH<', f'>{dom}/BPTH<')
+        # Nguồn khách trong Google Sheet: thêm tên người tư vấn
+        s = s.replace("location.host + location.pathname", "location.host + location.pathname" + src_tag)
+        # Người tư vấn đứng tên trên engine.js, xuất Excel, PDF
+        s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + tv_js, 1) if '<meta charset="utf-8">' in s else s.replace("<head>", "<head>\n" + tv_js, 1)
+        return s
+
+    def public(s):
+        # Câu ghi ai biên soạn: trang của người tư vấn, nội dung lập từ tài liệu dự án
+        s = s.replace(f"Trang thông tin do chuyên viên tư vấn {ME_NAME} (Sàn Trung Tâm | Bcons Homes) biên soạn từ",
+                      f"Trang thông tin của chuyên viên tư vấn {tv['name']} (Sàn Trung Tâm | Bcons Homes), biên soạn từ")
+        s = s.replace(f"Công cụ báo giá do chuyên viên tư vấn {ME_NAME} (Sàn Trung Tâm | Bcons Homes) xây dựng từ",
+                      f"Công cụ báo giá của chuyên viên tư vấn {tv['name']} (Sàn Trung Tâm | Bcons Homes), lập từ")
+        s = s.replace(f"Chào anh {ME_NAME}", f"Chào {tv['greet']}")
+        s = s.replace(ME_NAME, tv["name"]).replace(ME_PHONE, tv["phone"]).replace(ME_TEL, tv["tel"])
+        # Trang nhân bản không lên Google: tránh trùng nội dung với hoangbachdang.com
+        if 'name="robots"' not in s:
+            s = s.replace("</title>", '</title>\n<meta name="robots" content="noindex, follow">', 1)
+        return s
+
+    def internal(s):
+        # Trang nội bộ: chỉ đổi chữ ký tin Zalo; các câu "Báo Bạch Đằng cập nhật" giữ nguyên (người quản lý dữ liệu)
+        return s.replace(f'"{ME_NAME} · {ME_PHONE}"', f'"{tv["name"]} · {tv["phone"]}"')
+
+    pages = [("BPTH/index.html", public), ("baogia-bpth/phieu/index.html", public), ("baogia-bpth/index.html", internal)]
+    for rel, fn in pages:
+        s = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        s = fn(common(s))
+        left = [m.group(0) for m in re.finditer(r"0784 ?313 ?668|784313668", s)]
+        assert not left, f"{rel}: còn số của {ME_NAME}: {left[:3]}"
+        if fn is public:
+            assert ME_NAME not in s, f"{rel}: còn tên {ME_NAME}"
+            assert s.count(ORIGIN) == s.count(f"{ORIGIN}/BPTH/img/og-"), f"{rel}: còn đường dẫn về {ORIGIN}"
+        assert "window.TV = " in s, f"{rel}: thiếu window.TV"
+        p = os.path.join(out_dir, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w", encoding="utf-8").write(s)
+
+    proxy = lambda src, dst: {"source": src, "destination": ORIGIN + dst}
+    cfg = {
+        "cleanUrls": True,
+        "rewrites": [
+            {"source": "/", "destination": "/BPTH/index.html"},
+            {"source": "/bpth", "destination": "/BPTH/index.html"},
+            {"source": "/bpth/", "destination": "/BPTH/index.html"},
+            proxy("/BPTH/img/:path*", "/BPTH/img/:path*"),
+            proxy("/baogia-bpth/plan/:path*", "/baogia-bpth/plan/:path*"),
+            proxy("/baogia-bpth/vendor/:path*", "/baogia-bpth/vendor/:path*"),
+            proxy("/baogia-bpth/:file(engine\\.js|plans\\.js|xuat-excel\\.js|xuat-pdf\\.js|gia-can\\.json|data\\.enc\\.json)", "/baogia-bpth/:file"),
+            proxy("/chinh-sach-quyen-rieng-tu", "/chinh-sach-quyen-rieng-tu"),
+        ],
+        "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}],
+    }
+    json.dump(cfg, open(os.path.join(out_dir, "vercel.json"), "w"), ensure_ascii=False, indent=2)
+    print(f'{tv["name"]}: output/{tv["slug"]}/ → https://{dom}')
+
+if __name__ == "__main__":
+    for tv in TVS: build(tv)

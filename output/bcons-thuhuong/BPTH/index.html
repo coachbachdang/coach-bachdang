@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<script>window.TV = {"name": "Thu Hường", "phone": "0783 493 139", "ascii": "Thu Huong"};</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bcons Central Park | Thu Hường</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Bcons Central Park, 236 Phan Trung, P. Tam Hiệp, TP. Đồng Nai. Thông tin dự án, bảng giá theo loại căn, 5 phương thức thanh toán, pháp lý và lịch xem nhà mẫu. Tư vấn: Thu Hường 0783 493 139.">
+<meta property="og:title" content="Bcons Central Park | Tư vấn Thu Hường 0783 493 139">
+<meta property="og:description" content="Dữ liệu dự án cập nhật 12/11/2026: 300 căn được chọn cam kết thuê lại 24 tháng hoặc chiết khấu thêm 4%, giá theo loại căn, tra đúng giá từng căn theo mã căn, thanh toán nhanh chiết khấu 12,5%, máy tính dòng tiền, pháp lý minh bạch, đăng ký xem nhà mẫu.">
+<meta property="og:image" content="https://hoangbachdang.com/BPTH/img/og-bcons-central-park.jpg">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://bcons-thuhuong.vercel.app/BPTH">
+<meta name="theme-color" content="#12312c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Bố cục: trang dọc một cột, mỗi phần là một "tầng" dữ liệu; xanh sông Đồng Nai + đồng thau di sản trên nền giấy lạnh */
+  --ink:#12312c;
+  --river:#1d6b63;
+  --river-soft:#e2eeeb;
+  --brass:#a3772c;
+  --brass-soft:#f4ecdc;
+  --paper:#f3f6f3;
+  --surface:#ffffff;
+  --line:#d6e0db;
+  --muted:#566a64;
+  --display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --body:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius:10px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--river)}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.4rem);letter-spacing:-.01em}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.lead{color:var(--muted);max-width:62ch}
+.note{font-size:.86rem;color:var(--muted)}
+.sec{padding:72px 0}
+.sec.alt{background:var(--surface)}
+.sec-head{display:grid;gap:10px;margin-bottom:32px;max-width:760px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:8px;font:600 .95rem/1.2 var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--river);color:#fff}
+.btn-primary:hover{background:#155a53}
+.btn-brass{background:var(--brass);color:#fff}
+.btn-brass:hover{background:#8a6324}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--river);color:var(--river)}
+.btn-sm{padding:8px 12px;font-size:.86rem}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-mark{width:30px;height:30px;flex:none}
+.brand-name{font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:.04em;white-space:nowrap}
+.brand-sub{display:block;font-family:var(--body);font-size:.72rem;font-weight:500;letter-spacing:.02em;color:var(--muted)}
+.nav{display:flex;gap:18px;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:500;white-space:nowrap}
+.nav a:hover{color:var(--river)}
+.head-call{margin-left:8px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 .85rem var(--body);color:var(--ink);cursor:pointer}
+@media (max-width:1020px){
+  .nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 20px 16px}
+  .nav.open{display:flex}
+  .nav a{padding:10px 0;border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+  .head-call{display:none}
+}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#0f3d30;background:linear-gradient(160deg,#f2fbf6 0%,#e6f6ee 55%,#fff7ea 100%)}
+.hero-media{position:absolute;top:76px;right:max(20px,calc((100vw - 1160px)/2 + 20px));width:min(54vw,620px);height:auto;aspect-ratio:5/4;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(15,61,48,.22);background:#cfe7da}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity 1.2s ease}
+.hero-media img.on{opacity:1}
+.hm-cap{position:absolute;right:14px;bottom:12px;z-index:2;font-size:.74rem;color:#fff;background:rgba(15,61,48,.55);padding:3px 10px;border-radius:999px}
+.hero-inner{position:relative;z-index:2;width:100%;padding-top:48px;padding-bottom:26px}
+.hero-copy{max-width:calc(100% - min(54vw,620px) - 36px);min-height:552px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(15,61,48,.12);font-size:.82rem;font-weight:700;color:#0f3d30}
+.hero-badge i{width:9px;height:9px;border-radius:50%;background:#2bbf84;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,191,132,.55)}70%{box-shadow:0 0 0 9px rgba(43,191,132,0)}100%{box-shadow:0 0 0 0 rgba(43,191,132,0)}}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.8rem,5.4vw,4.9rem);line-height:.98;letter-spacing:-.02em;margin-top:16px;color:#0f3d30}
+.slogan{font-family:var(--display);font-style:italic;font-size:1.35rem;color:#e07612;margin-top:12px}
+.hero-price{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:end;margin-top:22px;padding:14px 20px;border-radius:16px;background:linear-gradient(120deg,#ffb21e,#f28a1e);box-shadow:0 14px 30px rgba(242,138,30,.32);max-width:470px;color:#fff}
+.hp-label{grid-row:1;font-size:.95rem;font-weight:700;align-self:center}
+.hp-num{grid-row:1;font-family:var(--display);font-size:clamp(2.3rem,4.4vw,3.1rem);font-weight:700;line-height:1;text-shadow:0 2px 10px rgba(160,70,0,.22)}
+.hp-note{grid-column:1/3;font-size:.8rem;color:#fff7ea;margin-top:6px}
+.hero .lead{margin-top:16px;font-size:1.05rem;color:#2f4a43}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn-lg{padding:14px 22px;font-size:1rem}
+.hero .btn-brass{background:linear-gradient(120deg,#17a06a,#22b27a);box-shadow:0 10px 24px rgba(23,160,106,.3)}
+.hero .btn-brass:hover{background:#138a5a}
+.hero .btn-ghost{color:#0f3d30;border-color:rgba(15,61,48,.3);background:#fff}
+.hero .btn-ghost:hover{border-color:#17a06a;color:#17a06a}
+.hero-360{display:inline-block;margin-top:14px;color:#138a5a;font-weight:700;text-decoration:none;border-bottom:2px solid rgba(23,160,106,.35)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.fact{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #d7ebe1;box-shadow:0 8px 22px rgba(15,61,48,.07)}
+.fact.hl{background:#e3f7ec;border-color:#8fd9b5}
+.fact b{display:block;font-size:1.65rem;font-weight:700;font-variant-numeric:tabular-nums;color:#0f3d30;line-height:1.2}
+.fact.hl b{color:#138a5a}
+.fact span{font-size:.8rem;color:#4d6b62;line-height:1.35;display:block;margin-top:2px}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}
+.stamp{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;color:#4d6b62}
+.stamp i{width:8px;height:8px;border-radius:50%;background:#17a06a;display:inline-block}
+.hero-dots{position:absolute;left:12px;bottom:10px;z-index:2;display:flex;gap:2px;padding:0 6px;border-radius:999px;background:rgba(15,61,48,.5)}
+.hero-dots button{width:36px;height:30px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.hero-dots button::before{content:"";width:20px;height:4px;border-radius:2px;background:rgba(255,255,255,.6);transition:width .3s,background .3s}
+.hero-dots button.on::before{width:28px;background:#ffb21e}
+.hero-media{touch-action:pan-y}
+@media (max-width:900px){
+  .hero-media{position:relative;top:0;right:auto;width:100%;height:auto;aspect-ratio:6/5;max-height:560px;border-radius:0;box-shadow:none}
+  .hero-media img{object-position:52% 50%}
+  .hero-inner{padding-top:20px;padding-bottom:22px}
+  .hero-copy{max-width:none;min-height:0}
+  .hero h1{font-size:clamp(2.6rem,12vw,3.6rem)}
+  .slogan{font-size:1.08rem}
+  .hero-price{max-width:none}
+  .hero-cta .btn{flex:1 1 100%}
+  .facts{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+}
+/* Towers */
+.towers{display:grid;grid-template-columns:1.45fr .55fr;gap:20px;align-items:stretch;margin-bottom:36px}
+.plan-fig{margin:0;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.plan-fig .zoom{border-radius:0}
+.plan-fig figcaption{padding:10px 14px;font-size:.84rem;color:var(--muted)}
+.tower-list{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;align-content:start}
+.tower-list h3{font-family:var(--display);font-size:1.5rem}
+.tower-list ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tower-list li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:.92rem}
+.tower-list li b{font-weight:700}
+.tower-list li span{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tower-list li.on{border-color:#d6a03e;background:var(--brass-soft)}
+.tower-list li.on span{background:#c48c2c;color:#fff}
+.tower-list li.later{color:var(--muted)}
+.tower-list li.later span{background:#e6ebe9;color:#4f5f5a}
+@media (max-width:900px){.towers{grid-template-columns:1fr}}
+.map-fig{margin:0 0 20px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.map-fig .zoom{border-radius:0}
+.map-fig figcaption{padding:8px 14px;font-size:.8rem;color:var(--muted)}
+.am-plan{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-bottom:28px}
+.am-plan figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.am-plan figure .zoom{border-radius:0}
+.am-plan figcaption{padding:8px 14px;font-size:.8rem;color:var(--muted);background:var(--surface)}
+.am-plan .am-top{margin:0;grid-template-columns:1fr 1fr 1fr}
+@media (max-width:900px){.am-plan{grid-template-columns:1fr}}
+.plans{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.plans-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.plans-head h3{font-family:var(--display);font-size:1.45rem}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}
+.ptab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font:600 .88rem var(--body);color:var(--ink);cursor:pointer}
+.ptab[aria-selected="true"]{background:var(--river);border-color:var(--river);color:#fff}
+.plan-view{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.plan-view .zoom{border-radius:0}
+.plans .note{margin-top:10px}
+.tower-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 10px;margin:0}
+.tower-card figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+.tw-phase1{fill:var(--river)}
+.tw-later{fill:none;stroke:#9fb3ad;stroke-width:1.4;stroke-dasharray:4 3}
+.tw-cap{fill:var(--brass)}
+.tw-podium{fill:#c9d6d1}
+.tw-base{fill:none;stroke:#9fb3ad;stroke-dasharray:3 3}
+.tw-label{font:600 12px var(--body);fill:var(--ink)}
+.tw-sub{font:500 10.5px var(--body);fill:var(--muted)}
+.tw-dim{stroke:var(--brass);stroke-width:1}
+.tw-dimtext{font:600 11px var(--body);fill:var(--brass)}
+
+/* Photos */
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:inherit}
+.zoom img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.zoom:hover img{transform:scale(1.045)}
+.towers{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch;margin-bottom:36px}
+.photo-fig{margin:0;border-radius:14px;overflow:hidden;position:relative;min-height:320px}
+.photo-fig .zoom{height:100%;position:absolute;inset:0;border-radius:14px}
+.photo-fig figcaption{position:absolute;left:12px;bottom:12px;background:rgba(8,26,23,.7);color:#fff;font-size:.78rem;padding:4px 10px;border-radius:999px}
+@media (max-width:900px){.towers{grid-template-columns:1fr}.photo-fig{min-height:240px}}
+.night{position:relative;margin:0 0 32px;border-radius:16px;overflow:hidden;aspect-ratio:21/8;background:#0d2420}
+.night .zoom{position:absolute;inset:0;border-radius:16px}
+.night figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 18px;background:linear-gradient(0deg,rgba(8,26,23,.88),rgba(8,26,23,0));color:#fff;display:grid;gap:2px;pointer-events:none}
+.night figcaption b{font-family:var(--display);font-size:1.35rem}
+.night figcaption span{font-size:.84rem;color:#cbdad5}
+@media (max-width:700px){.night{aspect-ratio:4/3}}
+.am-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.am-img{aspect-ratio:16/10;border-radius:0}
+.am-body{padding:16px 18px 18px}
+.am-body ul{margin:8px 0 0;padding-left:18px}
+.am-body li{margin:3px 0;font-size:.94rem}
+.vr{position:relative;overflow:hidden;isolation:isolate}
+.vr-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.vr::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,36,32,.94) 0%,rgba(13,36,32,.78) 55%,rgba(13,36,32,.45) 100%)}
+.sec.dark{background:#0f2a26;color:#e6efec}
+.sec.dark .lead{color:#b9cbc5}
+.sec.dark .eyebrow{color:#e8c47e}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px}
+.gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden}
+.gal figure.big{grid-column:span 2;grid-row:span 2}
+.gal .zoom{position:absolute;inset:0;border-radius:12px}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:.8rem;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,0));pointer-events:none}
+@media (max-width:800px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:140px;gap:8px}}
+.balcony{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.balcony figure{margin:0;height:100%;min-height:300px;position:relative}
+.balcony .zoom{position:absolute;inset:0}
+.balcony-text{padding:24px 24px 24px 0;display:grid;gap:12px;justify-items:start}
+.balcony-text h3{font-family:var(--display);font-size:1.55rem}
+@media (max-width:900px){.balcony{grid-template-columns:1fr}.balcony figure{min-height:240px}.balcony-text{padding:0 20px 22px}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,16,14,.97);display:flex;align-items:center;justify-content:center;padding:56px 12px}
+.lb figure{margin:0;max-width:min(1400px,100%);display:grid;gap:10px;justify-items:center}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);border-radius:8px;object-fit:contain}
+.lb figcaption{color:#d3e1dc;font-size:.88rem;text-align:center}
+.lb-x{position:absolute;top:10px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:2.2rem;cursor:pointer}
+.lb-nav.prev{left:10px}.lb-nav.next{right:10px}
+@media (max-width:700px){.lb-nav{top:auto;bottom:14px;transform:none;height:48px}}
+@media (prefers-reduced-motion:reduce){.hero-media img.on{animation:none}.hero-badge i{animation:none}.zoom:hover img{transform:none}}
+
+/* Phase strip */
+.phase{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.phase-item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--river);border-radius:var(--radius);padding:16px 18px}
+.phase-item.later{border-left-color:#9fb3ad}
+.phase-item small{display:block;color:var(--muted);font-size:.82rem}
+@media (max-width:760px){.phase{grid-template-columns:1fr}}
+
+/* Overview */
+.ov-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:start}
+.dl{display:grid;grid-template-columns:minmax(150px,34%) 1fr;border-top:1px solid var(--line);margin:0}
+.dl dt,.dl dd{padding:11px 0;border-bottom:1px solid var(--line);margin:0}
+.dl dt{color:var(--muted);font-size:.9rem;padding-right:14px}
+.dl dd{font-weight:500}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.sec.alt .panel{background:var(--paper)}
+.landbar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:14px 0 10px}
+.landbar span{display:block;height:100%}
+.legend{display:grid;gap:6px;font-size:.88rem}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.stats4{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.stats4 b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums;color:var(--river)}
+.stats4 span{font-size:.82rem;color:var(--muted);line-height:1.35;display:block}
+@media (max-width:900px){.ov-grid{grid-template-columns:1fr}}
+
+/* Location */
+.loc-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:start}
+.tt{display:grid;gap:12px}
+.tt-row{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}
+.tt-min{font-weight:700;font-variant-numeric:tabular-nums;font-size:1.05rem;line-height:1.2}
+.tt-min small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
+.tt-bar{height:6px;border-radius:999px;background:var(--river-soft);margin-bottom:8px;position:relative}
+.tt-bar i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--river)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.84rem}
+.compass{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto auto;gap:10px;align-items:center;text-align:center;font-size:.86rem}
+.compass .c{grid-column:2;grid-row:2;width:92px;height:92px}
+.compass .n{grid-column:1/4;grid-row:1}
+.compass .s{grid-column:1/4;grid-row:3}
+.compass .w{grid-column:1;grid-row:2;text-align:right}
+.compass .e{grid-column:3;grid-row:2;text-align:left}
+.compass b{display:block;color:var(--brass);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+.plan-box{margin-top:20px;border:1px dashed var(--brass);background:var(--brass-soft);border-radius:var(--radius);padding:16px 18px}
+.plan-box ul{margin:8px 0 0;padding-left:18px}
+.plan-box li{margin:4px 0}
+@media (max-width:900px){.loc-grid{grid-template-columns:1fr}}
+
+/* Amenities */
+.am-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.am{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.sec.alt .am{background:var(--paper)}
+.am h3{display:flex;align-items:center;gap:10px}
+.am h3 svg{width:22px;height:22px;flex:none;stroke:var(--river);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.am ul{margin:10px 0 0;padding-left:18px;color:var(--ink)}
+.am li{margin:3px 0}
+.am-top{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:36px;margin-bottom:28px}
+.am-top b{display:block;font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--river);font-variant-numeric:tabular-nums}
+.am-top span{font-size:.85rem;color:var(--muted)}
+@media (max-width:900px){.am-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.am-grid{grid-template-columns:1fr}.am-top{grid-template-columns:1fr 1fr;gap:20px}}
+
+/* VR banner */
+.vr{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--ink);color:#e9f1ee;border-radius:14px;padding:26px 28px}
+.vr h3{font-family:var(--display);font-size:1.5rem;color:#fff}
+.vr p{color:#c3d3ce;margin-top:6px;font-size:.94rem}
+@media (max-width:700px){.vr{grid-template-columns:1fr}}
+
+/* Units */
+.units{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.unit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.unit-type{font-weight:700;font-size:1.05rem}
+.unit-area{font-family:var(--display);font-size:1.7rem;line-height:1.05;color:var(--river);font-variant-numeric:tabular-nums}
+.unit-area small{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:500}
+.unit-meta{font-size:.84rem;color:var(--muted);line-height:1.45}
+.unit-price{border-top:1px solid var(--line);padding-top:10px;font-size:.86rem}
+.unit-price b{display:block;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.unit .btn{margin-top:auto}
+@media (max-width:1100px){.units{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.units{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.units{grid-template-columns:1fr}}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.spec div{border-top:2px solid var(--brass);padding-top:10px;font-size:.88rem;color:var(--muted)}
+.spec b{display:block;color:var(--ink);font-size:1rem}
+@media (max-width:800px){.spec{grid-template-columns:1fr 1fr}}
+
+/* Handover */
+.hv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hv{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.hv ul{margin:10px 0 0;padding-left:18px}
+.hv li{margin:4px 0}
+@media (max-width:900px){.hv-grid{grid-template-columns:1fr}}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.92rem}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--river-soft);font-weight:600;font-size:.84rem;color:var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.src-bank{color:var(--river);font-weight:600}
+.src-self{color:var(--ink)}
+
+/* PTTT */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
+.tab{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font:600 .9rem var(--body);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab small{display:block;font-weight:500;font-size:.72rem;opacity:.8}
+.calc{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start}
+.calc-in{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.calc-out{display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label,.field .lbl{font-size:.86rem;font-weight:600}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:500 1rem var(--body);color:var(--ink);background:var(--surface)}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--river);outline-offset:0;border-color:var(--river)}
+.input-unit{position:relative}
+.input-unit input{padding-right:52px;font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.input-unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick button{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font:500 .8rem var(--body);color:var(--ink);cursor:pointer}
+.quick button:hover{border-color:var(--river)}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sum div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.sum span{display:block;font-size:.8rem;color:var(--muted)}
+.sum b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.sum small{font-size:.78rem;color:var(--muted)}
+.sum .hl{border-color:var(--river);background:var(--river-soft)}
+/* Chính sách 12/TB-ĐTTH: thuê lại 24 tháng hoặc chiết khấu 4% */
+.hero-new{display:flex;align-items:center;gap:10px;margin-top:12px;max-width:470px;padding:10px 14px;border-radius:12px;background:#0f3d30;color:#fff;text-decoration:none;font-size:.9rem;line-height:1.35;box-shadow:0 10px 24px rgba(15,61,48,.22)}
+.hero-new b{flex:none;padding:3px 9px;border-radius:999px;background:linear-gradient(120deg,#f3d98b,#c9963a);color:#0f3d30;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+.hero-new span{flex:1}
+.hero-new i{font-style:normal;color:#f3d98b;font-weight:700}
+.hero-new:hover{background:#13513f}
+.rent{background:linear-gradient(180deg,#0f3d30,#124a3a);color:#eef5f1}
+.rent .eyebrow{color:#f0d595}
+.rent h2{color:#fff}
+.rent .lead{color:#d4e5dd}
+.opts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;margin-top:26px}
+.opt{position:relative;border-radius:16px;padding:24px 24px 20px;background:#fff;color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.opt-tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#0f3d30;color:#f3d98b;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.opt h3{font-family:var(--display);font-size:1.5rem;line-height:1.2;margin:12px 0 8px}
+.opt p{font-size:.95rem;margin:0}
+.opt .rent-t{width:100%;min-width:0;border-collapse:collapse;margin:16px 0 6px;font-size:.95rem}
+.opt .rent-t th{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.opt .rent-t th.r{text-align:right}
+.opt .rent-t td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.opt .rent-t .r{text-align:right;font-variant-numeric:tabular-nums}
+.opt .rent-t td.r b{font-family:var(--display);font-size:1.35rem;color:#0f3d30}
+.opt .rent-t small{color:var(--muted)}
+.opt ul{margin:12px 0 0;padding-left:18px;display:grid;gap:6px;font-size:.9rem;color:#2f4a43}
+.opt-disc{background:linear-gradient(160deg,#fff8e6,#f4e2b8);border:1px solid #d6b064}
+.opt-disc .big{font-family:var(--display);font-size:clamp(4rem,9vw,5.6rem);font-weight:700;line-height:1;color:#0f3d30;margin:10px 0 6px}
+.opt-disc .big small{font-family:var(--body);font-size:1rem;font-weight:700;color:#8a6420;margin-left:6px}
+.opt-disc .note{margin-top:12px;color:#6b4f1c}
+.opt-hint{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(138,100,32,.45)}
+.opt-hint b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#8a6420;margin-bottom:6px}
+.opt-hint p{font-size:.9rem;margin-top:6px}
+.opt-hint span{font-weight:700;color:#0f3d30}
+.opt-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.opt-rules div{padding:14px 16px;border-radius:12px;border:1px solid rgba(240,213,149,.35);background:rgba(255,255,255,.06);font-size:.9rem;color:#dbe9e2}
+.opt-rules b{display:block;color:#f0d595;font-size:.95rem;margin-bottom:4px}
+.rent-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.rent-chips span{display:inline-flex;align-items:baseline;gap:7px;padding:9px 16px;border-radius:999px;background:rgba(243,217,139,.12);border:1px solid rgba(243,217,139,.55);color:#fff;font-weight:600;font-size:.95rem}
+.rent-chips b{color:#f3d98b;font-size:1.15rem}
+.rent .src{margin-top:14px;font-size:.82rem;color:#b8cfc5}
+@media (max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}.opt-rules{grid-template-columns:1fr}}
+@media (max-width:480px){.opt{padding:20px 16px 16px}.opt .rent-t{font-size:.88rem}.opt .rent-t td,.opt .rent-t th{padding:8px 5px}.opt .rent-t td.r b{font-size:1.15rem}.opt .rent-t td.r,.opt .rent-t th.r{white-space:normal}}
+.fastpay{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:24px;padding:22px 24px;border:1px solid var(--brass);border-radius:14px;background:var(--brass-soft)}
+.fastpay h3{font-family:var(--display);font-size:1.45rem;margin:6px 0 10px}
+.fastpay p{font-size:.95rem}
+.fastpay ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}
+.fastpay li{padding:6px 0;border-bottom:1px solid rgba(163,119,44,.25)}
+.fastpay li b{display:inline-block;min-width:44px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fastpay li.cap{border-bottom:0;color:#6b4f1c}
+.fastpay li.cap b{min-width:0}
+@media (max-width:800px){.fastpay{grid-template-columns:1fr}}
+.policy{border-left:3px solid var(--brass);background:var(--brass-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:.9rem}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+
+/* Legal */
+.legal-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start}
+.status{border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.status-row{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.status-row:last-child{border-bottom:0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:600;height:fit-content;text-align:center}
+.pill.ok{background:var(--river-soft);color:var(--river)}
+.pill.wait{background:var(--brass-soft);color:#7a5a20}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:96px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{display:grid;grid-template-columns:84px 1fr;gap:26px;padding:0 0 18px;position:relative}
+.timeline li::before{content:"";position:absolute;left:91px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--river);border:2px solid var(--surface)}
+.timeline li.next::before{background:var(--surface);border:2px solid var(--brass)}
+.timeline time{font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem}
+.timeline p{font-size:.92rem}
+.timeline p small{display:block;color:var(--muted)}
+@media (max-width:900px){.legal-grid{grid-template-columns:1fr}}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+.step-n{font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--brass)}
+.step h3{margin-top:8px}
+.step p{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.step b{color:var(--ink)}
+.fees{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.fee{border-top:2px solid var(--river);padding-top:12px;font-size:.9rem}
+.fee b{display:block;font-size:1.05rem}
+.fee p{color:var(--muted)}
+@media (max-width:900px){.steps,.fees{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:0 16px}
+.sec.alt .faq details{background:var(--paper)}
+.faq summary{cursor:pointer;list-style:none;padding:14px 26px 14px 0;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:1.2rem;color:var(--brass)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 14px;color:var(--muted);font-size:.94rem}
+@media (max-width:800px){.faq{grid-template-columns:1fr}}
+
+/* Gallery (hiện khi có ảnh trong thư mục img/) */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.gallery figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+@media (max-width:800px){.gallery{grid-template-columns:1fr 1fr}}
+
+/* Contact */
+.ct-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:start}
+.person{background:var(--ink);color:#e6efec;border-radius:14px;padding:26px}
+.person h3{font-family:var(--display);font-size:1.7rem;color:#fff}
+.person .role{color:#b9cbc5;font-size:.92rem;margin-top:4px}
+.person .phone{display:block;font-size:1.6rem;font-weight:700;color:#fff;text-decoration:none;margin-top:16px;font-variant-numeric:tabular-nums}
+.person ol{margin:18px 0 0;padding-left:20px;display:grid;gap:8px;font-size:.93rem}
+.person .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.person .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.person .btn-ghost:hover{border-color:#fff;color:#fff}
+.person .visit{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:.9rem;color:#c8d8d3}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:14px}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;cursor:pointer;font-weight:500}
+.seg input{accent-color:var(--river);width:auto;padding:0;border:0;margin:0}
+.seg label{white-space:nowrap}
+.seg label:has(input:checked){border-color:var(--river);background:var(--river-soft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--muted)}
+.consent input{margin-top:4px;accent-color:var(--river)}
+.err{color:#a3341f;font-size:.84rem;min-height:1.2em}
+.result{border:1px solid var(--river);background:var(--river-soft);border-radius:var(--radius);padding:16px;display:grid;gap:10px}
+.result pre{white-space:pre-wrap;font:500 .9rem/1.55 var(--body);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0}
+.result .row{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:900px){.ct-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.form-2{grid-template-columns:1fr}}
+
+/* Footer */
+.foot{background:var(--ink);color:#b9cbc5;padding:40px 0 96px;font-size:.88rem}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.foot b{color:#fff}
+.foot a{color:#e6efec}
+.foot .copy{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);color:#fff;font-weight:600}
+@media (max-width:800px){.foot-grid{grid-template-columns:1fr}}
+
+/* Mobile action bar */
+.mbar{display:none}
+@media (max-width:760px){
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.2fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(18,49,44,.08)}
+  .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px;text-decoration:none;color:var(--ink);font-size:.78rem;font-weight:600;gap:2px}
+  .mbar a b{font-size:.92rem}
+  .mbar a.primary{background:var(--river);color:#fff}
+  .foot{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="Bcons Central Park, về đầu trang">
+      <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+        <rect x="3" y="9" width="6" height="18" rx="1" fill="#1d6b63"/>
+        <rect x="12" y="3" width="6" height="24" rx="1" fill="#1d6b63"/>
+        <rect x="21" y="7" width="6" height="20" rx="1" fill="#1d6b63"/>
+        <rect x="1" y="27" width="28" height="2" rx="1" fill="#a3772c"/>
+      </svg>
+      <span><span class="brand-name">BCONS CENTRAL PARK</span><span class="brand-sub">Tư vấn: Thu Hường · 0783 493 139</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Mục lục</button>
+    <nav class="nav" id="nav" aria-label="Mục lục trang">
+      <a href="#tong-quan">Tổng quan</a>
+      <a href="#vi-tri">Vị trí</a>
+      <a href="#tien-ich">Tiện ích</a>
+      <a href="#san-pham">Sản phẩm</a>
+      <a href="#chinh-sach">Chính sách mới</a>
+      <a href="#gia">Giá &amp; thanh toán</a>
+      <a href="/baogia-bpth/phieu">Tra giá theo căn</a>
+      <a href="#phap-ly">Pháp lý</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </nav>
+    <a class="btn btn-primary btn-sm head-call" href="#lien-he" data-need="Nhận báo giá theo mã căn">Đăng ký tư vấn</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <img class="on" src="/BPTH/img/st01-hm.webp" srcset="/BPTH/img/st01-hm.webp 1200w, /BPTH/img/st01-hx.webp 2400w" sizes="(max-width:900px) 100vw, 620px" alt="" fetchpriority="high">
+    <img data-src="/BPTH/img/st02-hm.webp" data-srcset="/BPTH/img/st02-hm.webp 1200w, /BPTH/img/st02-hx.webp 2400w" sizes="(max-width:900px) 100vw, 620px" alt="">
+    <img data-src="/BPTH/img/st06-hm.webp" data-srcset="/BPTH/img/st06-hm.webp 1200w, /BPTH/img/st06-hx.webp 2400w" sizes="(max-width:900px) 100vw, 620px" alt="">
+    <span class="hm-cap" aria-hidden="true">Phối cảnh minh họa</span>
+    <div class="hero-dots" role="group" aria-label="Chọn ảnh nền">
+      <button type="button" class="on" aria-label="Ảnh ban ngày"></button><button type="button" aria-label="Ảnh ban đêm"></button><button type="button" aria-label="Ảnh hồ bơi nội khu"></button>
+    </div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="hero-badge"><i></i>Đang nhận đăng ký giai đoạn 1 · Orchid · Bamboo · Tamarind</div>
+      <h1>Bcons<br>Central Park</h1>
+      <p class="slogan">Vị Thế Trung Tâm – Nâng Tầm Đẳng Cấp</p>
+      <div class="hero-price">
+        <span class="hp-label">Giá từ</span>
+        <span class="hp-num">1,99 tỷ</span>
+        <span class="hp-note">Studio, thanh toán nhanh PTTT 1N, đã gồm VAT · chiết khấu đến 12,5%</span>
+      </div>
+      <a class="hero-new" href="#chinh-sach"><b>Mới 12/11</b><span>300 căn, kể cả khách đã cọc: chọn cam kết thuê lại 24 tháng, 12–15 triệu/tháng, hoặc chiết khấu thêm 4%</span><i aria-hidden="true">→</i></a>
+      <p class="lead">236 Phan Trung, Tam Hiệp, khoảng 2 phút đến Vincom Biên Hòa. Hồ bơi, vườn, quảng trường nhạc nước ngay dưới chân nhà.</p>
+      <div class="hero-cta">
+        <a class="btn btn-brass btn-lg" href="/baogia-bpth/phieu">Tra giá theo mã căn</a>
+        <a class="btn btn-ghost btn-lg" href="#lien-he" data-need="Đặt lịch xem nhà mẫu">Đặt lịch xem nhà mẫu</a>
+      </div>
+      <a class="hero-360" href="https://bcons-centralpark-360.2fvisual.com/" target="_blank" rel="noopener">Tham quan ảo 360° dự án <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>2.820</b><span>căn hộ toàn dự án · 5 tháp</span></div>
+      <div class="fact hl"><b>1.620</b><span>căn giai đoạn 1 · 3 tháp đang bán</span></div>
+      <div class="fact"><b>60</b><span>tiện ích nội khu</span></div>
+      <div class="fact"><b>Q.II/2029</b><span>dự kiến bàn giao</span></div>
+    </div>
+    <div class="hero-foot">
+      <div class="stamp"><i></i>Cập nhật 12/11/2026 · Bảng giá áp dụng từ 07/11/2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE -->
+<section class="sec alt" style="padding:40px 0">
+  <div class="wrap phase">
+    <div class="phase-item"><h3>Giai đoạn 1 · 1.620 căn</h3><small>3 tháp Orchid, Bamboo, Tamarind. Căn còn trống cập nhật theo ngày, hỏi trực tiếp để có danh sách mới nhất.</small></div>
+    <div class="phase-item later"><h3>Lotus và Palm</h3><small>Chưa mở bán. Lịch mở bán các đợt sau sẽ theo thông báo chính thức của Chủ đầu tư.</small></div>
+    <div class="phase-item"><h3>Nhà mẫu mở hằng ngày</h3><small>236 Phan Trung, 8h30–19h. Khách cần đăng ký thông tin trước khi tham quan, đặt lịch ở cuối trang.</small></div>
+  </div>
+</section>
+
+<!-- POLICY 12/TB-DTTH -->
+<section class="sec rent" id="chinh-sach">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Chính sách mới · Thông báo 12/TB-ĐTTH ngày 12/11/2026</div>
+      <h2>Chọn 1 trong 2: cam kết thuê lại 24 tháng hoặc chiết khấu thêm 4%</h2>
+      <p class="lead">Áp dụng cho <b style="color:#f3d98b">300 căn</b>, kể cả khách <b style="color:#f3d98b">đã cọc căn</b> trước đó. Thuê lại áp dụng mọi phương thức thanh toán; chiết khấu 4% áp dụng PTTT 1N, 01, 04, 05. Anh chị chọn một trong hai lựa chọn ngay khi ký Thỏa thuận đăng ký; hai lựa chọn độc lập, không áp dụng đồng thời cho cùng một căn.</p>
+    </div>
+    <div class="rent-chips"><span><b>300</b> căn áp dụng</span><span><b>Tất cả</b> phương thức thanh toán</span><span><b>Kể cả</b> khách đã cọc căn</span></div>
+    <div class="opts">
+      <article class="opt">
+        <span class="opt-tag">Lựa chọn 1</span>
+        <h3>Chủ đầu tư cam kết thuê lại căn hộ 24 tháng</h3>
+        <p>Chủ đầu tư thuê lại căn và trả tiền thuê định kỳ hằng tháng, trong vòng 24 tháng kể từ ngày phát hành Thông báo bàn giao căn hộ.</p>
+        <table class="rent-t">
+          <thead><tr><th>Loại căn</th><th class="r">Tiền thuê mỗi tháng</th><th class="r">Cộng 24 tháng</th></tr></thead>
+          <tbody>
+            <tr><td>Studio và 1PN</td><td class="r"><b>12</b> triệu</td><td class="r">288 triệu</td></tr>
+            <tr><td>2PN</td><td class="r"><b>14</b> triệu</td><td class="r">336 triệu</td></tr>
+            <tr><td>3PN</td><td class="r"><b>15</b> triệu</td><td class="r">360 triệu</td></tr>
+            <tr><td>Shophouse<br><small>thông thủy dưới 80 m² / từ 80 m²</small></td><td class="r">14 / 15 triệu</td><td class="r">336 / 360 triệu</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li>Giá thuê đã gồm các loại thuế, phí liên quan. Chủ đầu tư trả đúng mức cam kết, không khấu trừ tại nguồn; anh chị tự kê khai, nộp thuế, phí (nếu có) theo quy định.</li>
+          <li>Áp dụng với căn theo tiêu chuẩn bàn giao của Chủ đầu tư.</li>
+          <li>Điều kiện: thanh toán đầy đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc Hợp đồng mua bán, và nhận bàn giao trong 45 ngày kể từ ngày Chủ đầu tư gửi thông báo bàn giao.</li>
+          <li>Chuyển nhượng HĐMB: bên nhận chuyển nhượng được kế thừa quyền lợi này nếu vẫn đáp ứng đủ điều kiện.</li>
+        </ul>
+      </article>
+      <article class="opt opt-disc">
+        <span class="opt-tag">Lựa chọn 2</span>
+        <h3>Không chọn thuê lại: chiết khấu thêm</h3>
+        <div class="big">4%<small>trên giá bán</small></div>
+        <p>Chiết khấu thêm 4% trên giá trị căn hộ sau chiết khấu của phương thức thanh toán anh chị chọn, tính trên giá chưa VAT, chưa phí bảo trì. Áp dụng cho PTTT 1N, 01, 04, 05; không áp dụng cho PTTT 02, 03.</p>
+        <p class="note">Bảng giá ở mục Giá và thanh toán chưa trừ khoản này. <a href="/baogia-bpth/phieu">Tra số tiền đúng cho căn của anh chị</a>.</p>
+        <div class="opt-hint">
+          <b>Gợi ý cách chọn</b>
+          <p><span>Chiết khấu 4%</span> hợp khi gia đình định dọn vào ở lúc nhận nhà và muốn giảm thẳng số tiền phải trả.</p>
+          <p><span>Thuê lại 24 tháng</span> hợp khi chưa cần ở ngay và muốn có khoản tiền thuê cố định trong hai năm đầu.</p>
+        </div>
+      </article>
+    </div>
+    <div class="opt-rules">
+      <div><b>Chọn khi nào</b>Xác nhận Lựa chọn 1 hoặc Lựa chọn 2 ngay tại thời điểm ký Thỏa thuận đăng ký.</div>
+      <div><b>Áp dụng cho căn nào</b>300 căn, kể cả khách đã cọc căn. Thuê lại áp dụng mọi phương thức thanh toán; chiết khấu 4% áp dụng PTTT 1N, 01, 04, 05. Căn được xác định giao dịch thành công khi khách đạt thỏa thuận đăng ký quyền chọn sản phẩm với Chủ đầu tư. Hỏi Thu Hường để biết căn anh chị chọn còn trong diện áp dụng.</div>
+      <div><b>Hiệu lực</b>Từ ngày 12/11/2026 đến khi Chủ đầu tư có thông báo mới thay thế.</div>
+    </div>
+    <p class="src">Nguồn: Thông báo số 12/TB-ĐTTH ngày 12/11/2026 của Công ty CP Phát triển Đô thị Tam Hiệp, Chủ đầu tư dự án; số lượng 300 căn theo cập nhật chính sách bán hàng ngày 12/11/2026. Mức thuê là cam kết của Chủ đầu tư trong văn bản; ngoài phạm vi này, Thu Hường không cam kết lợi nhuận hay giá thuê thị trường.</p>
+    <div class="hero-cta" style="margin-top:18px">
+      <a class="btn btn-brass btn-lg" href="#lien-he" data-need="So sánh cam kết thuê lại và chiết khấu 4% theo căn">So sánh 2 lựa chọn cho căn của tôi</a>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="sec" id="tong-quan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Tổng quan</div>
+      <h2>Thông tin dự án</h2>
+      <p class="lead">Số liệu tổng hợp từ văn bản pháp lý, bảng giá và bộ hỏi đáp chính thức của dự án.</p>
+    </div>
+    <div class="towers">
+      <figure class="plan-fig"><button type="button" class="zoom" data-lb="plan-site" aria-label="Phóng to mặt bằng tổng thể"><img src="/BPTH/img/plan-site-m.webp" srcset="/BPTH/img/plan-site-m.webp 900w, /BPTH/img/plan-site-l.webp 1920w" sizes="(max-width:900px) 100vw, 780px" alt="Mặt bằng tổng thể Bcons Central Park, 3 tháp Orchid, Bamboo, Tamarind đang bán" loading="lazy"></button><figcaption>Mặt bằng tổng thể. Viền vàng: 3 tháp giai đoạn 1 đang bán. Màu xám: Palm, Lotus mở bán sau.</figcaption></figure>
+      <div class="tower-list">
+        <div class="eyebrow">Quy mô dự án</div>
+        <h3>5 tháp · 2.820 căn hộ</h3>
+        <p class="note">Giai đoạn 1 mở 3 tháp với 1.620 căn. Ngoài căn hộ ở còn 113 căn thương mại dịch vụ ở khối đế.</p>
+        <ul>
+          <li class="on"><b>A · Orchid</b><span>Đang bán</span></li>
+          <li class="on"><b>B · Bamboo</b><span>Đang bán</span></li>
+          <li class="on"><b>E · Tamarind</b><span>Đang bán</span></li>
+          <li class="later"><b>C · Lotus</b><span>Mở bán sau</span></li>
+          <li class="later"><b>D · Palm</b><span>Mở bán sau</span></li>
+        </ul>
+        <p class="note">Mã căn A12-01 nghĩa là tháp A, tầng 12, căn số 01.</p>
+      </div>
+    </div>
+    <div class="ov-grid">
+      <dl class="dl">
+        <dt>Tên thương mại</dt><dd>Bcons Central Park</dd>
+        <dt>Tên pháp lý</dt><dd>Khu nhà ở phức hợp cao tầng phường Tam Hiệp</dd>
+        <dt>Chủ đầu tư</dt><dd>Công ty CP Phát triển Đô thị Tam Hiệp, công ty con Tập đoàn Bcons</dd>
+        <dt>Thiết kế · Thi công</dt><dd>CP Tư vấn Thiết kế Bcons · CP Đầu tư Xây dựng Bcons</dd>
+        <dt>Quản lý vận hành</dt><dd>CP Dịch vụ Bcons</dd>
+        <dt>Đơn vị phân phối</dt><dd>Bcons Homes, Bcons PS Land, Tera Land, Sao Kim Land</dd>
+        <dt>Địa chỉ</dt><dd>236 Phan Trung, P. Tam Hiệp, TP. Đồng Nai</dd>
+        <dt>Diện tích khu đất</dt><dd class="num">27.455,7 m²</dd>
+        <dt>Quy mô</dt><dd>5 tháp, 22 tầng nổi, 2 tầng hầm, tầng tum, cao 77,05 m, công trình cấp I</dd>
+        <dt>Giai đoạn 1</dt><dd>3 tháp Orchid, Bamboo, Tamarind · 1.620 căn</dd>
+        <dt>Sản phẩm</dt><dd>2.820 căn hộ ở (141 căn/tầng, tầng 3–22) và 113 căn thương mại dịch vụ, diện tích đến 149,33 m²</dd>
+        <dt>Mật độ xây dựng</dt><dd class="num">Khối đế 38,05% · khối tháp 35,99%</dd>
+        <dt>Thang máy</dt><dd>Orchid 4, Bamboo 5, Lotus 5, Palm 5, Tamarind 3; mỗi tháp có thang riêng cho chữa cháy; hành lang rộng 1,6 m</dd>
+        <dt>Bàn giao</dt><dd>Dự kiến Quý II/2029, hoàn thiện cơ bản</dd>
+      </dl>
+      <div style="display:grid;gap:16px">
+        <div class="panel">
+          <h3>Cơ cấu sử dụng đất</h3>
+          <div class="landbar" role="img" aria-label="Đất xây dựng 38,10%, cây xanh 28,96%, giao thông sân bãi hạ tầng 33%">
+            <span style="width:38.1%;background:#1d6b63"></span>
+            <span style="width:28.96%;background:#7fae8f"></span>
+            <span style="width:32.94%;background:#c9d6d1"></span>
+          </div>
+          <div class="legend">
+            <div><i style="background:#1d6b63"></i>Đất xây dựng 38,10%</div>
+            <div><i style="background:#7fae8f"></i>Cây xanh 7.730 m² · 28,96%</div>
+            <div><i style="background:#c9d6d1"></i>Giao thông, sân bãi, hạ tầng 33%</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Năng lực Tập đoàn Bcons</h3>
+          <div class="stats4">
+            <div><b>23</b><span>dự án</span></div>
+            <div><b>13</b><span>dự án bàn giao vượt tiến độ</span></div>
+            <div><b>10</b><span>dự án đã giao sổ</span></div>
+            <div><b>10</b><span>dự án đang xây dựng</span></div>
+          </div>
+          <p class="note" style="margin-top:12px">Nguồn: bộ hỏi đáp chính thức của dự án.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="sec alt" id="vi-tri">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Vị trí</div>
+      <h2>Giữa nhịp sống Biên Hòa</h2>
+      <p class="lead">Lối chính phía Nam ra đường Phan Trung (lộ giới 19 m), lối phụ phía Tây ra hẻm 238 Phan Trung (lộ giới 13 m). Thời gian di chuyển theo brochure, chưa tính giờ cao điểm.</p>
+    </div>
+    <figure class="night"><button type="button" class="zoom" data-lb="st02" aria-label="Phóng to ảnh toàn cảnh ban đêm"><img src="/BPTH/img/st02-m.webp" srcset="/BPTH/img/st02-m.webp 860w, /BPTH/img/st02-l.webp 1920w" sizes="(max-width:1160px) 100vw, 1120px" alt="Phối cảnh toàn cảnh dự án ban đêm" loading="lazy"></button><figcaption><b>Toàn cảnh về đêm giữa khu dân cư Tam Hiệp</b><span>Sông Đồng Nai ở phía xa. Phối cảnh minh họa; tầm nhìn thực tế tùy tầng và vị trí căn.</span></figcaption></figure>
+    <div class="loc-grid">
+      <div>
+        <figure class="map-fig"><button type="button" class="zoom" data-lb="map" aria-label="Phóng to bản đồ vị trí"><img src="/BPTH/img/map-m.webp" srcset="/BPTH/img/map-m.webp 900w, /BPTH/img/map-l.webp 1920w" sizes="(max-width:900px) 100vw, 680px" alt="Bản đồ vị trí Bcons Central Park và các tuyến đường kết nối" loading="lazy"></button><figcaption>Bản đồ vị trí và kết nối. Các tuyến metro, đường quy hoạch thể hiện định hướng, chưa có mốc thực hiện.</figcaption></figure>
+      <div class="tt">
+        <div class="tt-row"><div class="tt-min">2<small>phút</small></div><div><div class="tt-bar"><i style="width:8%"></i></div><div class="chips"><span class="chip">Vincom Plaza Biên Hòa</span></div></div></div>
+        <div class="tt-row"><div class="tt-min">5<small>phút</small></div><div><div class="tt-bar"><i style="width:20%"></i></div><div class="chips"><span class="chip">GO Tân Hiệp</span><span class="chip">BV Nhi Đồng Đồng Nai</span><span class="chip">Công viên Dương Tử Giang</span><span class="chip">Chợ Tân Mai</span><span class="chip">Trung tâm hành chính</span></div></div></div>
+        <div class="tt-row"><div class="tt-min">7<small>phút</small></div><div><div class="tt-bar"><i style="width:28%"></i></div><div class="chips"><span class="chip">Sân vận động Đồng Nai</span><span class="chip">Quốc lộ 1A</span><span class="chip">BV Quân y 7B</span><span class="chip">BV Đa khoa Đồng Nai</span><span class="chip">ĐH Đồng Nai</span></div></div></div>
+        <div class="tt-row"><div class="tt-min">10<small>phút</small></div><div><div class="tt-bar"><i style="width:40%"></i></div><div class="chips"><span class="chip">Ga Biên Hòa</span><span class="chip">Lotte Mart</span></div></div></div>
+        <div class="tt-row"><div class="tt-min">15<small>phút</small></div><div><div class="tt-bar"><i style="width:60%"></i></div><div class="chips"><span class="chip">BV Hoàn Mỹ</span></div></div></div>
+        <div class="tt-row"><div class="tt-min">25<small>phút</small></div><div><div class="tt-bar"><i style="width:100%"></i></div><div class="chips"><span class="chip">Sân bay Long Thành</span></div></div></div>
+        <p style="margin-top:8px"><a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=236%20Phan%20Trung%2C%20Tam%20Hi%E1%BB%87p%2C%20Bi%C3%AAn%20H%C3%B2a%2C%20%C4%90%E1%BB%93ng%20Nai" target="_blank" rel="noopener">Mở bản đồ 236 Phan Trung</a></p>
+      </div>
+      </div>
+      <div>
+        <div class="panel">
+          <h3 style="margin-bottom:14px">Hướng nhìn từ dự án</h3>
+          <div class="compass">
+            <div class="n"><b>Bắc</b>Sân bay Biên Hòa, CV Dương Tử Giang</div>
+            <div class="w"><b>Tây</b>Hướng TP.HCM</div>
+            <svg class="c" viewBox="0 0 92 92" aria-hidden="true">
+              <circle cx="46" cy="46" r="42" fill="none" stroke="#d6e0db" stroke-width="2"/>
+              <polygon points="46,10 53,46 46,40 39,46" fill="#a3772c"/>
+              <polygon points="46,82 39,46 46,52 53,46" fill="#9fb3ad"/>
+              <circle cx="46" cy="46" r="4" fill="#12312c"/>
+            </svg>
+            <div class="e"><b>Đông</b>Sân vận động Đồng Nai</div>
+            <div class="s"><b>Nam</b>Đường Phan Trung, sông Đồng Nai</div>
+          </div>
+          <p class="note" style="margin-top:14px">Tầm nhìn thực tế tùy tầng và vị trí căn. Hướng từng căn xác nhận trên mặt bằng tầng.</p>
+        </div>
+        <div class="plan-box">
+          <h3>Quy hoạch, chưa có mốc thực hiện</h3>
+          <ul>
+            <li>Metro số 1 kéo dài Suối Tiên – trung tâm hành chính Đồng Nai – sân bay Long Thành là định hướng dài hạn. Ga quy hoạch gần dự án dự kiến cách khoảng 1,5 km.</li>
+            <li>Các tuyến đường quy hoạch quanh dự án: mở rộng đường Võ Thị Sáu, mở rộng đường nhánh liên khu phố, mở đường liên khu nối trục ven sông Đồng Nai.</li>
+          </ul>
+          <p class="note" style="margin-top:8px">Đây là thông tin quy hoạch, không phải cam kết tiến độ hay giá trị tăng thêm.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="sec" id="tien-ich">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Tiện ích</div>
+      <h2>60 tiện ích ngay trong khu</h2>
+      <p class="lead">Không gian xanh chiếm gần 29% khu đất. Khối đế 2 tầng có thương mại dịch vụ, nhà trẻ và phòng sinh hoạt cộng đồng, nên những việc hằng ngày gói gọn trong vài phút đi bộ.</p>
+    </div>
+    <div class="am-plan">
+      <figure><button type="button" class="zoom" data-lb="plan-60" aria-label="Phóng to mặt bằng 60 tiện ích"><img src="/BPTH/img/plan-60-m.webp" srcset="/BPTH/img/plan-60-m.webp 900w, /BPTH/img/plan-60-l.webp 1920w" sizes="(max-width:900px) 100vw, 560px" alt="Mặt bằng 60 tiện ích nội khu Bcons Central Park" loading="lazy"></button><figcaption>Mặt bằng 60 tiện ích nội khu, chạm để xem lớn. Nhắn Zalo để nhận bảng chú giải đủ 60 tiện ích.</figcaption></figure>
+      <div>
+        <div class="am-top">
+          <div><b>60</b><span>tiện ích nội khu</span></div>
+          <div><b>7.730 m²</b><span>cây xanh</span></div>
+          <div><b>13.000+ m²</b><span>thương mại khối đế</span></div>
+        </div>
+        <p class="lead" style="margin-top:16px">Hồ bơi chạy giữa các tháp, vườn và sân chơi cho trẻ, quảng trường nhạc nước ở mặt đường Phan Trung. Phần lớn tiện ích nằm trên mặt đất giữa các tháp, xuống nhà là tới.</p>
+      </div>
+    </div>
+    <div class="am-grid">
+      <article class="am-card"><button type="button" class="zoom am-img" data-lb="st07" aria-label="Phóng to ảnh hồ bơi nội khu"><img src="/BPTH/img/st07-m.webp" srcset="/BPTH/img/st07-m.webp 860w, /BPTH/img/st07-l.webp 1920w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 380px" alt="Hồ bơi nội khu" loading="lazy"></button><div class="am-body"><h3>Hồ bơi và thư giãn</h3><ul><li>Cụm hồ bơi khoảng 315 m²: hồ resort, hồ trẻ em, hồ massage thư giãn</li></ul></div></article>
+      <article class="am-card"><button type="button" class="zoom am-img" data-lb="st15" aria-label="Phóng to ảnh khu thiền định giữa mặt nước"><img src="/BPTH/img/st15-m.webp" srcset="/BPTH/img/st15-m.webp 860w, /BPTH/img/st15-l.webp 1920w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 380px" alt="Khu thiền định giữa mặt nước" loading="lazy"></button><div class="am-body"><h3>Thiền giữa mặt nước</h3><ul><li>Khu thiền định trong nội khu</li><li>Không gian tĩnh giữa hồ cảnh quan</li></ul></div></article>
+      <article class="am-card"><button type="button" class="zoom am-img" data-lb="st10" aria-label="Phóng to ảnh lối dạo dưới tán cây"><img src="/BPTH/img/st10-m.webp" srcset="/BPTH/img/st10-m.webp 860w, /BPTH/img/st10-l.webp 1920w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 380px" alt="Lối dạo dưới tán cây" loading="lazy"></button><div class="am-body"><h3>Cây xanh và đường dạo</h3><ul><li>Cung đường đi bộ dưới tán cây</li><li>Cây xanh 7.730 m², gần 29% khu đất</li></ul></div></article>
+      <article class="am-card"><button type="button" class="zoom am-img" data-lb="st25" aria-label="Phóng to ảnh khu vui chơi trẻ em"><img src="/BPTH/img/st25-m.webp" srcset="/BPTH/img/st25-m.webp 860w, /BPTH/img/st25-l.webp 1920w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 380px" alt="Khu vui chơi trẻ em" loading="lazy"></button><div class="am-body"><h3>Gia đình và trẻ em</h3><ul><li>Khu vui chơi trẻ em</li><li>Nhà trẻ ở khối đế</li><li>Phòng sinh hoạt cộng đồng</li></ul></div></article>
+      <article class="am-card"><button type="button" class="zoom am-img" data-lb="st22" aria-label="Phóng to ảnh sân bóng rổ ngoài trời"><img src="/BPTH/img/st22-m.webp" srcset="/BPTH/img/st22-m.webp 860w, /BPTH/img/st22-l.webp 1920w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 380px" alt="Sân bóng rổ ngoài trời" loading="lazy"></button><div class="am-body"><h3>Thể thao ngoài trời</h3><ul><li>Khu thể thao ngoài trời</li><li>Sân bóng rổ ngoài trời</li></ul></div></article>
+      <article class="am-card"><button type="button" class="zoom am-img" data-lb="st32" aria-label="Phóng to ảnh quảng trường nhạc nước"><img src="/BPTH/img/st32-m.webp" srcset="/BPTH/img/st32-m.webp 860w, /BPTH/img/st32-l.webp 1920w" sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 380px" alt="Quảng trường nhạc nước" loading="lazy"></button><div class="am-body"><h3>Quảng trường và thương mại</h3><ul><li>Quảng trường nhạc nước, quảng trường sự kiện</li><li>Thương mại dịch vụ khối đế hơn 13.000 m²</li><li>Shopping mall ở Block B và một phần Block C</li></ul></div></article>
+    </div>
+    <div class="chips" style="margin-top:16px"><span class="chip">Trạm sạc xe điện</span><span class="chip">2 tầng hầm đỗ xe</span><span class="chip">Thu gom rác theo tầng, phòng rác 2 lớp cửa</span><span class="chip">Nhà trẻ ở khối đế</span></div>
+    <p class="note" style="margin-top:16px">Ngoại khu: Vincom Plaza, BV Hoàn Mỹ, rạp chiếu phim, CV Dương Tử Giang, phố ẩm thực, trường học. Danh mục đủ 60 tiện ích, nhắn Zalo 0783 493 139 để nhận. Hình ảnh là phối cảnh minh họa; biển hiệu, thương hiệu trong ảnh là dàn dựng minh họa.</p>
+
+    <div class="vr" style="margin-top:32px">
+      <img class="vr-bg" src="/BPTH/img/st04-m.webp" srcset="/BPTH/img/st04-m.webp 860w, /BPTH/img/st04-l.webp 1920w" sizes="(max-width:1160px) 100vw, 1120px" alt="" loading="lazy">
+      <div>
+        <h3>Đi một vòng dự án ngay trên điện thoại</h3>
+        <p>Bản tham quan ảo 360° của dự án. Xem xong, đặt lịch đến nhà mẫu để tự bước vào không gian thật.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-brass" href="https://bcons-centralpark-360.2fvisual.com/" target="_blank" rel="noopener">Mở tham quan 360°</a>
+        <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#lien-he" data-need="Đặt lịch xem nhà mẫu">Đặt lịch nhà mẫu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec dark" id="thu-vien">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Hình ảnh</div>
+      <h2>Một ngày ở Bcons Central Park</h2>
+      <p class="lead">Chạm vào ảnh để xem lớn. Phối cảnh mang tính minh họa; tầm nhìn thực tế tùy tầng và vị trí căn.</p>
+    </div>
+    <div class="gal">
+      <figure class="big"><button type="button" class="zoom" data-lb="st01" aria-label="Phóng to: Toàn cảnh dự án nhìn từ góc phố"><img src="/BPTH/img/st01-m.webp" srcset="/BPTH/img/st01-m.webp 860w, /BPTH/img/st01-l.webp 1920w" sizes="(max-width:700px) 100vw, 560px" alt="Toàn cảnh dự án nhìn từ góc phố" loading="lazy"></button><figcaption>Toàn cảnh dự án nhìn từ góc phố</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st04" aria-label="Phóng to: Hồ bơi và vườn nội khu nhìn từ trên cao"><img src="/BPTH/img/st04-m.webp" srcset="/BPTH/img/st04-m.webp 860w, /BPTH/img/st04-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Hồ bơi và vườn nội khu nhìn từ trên cao" loading="lazy"></button><figcaption>Hồ bơi và vườn nội khu nhìn từ trên cao</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st06" aria-label="Phóng to: Dòng hồ bơi chạy giữa các tháp"><img src="/BPTH/img/st06-m.webp" srcset="/BPTH/img/st06-m.webp 860w, /BPTH/img/st06-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Dòng hồ bơi chạy giữa các tháp" loading="lazy"></button><figcaption>Dòng hồ bơi chạy giữa các tháp</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st09" aria-label="Phóng to: Bể sục cạnh lối dạo"><img src="/BPTH/img/st09-m.webp" srcset="/BPTH/img/st09-m.webp 860w, /BPTH/img/st09-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Bể sục cạnh lối dạo" loading="lazy"></button><figcaption>Bể sục cạnh lối dạo</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st14" aria-label="Phóng to: Hồ cảnh quan và lối đá bước"><img src="/BPTH/img/st14-m.webp" srcset="/BPTH/img/st14-m.webp 860w, /BPTH/img/st14-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Hồ cảnh quan và lối đá bước" loading="lazy"></button><figcaption>Hồ cảnh quan và lối đá bước</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st29" aria-label="Phóng to: Vườn, sân chơi và sân bóng rổ nhìn từ trên"><img src="/BPTH/img/st29-m.webp" srcset="/BPTH/img/st29-m.webp 860w, /BPTH/img/st29-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Vườn, sân chơi và sân bóng rổ nhìn từ trên" loading="lazy"></button><figcaption>Vườn, sân chơi và sân bóng rổ nhìn từ trên</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st24" aria-label="Phóng to: Khu tập ngoài trời và đường chạy"><img src="/BPTH/img/st24-m.webp" srcset="/BPTH/img/st24-m.webp 860w, /BPTH/img/st24-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Khu tập ngoài trời và đường chạy" loading="lazy"></button><figcaption>Khu tập ngoài trời và đường chạy</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st18" aria-label="Phóng to: Quán cà phê khối đế nhìn ra vườn"><img src="/BPTH/img/st18-m.webp" srcset="/BPTH/img/st18-m.webp 860w, /BPTH/img/st18-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Quán cà phê khối đế nhìn ra vườn" loading="lazy"></button><figcaption>Quán cà phê khối đế nhìn ra vườn</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st33" aria-label="Phóng to: Phố đi bộ khối đế"><img src="/BPTH/img/st33-m.webp" srcset="/BPTH/img/st33-m.webp 860w, /BPTH/img/st33-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Phố đi bộ khối đế" loading="lazy"></button><figcaption>Phố đi bộ khối đế</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st37" aria-label="Phóng to: Góc phố thương mại khối đế"><img src="/BPTH/img/st37-m.webp" srcset="/BPTH/img/st37-m.webp 860w, /BPTH/img/st37-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Góc phố thương mại khối đế" loading="lazy"></button><figcaption>Góc phố thương mại khối đế</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st12" aria-label="Phóng to: Phố mua sắm chân đế"><img src="/BPTH/img/st12-m.webp" srcset="/BPTH/img/st12-m.webp 860w, /BPTH/img/st12-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Phố mua sắm chân đế" loading="lazy"></button><figcaption>Phố mua sắm chân đế</figcaption></figure>
+      <figure><button type="button" class="zoom" data-lb="st16" aria-label="Phóng to: Từ ban công nhìn xuống nội khu"><img src="/BPTH/img/st16-m.webp" srcset="/BPTH/img/st16-m.webp 860w, /BPTH/img/st16-l.webp 1920w" sizes="(max-width:700px) 50vw, 280px" alt="Từ ban công nhìn xuống nội khu" loading="lazy"></button><figcaption>Từ ban công nhìn xuống nội khu</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec alt" id="san-pham">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Sản phẩm giai đoạn 1</div>
+      <h2>5 loại căn, 1.620 căn giai đoạn 1</h2>
+      <p class="lead">Diện tích tim tường theo bảng giá; sổ hồng ghi diện tích thông thủy. Giá từ là mức thấp nhất của loại căn theo PTTT 01, đã gồm VAT, chưa gồm phí bảo trì 2%.</p>
+    </div>
+    <div class="units">
+      <article class="unit">
+        <div class="unit-type">Studio</div>
+        <div class="unit-area">37,6–40,5<small> m²</small></div>
+        <div class="unit-meta">Orchid, Bamboo, Tamarind</div>
+        <div class="unit-price">Từ<b>2,08 tỷ</b><small>Thanh toán nhanh từ 1,99 tỷ</small></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-calc="2.27">Tính dòng tiền</button>
+      </article>
+      <article class="unit">
+        <div class="unit-type">1PN · 1WC</div>
+        <div class="unit-area">42,95<small> m²</small></div>
+        <div class="unit-meta">Orchid, Bamboo</div>
+        <div class="unit-price">Từ<b>2,27 tỷ</b><small>Thanh toán nhanh từ 2,17 tỷ</small></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-calc="2.48">Tính dòng tiền</button>
+      </article>
+      <article class="unit">
+        <div class="unit-type">2PN · 1WC</div>
+        <div class="unit-area">50,5–53,4<small> m²</small></div>
+        <div class="unit-meta">Bamboo, Tamarind</div>
+        <div class="unit-price">Từ<b>2,91 tỷ</b><small>Thanh toán nhanh từ 2,78 tỷ</small></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-calc="3.18">Tính dòng tiền</button>
+      </article>
+      <article class="unit">
+        <div class="unit-type">2PN · 2WC</div>
+        <div class="unit-area">53,5–73,2<small> m²</small></div>
+        <div class="unit-meta">Cả 3 tháp</div>
+        <div class="unit-price">Từ<b>3,09 tỷ</b><small>Thanh toán nhanh từ 2,95 tỷ</small></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-calc="3.37">Tính dòng tiền</button>
+      </article>
+      <article class="unit">
+        <div class="unit-type">3PN · 2WC</div>
+        <div class="unit-area">87,1–88,5<small> m²</small></div>
+        <div class="unit-meta">Căn góc · cả 3 tháp</div>
+        <div class="unit-price">Từ<b>5,30 tỷ</b><small>Thanh toán nhanh từ 5,07 tỷ</small></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-calc="5.79">Tính dòng tiền</button>
+      </article>
+    </div>
+    <div class="plans">
+      <div class="plans-head">
+        <h3>Mặt bằng điển hình tầng 3</h3>
+        <div class="ptabs" role="tablist" aria-label="Chọn tháp">
+          <button type="button" class="ptab" role="tab" aria-selected="true" data-plan="plan-orchid">Orchid</button>
+          <button type="button" class="ptab" role="tab" aria-selected="false" data-plan="plan-bamboo">Bamboo</button>
+          <button type="button" class="ptab" role="tab" aria-selected="false" data-plan="plan-tamarind">Tamarind</button>
+        </div>
+      </div>
+      <figure class="plan-view"><button type="button" class="zoom" id="planBtn" data-lb="plan-orchid" aria-label="Phóng to mặt bằng tầng"><img id="planImg" src="/BPTH/img/plan-orchid-m.webp" srcset="/BPTH/img/plan-orchid-m.webp 900w, /BPTH/img/plan-orchid-l.webp 1920w" sizes="(max-width:1160px) 100vw, 1120px" alt="Mặt bằng điển hình tầng 3 tháp Orchid" loading="lazy"></button></figure>
+      <p class="note">TT: diện tích tim tường · LL: diện tích thông thủy (m²). Chạm vào ảnh để xem lớn. Mặt bằng và hướng từng căn xác nhận theo mã căn khi nhận báo giá.</p>
+    </div>
+    <div class="spec">
+      <div><b>3,1 m</b>chiều cao sàn đến sàn tầng 3–21; tầng 22 là 3,65 m</div>
+      <div><b>1,6 m</b>hành lang mỗi tầng</div>
+      <div><b>Nhà mẫu</b>3PN-2WC, 2PN-1WC, 2PN-2WC; nội thất mang tính minh họa</div>
+      <div><b>Không thông căn</b>máy giặt ở lô gia hoặc ban công; không dùng gas</div>
+    </div>
+    <div class="balcony">
+      <figure><button type="button" class="zoom" data-lb="st16" aria-label="Phóng to ảnh ban công"><img src="/BPTH/img/st16-m.webp" srcset="/BPTH/img/st16-m.webp 860w, /BPTH/img/st16-l.webp 1920w" sizes="(max-width:900px) 100vw, 640px" alt="Từ ban công nhìn xuống nội khu" loading="lazy"></button></figure>
+      <div class="balcony-text">
+        <div class="eyebrow">Nhà mẫu</div>
+        <h3>Tự bước vào không gian trước khi quyết định</h3>
+        <p>Nhà mẫu có 3 căn 3PN-2WC, 2PN-1WC, 2PN-2WC tại 236 Phan Trung, mở 8h30–19h hằng ngày. Đăng ký trước để Thu Hường đón và đi cùng anh chị.</p>
+        <p class="note">Ảnh là phối cảnh minh họa từ một vị trí cụ thể; tầm nhìn thực tế tùy tầng và vị trí căn. Nội thất, đồ rời không thuộc tiêu chuẩn bàn giao.</p>
+        <a class="btn btn-primary" href="#lien-he" data-need="Đặt lịch xem nhà mẫu">Đặt lịch xem nhà mẫu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HANDOVER -->
+<section class="sec" id="ban-giao">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Tiêu chuẩn bàn giao</div>
+      <h2>Hoàn thiện cơ bản, vào ở được ngay</h2>
+      <p class="lead">Thương hiệu thiết bị theo Phụ lục 02 của HĐMB, có thể thay bằng loại tương đương hoặc tốt hơn.</p>
+    </div>
+    <div class="hv-grid">
+      <div class="hv">
+        <h3>Trong căn hộ</h3>
+        <ul>
+          <li>Cửa chính thép chống cháy, khóa điện tử thông minh</li>
+          <li>Phòng khách và bếp lát gạch 600x600; phòng ngủ sàn gỗ công nghiệp</li>
+          <li>Trần thạch cao khung chìm toàn căn</li>
+          <li>Bếp điện từ, máy hút mùi; tủ bếp trên dưới đụng trần, mặt đá granite, kính ốp tường; nước uống tại vòi</li>
+          <li>WC: bồn cầu 1 khối 2 nút, lavabo, sen cây nóng lạnh, quạt hút mùi</li>
+        </ul>
+      </div>
+      <div class="hv">
+        <h3>An toàn và vận hành</h3>
+        <ul>
+          <li>Báo cháy, báo khói tự động trong căn; chữa cháy tự động ở hành lang</li>
+          <li>Camera khu công cộng, thẻ từ thang máy, nút báo động các tầng</li>
+          <li>Máy phát dự phòng cho thang máy, an ninh, chiếu sáng chung</li>
+          <li>Internet VNPT, Viettel, FPT</li>
+          <li>Thang máy Zeit, KONE, Fujitec hoặc OTIS</li>
+        </ul>
+      </div>
+      <div class="hv">
+        <h3>Bảo hành và điều chỉnh</h3>
+        <ul>
+          <li>Bảo hành kết cấu 60 tháng từ ngày nghiệm thu tòa nhà; thiết bị theo bảo hành nhà sản xuất</li>
+          <li>Nhận bản vẽ thiết kế căn hộ dạng PDF</li>
+          <li>Sửa thiết kế chỉ sau khi hoàn công và có sổ, ở tường không chịu lực, cần Ban quản lý hoặc Ban quản trị duyệt trước</li>
+          <li>Không có app căn hộ thông minh tập trung; cửa chính có khóa điện tử</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE & PAYMENT -->
+<section class="sec alt" id="gia">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Giá và thanh toán</div>
+      <h2>Bảng giá theo loại căn và các phương thức thanh toán</h2>
+      <p class="lead">Tổng giá đã gồm VAT, chưa gồm phí bảo trì 2%, theo bảng giá áp dụng từ 07/11/2026. Giá từng căn tra theo mã căn và có thể điều chỉnh theo đợt mở bán.</p>
+      <div class="hero-cta" style="margin-top:6px"><a class="btn btn-brass" href="/baogia-bpth/phieu">Tra đúng giá căn theo mã căn</a></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Loại căn</th><th>Diện tích</th><th class="r">PTTT 1N<br><small>thanh toán nhanh · CK 12,5%</small></th><th class="r">PTTT 01<br><small>chiết khấu 8,5%</small></th><th class="r">PTTT 02 · 03<br><small>giá gốc</small></th><th class="r">PTTT 04 · 05<br><small>chiết khấu 2,45%</small></th></tr></thead>
+        <tbody>
+          <tr><td>Studio</td><td class="num">37,6–40,5 m²</td><td class="r">1,99–2,54 tỷ</td><td class="r">2,08–2,66 tỷ</td><td class="r">2,27–2,91 tỷ</td><td class="r">2,21–2,84 tỷ</td></tr>
+          <tr><td>1PN · 1WC</td><td class="num">42,95 m²</td><td class="r">2,17–2,70 tỷ</td><td class="r">2,27–2,82 tỷ</td><td class="r">2,48–3,08 tỷ</td><td class="r">2,42–3,01 tỷ</td></tr>
+          <tr><td>2PN · 1WC</td><td class="num">50,5–53,4 m²</td><td class="r">2,78–3,42 tỷ</td><td class="r">2,91–3,57 tỷ</td><td class="r">3,18–3,90 tỷ</td><td class="r">3,10–3,81 tỷ</td></tr>
+          <tr><td>2PN · 2WC</td><td class="num">53,5–73,2 m²</td><td class="r">2,95–4,74 tỷ</td><td class="r">3,09–4,96 tỷ</td><td class="r">3,37–5,42 tỷ</td><td class="r">3,29–5,29 tỷ</td></tr>
+          <tr><td>3PN · 2WC</td><td class="num">87,1–88,5 m²</td><td class="r">5,07–5,87 tỷ</td><td class="r">5,30–6,13 tỷ</td><td class="r">5,79–6,70 tỷ</td><td class="r">5,65–6,54 tỷ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">Chiết khấu tính trên giá PTTT 02 chưa VAT, chưa phí bảo trì; áp dụng đến khi có thông báo mới. Các PTTT không cộng dồn. PTTT 02–05 chỉ áp dụng khách cá nhân. Bảng giá hiện gồm 996 căn đang mở trong tổng 1.620 căn giai đoạn 1; khoảng giá có thể thay đổi khi bổ sung căn. Giá từng căn theo báo giá mã căn. Bảng giá chưa trừ chiết khấu thêm 4% của <a href="#chinh-sach">chính sách mới</a> (khi không chọn cam kết thuê lại).</p>
+
+    <div class="fastpay">
+      <div>
+        <div class="eyebrow">Thông báo 11/TB-ĐTTH ngày 05/11/2026</div>
+        <h3>Thanh toán nhanh PTTT 1N · chiết khấu 12,5%</h3>
+        <p>Phương án thanh toán nhanh của PTTT 01: gộp đợt 3 đến đợt 10 thành <b>50% giá trị căn hộ (đã gồm VAT)</b>, trả trong <b>20 ngày kể từ ngày ký HĐMB</b>. Khách được chiết khấu thêm 4%, lũy tiến <b>12,5%</b> trên giá PTTT 02 chưa VAT và phí bảo trì.</p>
+      </div>
+      <ul>
+        <li><b>5%</b> khi ký Thỏa thuận đăng ký</li>
+        <li><b>15%</b> khi ký HĐMB, lũy tiến 20%</li>
+        <li><b>50%</b> trong 20 ngày sau HĐMB, lũy tiến 70%</li>
+        <li><b>25%</b> khi bàn giao + phí bảo trì 2%</li>
+        <li><b>5%</b> khi nhận Giấy chứng nhận</li>
+        <li class="cap">Chỉ áp dụng cho <b>200 căn hộ đầu tiên</b> chọn phương án này. Hỏi Thu Hường để xác nhận còn áp dụng khi chọn căn.</li>
+      </ul>
+    </div>
+
+    <h3 style="margin-top:40px;font-family:var(--display);font-size:1.5rem">Máy tính dòng tiền</h3>
+    <p class="note" style="margin-top:6px">Nhập giá căn theo báo giá PTTT 02, chọn phương thức để xem từng đợt tiền và phần ngân hàng giải ngân.</p>
+    <div class="tabs" role="tablist" aria-label="Phương thức thanh toán" id="tabs">
+      <button class="tab" role="tab" data-p="1N" aria-selected="true">PTTT 1N<small>Thanh toán nhanh · CK 12,5%</small></button>
+      <button class="tab" role="tab" data-p="01" aria-selected="false">PTTT 01<small>Tự thanh toán · CK 8,5%</small></button>
+      <button class="tab" role="tab" data-p="02" aria-selected="false">PTTT 02<small>Vay 1 lần · hỗ trợ lãi</small></button>
+      <button class="tab" role="tab" data-p="03" aria-selected="false">PTTT 03<small>Vay 1 lần · trần lãi 6,9%</small></button>
+      <button class="tab" role="tab" data-p="04" aria-selected="false">PTTT 04<small>Vay 3 lần · trần 6,9% · CK 2,45%</small></button>
+      <button class="tab" role="tab" data-p="05" aria-selected="false">PTTT 05<small>Vay 3 lần · hỗ trợ lãi · CK 2,45%</small></button>
+    </div>
+    <div class="calc">
+      <div class="calc-in">
+        <div class="field">
+          <label for="price">Giá căn theo PTTT 02 (đã gồm VAT)</label>
+          <div class="input-unit"><input id="price" type="text" inputmode="decimal" value="3,37" autocomplete="off"><span>tỷ</span></div>
+        </div>
+        <div class="quick" aria-label="Giá gợi ý">
+          <button type="button" data-v="2.27">Studio 2,27</button>
+          <button type="button" data-v="2.48">1PN 2,48</button>
+          <button type="button" data-v="3.18">2PN-1WC 3,18</button>
+          <button type="button" data-v="3.37">2PN-2WC 3,37</button>
+          <button type="button" data-v="5.79">3PN 5,79</button>
+        </div>
+        <p class="note" style="margin-top:12px">Gợi ý là giá thấp nhất của từng loại căn theo PTTT 02, bảng giá áp dụng từ 07/11/2026. Muốn tính đúng căn mình quan tâm: <a href="/baogia-bpth/phieu">tra theo mã căn</a> để xem giá, từng đợt tiền và kế hoạch vay chi tiết.</p>
+        <div class="policy" id="policy" style="margin-top:16px"></div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="sum" id="sum"></div>
+        <div class="table-wrap">
+          <table style="min-width:520px">
+            <thead><tr><th>Đợt</th><th>Thời điểm</th><th class="r">Tỷ lệ</th><th class="r">Số tiền</th><th>Nguồn</th></tr></thead>
+            <tbody id="sched"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:32px">So sánh các phương thức với cùng một căn</h3>
+    <div class="table-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Phương thức</th><th class="r">Giá sau chiết khấu</th><th class="r">Chênh so với PTTT 02</th><th class="r">Tự có trước bàn giao</th><th class="r">Ngân hàng giải ngân</th><th>Lãi vay trước bàn giao</th></tr></thead>
+        <tbody id="compare"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">Tổng giá khớp bảng giá (VAT 10% tạm tính). Số tiền từng đợt làm tròn và chia VAT theo tỷ lệ; trên báo giá, VAT của đợt 1 đóng cùng đợt 2 và đợt nhận sổ không có VAT, nên từng đợt chênh nhẹ. Đợt 1 (5%) đã gồm 30 triệu quyền chọn. Phí bảo trì 2% giá chưa VAT đóng thêm ở đợt bàn giao và không nằm trong khoản vay. Sau thời gian ưu đãi, lãi theo ngân hàng tại thời điểm đó.</p>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="sec" id="phap-ly">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Pháp lý</div>
+      <h2>Đã có gì, đang chờ gì</h2>
+      <p class="lead">Mỗi văn bản có phạm vi riêng. Đọc đúng phạm vi để biết tiền mình đóng ở mốc nào gắn với văn bản nào.</p>
+    </div>
+    <div class="legal-grid">
+      <div class="status">
+        <div class="status-row"><span class="pill ok">Đã có</span><p>Quy hoạch 1/500, chủ trương đầu tư, trúng đấu giá và giao đất, 13 Giấy chứng nhận quyền sử dụng đất, Giấy chứng nhận đăng ký đầu tư, thẩm định Báo cáo nghiên cứu khả thi, thẩm duyệt PCCC.</p></div>
+        <div class="status-row"><span class="pill ok">Bảo lãnh</span><p>MB Bank chi nhánh TP.HCM có văn bản cam kết phát hành thư bảo lãnh cho bên mua trên toàn dự án, với điều kiện Chủ đầu tư đáp ứng đủ điều kiện tín dụng.</p></div>
+        <div class="status-row"><span class="pill wait">Đang chờ</span><p>Văn bản xác nhận nhà ở hình thành trong tương lai đủ điều kiện bán. Hiện khách ký Thỏa thuận đăng ký; Hợp đồng mua bán ký khi xong móng và có văn bản này.</p></div>
+        <div class="status-row"><span class="pill ok">Sở hữu</span><p>Có cấp sổ hồng. Quyền sử dụng đất và sở hữu nhà theo quy định pháp luật hiện hành. Không bán cho người nước ngoài.</p></div>
+      </div>
+      <ol class="timeline">
+        <li><time>27/10/2025</time><p>QĐ 803/QĐ-UBND của UBND P. Tam Hiệp<small>Phê duyệt quy hoạch chi tiết 1/500</small></p></li>
+        <li><time>17/12/2025</time><p>QĐ 3154/QĐ-UBND của UBND tỉnh Đồng Nai<small>Chấp thuận chủ trương đầu tư, vốn khoảng 4.390 tỷ đồng</small></p></li>
+        <li><time>26/12/2025</time><p>QĐ 3314/QĐ-UBND<small>Công nhận kết quả trúng đấu giá quyền sử dụng đất</small></p></li>
+        <li><time>02/03/2026</time><p>QĐ 782/QĐ-UBND<small>Giao đất, cho thuê đất qua đấu giá</small></p></li>
+        <li><time>20/04/2026</time><p>13 Giấy chứng nhận quyền sử dụng đất<small>Đứng tên Chủ đầu tư</small></p></li>
+        <li><time>14/05/2026</time><p>Giấy chứng nhận đăng ký đầu tư số 4151178827<small>Cấp lần đầu</small></p></li>
+        <li><time>26/05/2026</time><p>Văn bản 1155/SXD-QLHĐ&amp;VLXD của Sở Xây dựng<small>Thông báo kết quả thẩm định Báo cáo nghiên cứu khả thi; công trình thuộc diện miễn giấy phép xây dựng sau khi Chủ đầu tư tự thẩm định, phê duyệt thiết kế triển khai</small></p></li>
+        <li><time>01/08/2026</time><p>Thẩm duyệt phòng cháy chữa cháy<small>Theo tài liệu dự án; số văn bản sẽ cập nhật</small></p></li>
+        <li class="next"><time>Tiếp theo</time><p>Xong móng, văn bản đủ điều kiện bán, ký HĐMB<small>Theo thông báo của Chủ đầu tư</small></p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec alt" id="quy-trinh">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Quy trình giao dịch</div>
+      <h2>Ba mốc tiền, ba loại văn bản</h2>
+      <p class="lead">Mỗi mốc gắn với một văn bản riêng. Điều kiện hoàn trả ghi trong văn bản ký; Thu Hường gửi văn bản để anh chị đọc trước khi chuyển tiền.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><h3>Thỏa thuận quyền chọn</h3><p><b>30 triệu/căn</b> với đơn vị phân phối. Số tiền này được kết chuyển vào đợt 1.</p></div>
+      <div class="step"><div class="step-n">02</div><h3>Ký Thỏa thuận đăng ký</h3><p>Hoàn tất <b>đợt 1 = 5% giá chưa VAT</b>, đã gồm 30 triệu quyền chọn.</p></div>
+      <div class="step"><div class="step-n">03</div><h3>Ký Hợp đồng mua bán</h3><p>Theo thông báo của Chủ đầu tư, <b>khi xong móng và có văn bản đủ điều kiện bán</b>. Các đợt tiếp theo tính từ HĐMB.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Chỉ chuyển khoản vào tài khoản công ty ghi trong văn bản, không chuyển vào tài khoản cá nhân.</p>
+
+    <h3 style="margin-top:36px">Chi phí sau khi nhận nhà</h3>
+    <div class="fees">
+      <div class="fee"><b>Phí quản lý</b><p>11.000 đ/m²/tháng, chưa VAT. Giai đoạn đầu do Chủ đầu tư quản lý, CP Dịch vụ Bcons vận hành.</p></div>
+      <div class="fee"><b>Gửi xe/tháng, chưa VAT</b><p>Xe máy 120.000 đ (2 xe đầu), 135.000 đ từ xe thứ 3. Ô tô 1.000.000 đ xe đầu, 1.200.000 đ từ xe thứ 2. Xe điện 90.000 đ.</p></div>
+      <div class="fee"><b>Một lần</b><p>Phí bảo trì 2% giá trị HĐMB chưa VAT, đóng ở đợt bàn giao. Lệ phí trước bạ, phí cấp sổ theo quy định khi cấp sổ.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="hoi-dap">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Hỏi đáp</div>
+      <h2>Những câu khách hỏi nhiều nhất</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Tiền tôi đóng bây giờ là tiền gì?</summary><p>30 triệu là phí quyền chọn với đơn vị phân phối, được kết chuyển vào đợt 1. Đợt 1 bằng 5% giá chưa VAT, đóng khi ký Thỏa thuận đăng ký. Điều kiện hoàn trả theo văn bản ký; anh chị nên đọc văn bản trước khi chuyển tiền.</p></details>
+      <details><summary>Pháp lý dự án tới đâu rồi?</summary><p>Đã có quy hoạch 1/500, chủ trương đầu tư, giao đất, 13 sổ đất đứng tên Chủ đầu tư, Giấy chứng nhận đăng ký đầu tư, thẩm định Báo cáo nghiên cứu khả thi. Chưa có văn bản xác nhận đủ điều kiện bán; HĐMB ký khi có văn bản này.</p></details>
+      <details><summary>Bao giờ nhận nhà?</summary><p>Dự kiến Quý II/2029. Mốc ràng buộc là mốc ghi trong Hợp đồng mua bán.</p></details>
+      <details><summary>"Hỗ trợ 100% lãi" có phải là miễn lãi luôn?</summary><p>Không. Hỗ trợ lãi và ân hạn gốc chỉ áp dụng với PTTT 02 và 05, trên khoản vay 50%, đến khi Chủ đầu tư gửi thông báo thanh toán nhận bàn giao, tối đa 24 tháng.</p></details>
+      <details><summary>Thanh toán nhanh chiết khấu 12,5% là gì?</summary><p>Theo Thông báo 11/TB-ĐTTH ngày 05/11/2026, khách chọn PTTT 01 có thể gộp đợt 3 đến đợt 10 thành 50% giá trị căn hộ (đã gồm VAT), trả trong 20 ngày kể từ ngày ký HĐMB. Khi đó chiết khấu thêm 4%, lũy tiến 12,5% trên giá PTTT 02 chưa VAT và phí bảo trì. Chỉ áp dụng cho 200 căn hộ đầu tiên chọn phương án này.</p></details>
+      <details><summary>Hết ưu đãi thì lãi bao nhiêu?</summary><p>Theo lãi suất ngân hàng tại thời điểm đó, thả nổi. Không ai cam kết được con số cụ thể. Với PTTT 03 và 04, Chủ đầu tư cam kết trần 6,9%/năm trong thời gian áp dụng của chính sách.</p></details>
+      <details><summary>Vay thêm cho đợt 25% bàn giao được không?</summary><p>Được nếu ngân hàng duyệt, nhưng phần vay thêm nằm ngoài chính sách hỗ trợ của Chủ đầu tư; lãi theo ngân hàng.</p></details>
+      <details><summary>Cam kết thuê lại 24 tháng là gì?</summary><p>Theo Thông báo 12/TB-ĐTTH ngày 12/11/2026, khi ký Thỏa thuận đăng ký anh chị có thể chọn để Chủ đầu tư thuê lại căn trong 24 tháng kể từ ngày phát hành Thông báo bàn giao: Studio và 1PN 12 triệu/tháng, 2PN 14 triệu/tháng, 3PN 15 triệu/tháng. Giá thuê đã gồm thuế, phí; Chủ đầu tư trả hằng tháng, không khấu trừ tại nguồn, khách tự kê khai nộp thuế (nếu có). Điều kiện là thanh toán đầy đủ, đúng hạn theo HĐMB và nhận bàn giao trong 45 ngày kể từ thông báo bàn giao. Chính sách áp dụng cho 300 căn, với tất cả phương thức thanh toán.</p></details>
+      <details><summary>Tôi đã cọc căn rồi, có được áp dụng không?</summary><p>Được. Khách đã cọc căn cũng được chọn cam kết thuê lại 24 tháng hoặc chiết khấu thêm 4% (chiết khấu 4% áp dụng PTTT 1N, 01, 04, 05), trong phạm vi 300 căn áp dụng. Lựa chọn được xác nhận khi ký Thỏa thuận đăng ký; anh chị nhắn mã căn để Thu Hường kiểm tra và hướng dẫn.</p></details>
+      <details><summary>Nên chọn thuê lại hay chiết khấu 4%?</summary><p>Tùy kế hoạch của gia đình. Chiết khấu 4% giảm thẳng vào giá mua, tính trên giá chưa VAT sau chiết khấu của phương thức thanh toán đã chọn, không áp dụng PTTT 02, 03. Cam kết thuê lại cho khoản tiền thuê cố định trong 24 tháng đầu sau thông báo bàn giao, hợp với người chưa cần dọn vào ở ngay. Chỉ chọn được một, và phải chốt khi ký Thỏa thuận đăng ký. Anh chị có thể <a href="/baogia-bpth/phieu">tra cả hai phương án cho đúng căn mình chọn</a>, hoặc nhắn Thu Hường để được tính cùng.</p></details>
+      <details><summary>Mua để cho thuê có được không?</summary><p>Được cho thuê, sang nhượng, đăng ký thường trú theo quy định. Ngoài mức thuê Chủ đầu tư cam kết trong Thông báo 12/TB-ĐTTH, Thu Hường không cam kết lợi nhuận hay giá thuê thị trường; mình cùng tính kịch bản dòng tiền theo số liệu thật của căn anh chị chọn.</p></details>
+      <details><summary>Giá đợt sau có tăng không?</summary><p>Chưa có văn bản về giá đợt sau. Giá hiện hành theo bảng giá và có thể điều chỉnh theo đợt mở bán.</p></details>
+      <details><summary>Có smart home không? Có nấu gas được không?</summary><p>Không có app căn hộ thông minh tập trung; cửa chính có khóa điện tử thông minh. Không dùng gas trong căn hộ; bàn giao bếp điện từ.</p></details>
+      <details><summary>Hai người không phải vợ chồng đứng tên chung được không?</summary><p>Được, nếu cùng quốc tịch Việt Nam. Dự án không bán cho người nước ngoài.</p></details>
+      <details><summary>2.820 căn có tính shophouse không?</summary><p>Không. 2.820 là căn hộ ở. 113 căn thương mại dịch vụ là sản phẩm riêng, được đăng ký kinh doanh.</p></details>
+      <details><summary>Mua tháp Palm, Lotus được không?</summary><p>Hai tháp này chưa mở bán. Giai đoạn 1 gồm Orchid, Bamboo, Tamarind.</p></details>
+      <details><summary>Metro bao giờ có?</summary><p>Metro số 1 kéo dài là định hướng dài hạn, chưa có mốc vận hành. Ga quy hoạch dự kiến cách dự án khoảng 1,5 km.</p></details>
+      <details><summary>Được sửa lại thiết kế căn không?</summary><p>Chỉ sau khi hoàn công và có sổ, ở tường không chịu lực, không ảnh hưởng hệ thống kỹ thuật, và phải được Ban quản lý hoặc Ban quản trị duyệt trước. Không thông 2 căn.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec alt" id="lien-he">
+  <div class="wrap ct-grid">
+    <aside class="person">
+      <div class="eyebrow" style="color:#d9b871">Người tư vấn</div>
+      <h3 style="margin-top:8px">Thu Hường</h3>
+      <p class="role">Chuyên viên tư vấn căn hộ · Sàn Trung Tâm | Bcons Homes</p>
+      <a class="phone" href="tel:0783493139">0783 493 139</a>
+      <ol>
+        <li>Hiểu anh chị cần gì trước: để ở, cho thuê, tích lũy hay mua cho cha mẹ, con cái.</li>
+        <li>Mọi con số có nguồn: bảng giá, báo giá theo mã căn, văn bản của Chủ đầu tư.</li>
+        <li>Tính dòng tiền đúng phương thức anh chị chọn, gồm cả phí bảo trì và giai đoạn sau ưu đãi lãi.</li>
+        <li>Không hứa tăng giá, lợi nhuận hay tiến độ ngoài văn bản. Quyết định là của anh chị.</li>
+      </ol>
+      <div class="row">
+        <a class="btn btn-brass" href="https://zalo.me/0783493139" target="_blank" rel="noopener">Nhắn Zalo</a>
+        <a class="btn btn-ghost" href="tel:0783493139">Gọi 0783 493 139</a>
+      </div>
+      <p class="visit">Nhà mẫu: 236 Phan Trung, P. Tam Hiệp, TP. Đồng Nai · 8h30–19h hằng ngày. Đăng ký trước để được đón và hướng dẫn.</p>
+    </aside>
+
+    <form class="form" id="leadForm" novalidate>
+      <div>
+        <div class="eyebrow">Đăng ký</div>
+        <h2 style="font-size:1.7rem;margin-top:6px">Nhận báo giá, đặt lịch xem nhà mẫu</h2>
+      </div>
+      <div class="form-2">
+        <div class="field"><label for="f-name">Họ tên</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-phone">Số điện thoại / Zalo</label><input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="form-2">
+        <div class="field"><label for="f-need">Anh chị cần</label>
+          <select id="f-need" name="need">
+            <option>Nhận báo giá theo mã căn</option>
+            <option>Đặt lịch xem nhà mẫu</option>
+            <option>Tính dòng tiền và phương án vay</option>
+            <option>So sánh cam kết thuê lại và chiết khấu 4% theo căn</option>
+            <option>Tìm hiểu pháp lý</option>
+            <option>Nhận bộ ảnh phối cảnh và danh mục tiện ích</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-type">Loại căn quan tâm</label>
+          <select id="f-type" name="type">
+            <option>Chưa chọn</option>
+            <option>Studio</option>
+            <option>1PN-1WC</option>
+            <option>2PN-1WC</option>
+            <option>2PN-2WC</option>
+            <option>3PN-2WC</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><span class="lbl" id="lbl-goal">Mục đích</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-goal">
+          <label><input type="radio" name="goal" value="Để ở" checked> Để ở</label>
+          <label><input type="radio" name="goal" value="Cho thuê"> Cho thuê</label>
+          <label><input type="radio" name="goal" value="Tích lũy tài sản"> Tích lũy tài sản</label>
+          <label><input type="radio" name="goal" value="Mua cho cha mẹ, con cái"> Cho cha mẹ, con cái</label>
+        </div>
+      </div>
+      <div class="form-2">
+        <div class="field"><label for="f-budget">Ngân sách dự kiến</label>
+          <select id="f-budget" name="budget">
+            <option>Chưa xác định</option>
+            <option>Dưới 2,5 tỷ</option>
+            <option>2,5–3,5 tỷ</option>
+            <option>3,5–5 tỷ</option>
+            <option>Trên 5 tỷ</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-time">Thời gian tiện liên hệ / xem nhà</label><input id="f-time" name="time" placeholder="Ví dụ: sáng thứ Bảy"></div>
+      </div>
+      <div class="field"><label for="f-note">Câu hỏi thêm (không bắt buộc)</label><textarea id="f-note" name="note"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="consent"><input type="checkbox" id="f-consent" required> Tôi đồng ý để Thu Hường dùng thông tin trên để liên hệ tư vấn về dự án Bcons Central Park (<a href="/chinh-sach-quyen-rieng-tu" target="_blank" rel="noopener">chính sách quyền riêng tư</a>).</label>
+      <div class="err" id="formErr" role="alert"></div>
+      <button class="btn btn-primary" type="submit">Tạo tin nhắn gửi Thu Hường</button>
+      <div class="result" id="result" hidden>
+        <p id="resultMsg"><b>Tin nhắn đã sẵn sàng, chưa được gửi.</b> Bấm "Chép và mở Zalo", dán vào khung chat với Thu Hường để gửi. Hoặc gọi trực tiếp 0783 493 139.</p>
+        <pre id="msg"></pre>
+        <div class="row">
+          <a class="btn btn-brass" id="copyZalo" href="https://zalo.me/0783493139" target="_blank" rel="noopener">Chép và mở Zalo</a>
+          <button class="btn btn-ghost" type="button" id="copyOnly">Chỉ chép nội dung</button>
+          <a class="btn btn-ghost" href="tel:0783493139">Gọi 0783 493 139</a>
+        </div>
+        <p class="note" id="copyState"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p><b>Bcons Central Park</b> · 236 Phan Trung, P. Tam Hiệp, TP. Đồng Nai</p>
+        <p style="margin-top:8px">Chủ đầu tư: Công ty CP Phát triển Đô thị Tam Hiệp, công ty con Tập đoàn Bcons.</p>
+        <p style="margin-top:12px">Trang thông tin của chuyên viên tư vấn Thu Hường (Sàn Trung Tâm | Bcons Homes), biên soạn từ tài liệu bán hàng và văn bản của dự án, cập nhật 12/11/2026. Đây không phải website chính thức của Chủ đầu tư. Giá, chính sách và hình ảnh mang tính tham khảo, có thể thay đổi; giá trị ràng buộc theo văn bản của Chủ đầu tư và hợp đồng ký kết.</p>
+      </div>
+      <div>
+        <p><b>Liên hệ tư vấn</b></p>
+        <p style="margin-top:8px">Thu Hường · Chuyên viên tư vấn căn hộ</p>
+        <p>Điện thoại, Zalo: <a href="tel:0783493139">0783 493 139</a></p>
+        <p>Zalo: <a href="https://zalo.me/0783493139" target="_blank" rel="noopener">zalo.me/0783493139</a></p>
+        <p><a href="/chinh-sach-quyen-rieng-tu">Chính sách quyền riêng tư</a></p>
+        <p style="margin-top:8px">Tham quan ảo: <a href="https://bcons-centralpark-360.2fvisual.com/" target="_blank" rel="noopener">bcons-centralpark-360.2fvisual.com</a></p>
+      </div>
+    </div>
+    <p class="copy">© 2026 Thu Hường | 0783 493 139</p>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Liên hệ nhanh">
+  <a href="tel:0783493139"><b>Gọi</b>0783 493 139</a>
+  <a href="https://zalo.me/0783493139" target="_blank" rel="noopener"><b>Zalo</b>Nhắn tin</a>
+  <a class="primary" href="#lien-he" data-need="Nhận báo giá theo mã căn"><b>Nhận báo giá</b>Đặt lịch nhà mẫu</a>
+</nav>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+  <button type="button" class="lb-x" id="lbClose" aria-label="Đóng">×</button>
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="Ảnh sau">›</button>
+</div>
+
+<script>
+/* Khi đưa trang lên tên miền riêng: dán URL Google Apps Script (Web App) vào đây để lưu đăng ký vào Google Sheet.
+   Để trống thì form tạo tin nhắn và chuyển sang Zalo. */
+const LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbws3j1_3qA0fsKx9-fDK7eGTipLh3vzBGoEd1lbfDKdc_vlQq3rRvrpJnBqaj34R9PDrA/exec";
+
+/* ---------- Dữ liệu phương thức thanh toán (bảng giá áp dụng từ 07/11/2026, TB 11/TB-ĐTTH) ---------- */
+const PTTT = {
+  "1N": { name: "PTTT 1N", disc: 0.125,
+    steps: [[5,"Ký Thỏa thuận đăng ký","self"],[15,"Ký HĐMB","self"],[50,"Trong 20 ngày sau HĐMB (gộp đợt 3–10)","self"],[25,"Nhận bàn giao, dự kiến Q.II/2029","self"],[5,"Nhận Giấy chứng nhận","self"]],
+    loan: "Không vay",
+    policy: "Thanh toán nhanh theo Thông báo 11/TB-ĐTTH ngày 05/11/2026: gộp đợt 3–10 thành 50% giá trị căn hộ (đã gồm VAT), trả trong 20 ngày kể từ ngày ký HĐMB. Chiết khấu lũy tiến 12,5% trên giá PTTT 02 chưa VAT và phí bảo trì. Cần 70% vốn tự có trong khoảng 20 ngày sau HĐMB. Chỉ áp dụng cho 200 căn hộ đầu tiên chọn phương án này." },
+  "01": { name: "PTTT 01", disc: 0.085,
+    steps: [[5,"Ký Thỏa thuận đăng ký","self"],[15,"Ký HĐMB","self"],[5,"Tháng 2 sau HĐMB","self"],[5,"Tháng 4 sau HĐMB","self"],[5,"Tháng 6 sau HĐMB","self"],[10,"Tháng 8 sau HĐMB","self"],[5,"Tháng 10 sau HĐMB","self"],[5,"Tháng 12 sau HĐMB","self"],[5,"Tháng 14 sau HĐMB","self"],[10,"Tháng 18 sau HĐMB","self"],[25,"Nhận bàn giao, dự kiến Q.II/2029","self"],[5,"Nhận Giấy chứng nhận","self"]],
+    loan: "Không vay",
+    policy: "Theo Thông báo 11/TB-ĐTTH ngày 05/11/2026 (thay thông báo 05/TB-BPTH ngày 04/09/2026). Chiết khấu 8,5% trên giá PTTT 02 chưa VAT. Đợt 1 là 5% chưa VAT; VAT của đợt 1 đóng cùng đợt 2 (lũy tiến 20% gồm VAT). Đến đợt bàn giao đóng đủ 95% giá trị, 100% VAT và phí bảo trì. Cần khoảng 70% vốn tự có trong khoảng 18 tháng sau HĐMB." },
+  "02": { name: "PTTT 02", disc: 0,
+    steps: [[5,"Ký Thỏa thuận đăng ký","self"],[15,"Ký HĐMB","self"],[50,"15 ngày sau HĐMB","bank"],[25,"Nhận bàn giao, dự kiến Q.II/2029","self"],[5,"Nhận Giấy chứng nhận","self"]],
+    loan: "CĐT hỗ trợ lãi và ân hạn gốc, tối đa 24 tháng",
+    policy: "Ngân hàng giải ngân 50% giá có VAT. Chủ đầu tư hỗ trợ lãi và ân hạn nợ gốc từ ngày giải ngân đến khi gửi thông báo thanh toán nhận bàn giao, không quá 24 tháng. Sau đó lãi theo ngân hàng, thả nổi." },
+  "03": { name: "PTTT 03", disc: 0,
+    steps: [[5,"Ký Thỏa thuận đăng ký","self"],[5,"Ký HĐMB","self"],[50,"7 ngày sau HĐMB","bank"],[5,"Tháng 2 sau HĐMB","self"],[5,"Tháng 4 sau HĐMB","self"],[25,"Nhận bàn giao, dự kiến Q.II/2029","self"],[5,"Nhận Giấy chứng nhận","self"]],
+    loan: "Khách trả lãi, CĐT cam kết trần 6,9%/năm",
+    policy: "Khách trả lãi từ khi giải ngân. Chủ đầu tư cam kết lãi không quá 6,9%/năm, tối đa 48 tháng nhưng không quá 24 tháng kể từ khi gửi thông báo thanh toán bàn giao; lãi thực tế vượt 6,9% thì Chủ đầu tư trả phần chênh lệch." },
+  "04": { name: "PTTT 04", disc: 0.0245,
+    steps: [[5,"Ký Thỏa thuận đăng ký","self"],[5,"Ký HĐMB","self"],[10,"Giải ngân lần 1, 7 ngày sau HĐMB","bank"],[5,"Tháng 5 sau HĐMB","self"],[20,"Giải ngân lần 2, 7 ngày sau đó","bank"],[5,"Tháng 10 sau HĐMB","self"],[20,"Giải ngân lần 3, 7 ngày sau đó","bank"],[25,"Nhận bàn giao, dự kiến Q.II/2029","self"],[5,"Nhận Giấy chứng nhận","self"]],
+    loan: "Khách trả lãi, CĐT cam kết trần 6,9%/năm",
+    policy: "Chiết khấu 2,45%. Vay 3 lần, giải ngân theo tiến độ nên dư nợ tăng dần. Cam kết trần lãi 6,9%/năm như PTTT 03." },
+  "05": { name: "PTTT 05", disc: 0.0245,
+    steps: [[5,"Ký Thỏa thuận đăng ký","self"],[5,"Ký HĐMB","self"],[10,"Giải ngân lần 1, 7 ngày sau HĐMB","bank"],[5,"Tháng 5 sau HĐMB","self"],[20,"Giải ngân lần 2, 7 ngày sau đó","bank"],[5,"Tháng 10 sau HĐMB","self"],[20,"Giải ngân lần 3, 7 ngày sau đó","bank"],[25,"Nhận bàn giao, dự kiến Q.II/2029","self"],[5,"Nhận Giấy chứng nhận","self"]],
+    loan: "CĐT hỗ trợ lãi và ân hạn gốc, tối đa 24 tháng",
+    policy: "Chiết khấu 2,45%. Chủ đầu tư hỗ trợ lãi và ân hạn gốc cho từng lần giải ngân đến khi gửi thông báo thanh toán nhận bàn giao, không quá 24 tháng. Hết hỗ trợ là lãi thả nổi theo ngân hàng, không có trần 6,9%." }
+};
+
+/* Hàm tính thuần: giá PTTT 02 (VND, đã gồm VAT) -> dòng tiền theo phương thức */
+function computePlan(base, code){
+  const p = PTTT[code];
+  const total = base * (1 - p.disc);
+  const rows = p.steps.map(([pct,when,src],i)=>({n:i+1,pct,when,src,amount:total*pct/100}));
+  const n = rows.length;
+  const beforeHandover = rows.slice(0, n-2);
+  const selfBefore = beforeHandover.filter(r=>r.src==="self").reduce((s,r)=>s+r.amount,0);
+  const selfBeforePct = beforeHandover.filter(r=>r.src==="self").reduce((s,r)=>s+r.pct,0);
+  const bank = rows.filter(r=>r.src==="bank").reduce((s,r)=>s+r.amount,0);
+  const bankPct = rows.filter(r=>r.src==="bank").reduce((s,r)=>s+r.pct,0);
+  return { total, saving: base-total, rows, selfBefore, selfBeforePct, bank, bankPct,
+           handover: rows[n-2].amount, cert: rows[n-1].amount, sumPct: rows.reduce((s,r)=>s+r.pct,0) };
+}
+
+function fmt(v){
+  if (Math.abs(v) >= 1e9) return (v/1e9).toLocaleString("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2}) + " tỷ";
+  if (Math.abs(v) < 1e5) return "0";
+  return (v/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1}) + " triệu";
+}
+function parseTy(s){
+  const v = parseFloat(String(s).trim().replace(/\s/g,"").replace(",","."));
+  return isFinite(v) ? v : NaN;
+}
+
+if (typeof document !== "undefined") {
+  const $ = s => document.querySelector(s);
+  let current = "1N";
+
+  function render(){
+    const ty = parseTy($("#price").value);
+    if (!(ty >= 1 && ty <= 30)) {
+      $("#sum").innerHTML = '<div style="grid-column:1/-1"><span>Nhập giá căn từ 1 đến 30 tỷ, ví dụ 3,37</span></div>';
+      $("#sched").innerHTML = ""; $("#compare").innerHTML = ""; return;
+    }
+    const base = ty*1e9;
+    const r = computePlan(base, current);
+    const p = PTTT[current];
+    $("#policy").textContent = p.policy;
+    $("#sum").innerHTML =
+      `<div class="hl"><span>Giá ${p.name} (đã gồm VAT)</span><b>${fmt(r.total)}</b><small>${r.saving>0?"Ít hơn PTTT 02: "+fmt(r.saving):"Giá gốc"}</small></div>`+
+      `<div><span>Tự có trước bàn giao</span><b>${fmt(r.selfBefore)}</b><small>${r.selfBeforePct}% giá căn</small></div>`+
+      `<div><span>Ngân hàng giải ngân</span><b>${r.bank?fmt(r.bank):"Không vay"}</b><small>${r.bank? r.bankPct+"% giá có VAT":"Tự thanh toán toàn bộ"}</small></div>`+
+      `<div><span>Đợt bàn giao + nhận sổ</span><b>${fmt(r.handover+r.cert)}</b><small>25% + 5%, cộng phí bảo trì 2%</small></div>`;
+    $("#sched").innerHTML = r.rows.map(x=>`<tr><td>${x.n}</td><td>${x.when}</td><td class="r">${x.pct}%</td><td class="r">${fmt(x.amount)}</td><td class="${x.src==="bank"?"src-bank":"src-self"}">${x.src==="bank"?"Ngân hàng":"Tự có"}</td></tr>`).join("");
+    $("#compare").innerHTML = Object.keys(PTTT).map(k=>{
+      const c = computePlan(base,k);
+      const on = k===current ? ' style="background:var(--river-soft)"' : "";
+      return `<tr${on}><td><b>${PTTT[k].name}</b></td><td class="r">${fmt(c.total)}</td><td class="r">${c.saving>0?"−"+fmt(c.saving):"0"}</td><td class="r">${fmt(c.selfBefore)} · ${c.selfBeforePct}%</td><td class="r">${c.bank?fmt(c.bank)+" · "+c.bankPct+"%":"Không vay"}</td><td>${PTTT[k].loan}</td></tr>`;
+    }).join("");
+  }
+
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+    current = b.dataset.p;
+    document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", String(t===b)));
+    render();
+  }));
+  $("#price").addEventListener("input", render);
+  document.querySelectorAll(".quick button").forEach(b=>b.addEventListener("click",()=>{
+    $("#price").value = b.dataset.v.replace(".",","); render();
+  }));
+  document.querySelectorAll("[data-calc]").forEach(b=>b.addEventListener("click",()=>{
+    $("#price").value = b.dataset.calc.replace(".",","); render();
+    document.getElementById("gia").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }));
+  render();
+
+  /* Menu mobile */
+  const menuBtn = $("#menuBtn"), nav = $("#nav");
+  menuBtn.addEventListener("click",()=>{
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");}));
+
+  /* Nút CTA chọn sẵn nhu cầu */
+  document.querySelectorAll("[data-need]").forEach(a=>a.addEventListener("click",()=>{
+    const sel = $("#f-need");
+    [...sel.options].forEach(o=>{ if(o.text===a.dataset.need) sel.value=o.value; });
+  }));
+
+  /* Form đăng ký */
+  let lastMsg = "";
+  async function copyMsg(){
+    try { await navigator.clipboard.writeText(lastMsg); $("#copyState").textContent = "Đã chép nội dung. Mở Zalo và dán vào khung chat để gửi."; return true; }
+    catch(e){ $("#copyState").textContent = "Trình duyệt không cho chép tự động. Bôi đen nội dung trong khung trên để chép."; return false; }
+  }
+  $("#leadForm").addEventListener("submit", async e=>{
+    e.preventDefault();
+    const f = e.target, err = $("#formErr");
+    const name = f.name.value.trim();
+    const phone = f.phone.value.replace(/[\s.\-]/g,"");
+    if (!name){ err.textContent = "Anh chị nhập họ tên giúp nhé."; f.name.focus(); return; }
+    if (!/^(0|\+84)\d{9}$/.test(phone)){ err.textContent = "Số điện thoại cần 10 số, bắt đầu bằng 0. Ví dụ 0783493139."; f.phone.focus(); return; }
+    if (!$("#f-consent").checked){ err.textContent = "Anh chị đánh dấu đồng ý để Thu Hường liên hệ."; return; }
+    err.textContent = "";
+    const data = { name, phone, need:f.need.value, type:f.type.value, goal:f.goal.value, budget:f.budget.value, time:f.time.value.trim(), note:f.note.value.trim(), website:f.website.value, source:location.host + location.pathname + " · TV Thu Hường" };
+    lastMsg = [
+      `Chào chị Thu Hường, tôi là ${data.name}, SĐT ${data.phone}.`,
+      `Nhu cầu: ${data.need}`,
+      `Loại căn: ${data.type}`,
+      `Mục đích: ${data.goal}`,
+      `Ngân sách: ${data.budget}`,
+      data.time ? `Thời gian tiện: ${data.time}` : "",
+      data.note ? `Câu hỏi: ${data.note}` : "",
+      "Gửi từ trang thông tin Bcons Central Park"
+    ].filter(Boolean).join("\n");
+    $("#msg").textContent = lastMsg;
+    $("#result").hidden = false;
+    if (LEAD_ENDPOINT){
+      try {
+        await fetch(LEAD_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+        $("#resultMsg").innerHTML = "<b>Đã gửi thông tin đến Thu Hường.</b> Anh chị sẽ được liên hệ trong giờ làm việc. Có thể nhắn Zalo thêm nếu cần gấp.";
+      } catch(_){}
+    }
+    $("#result").scrollIntoView({block:"nearest"});
+  });
+  $("#copyZalo").addEventListener("click", ()=>{ copyMsg(); });
+  $("#copyOnly").addEventListener("click", copyMsg);
+
+  /* Ảnh đầu trang: tự chuyển mỗi 6,5 giây; chạm vạch hoặc vuốt ngang để chuyển tay, sau đó vẫn tự chạy tiếp */
+  const hm = document.querySelector(".hero-media");
+  const slides = [...hm.querySelectorAll("img")];
+  const dots = [...hm.querySelectorAll(".hero-dots button")];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, timer = null;
+  function ready(n){ const im = slides[n]; return im.getAttribute("src") && im.complete && im.naturalWidth; }
+  function show(n){
+    if (n === cur || !ready(n)) return;
+    const im = slides[n];
+    slides[cur].classList.remove("on"); dots[cur].classList.remove("on");
+    cur = n; im.classList.add("on"); dots[cur].classList.add("on");
+  }
+  function step(d){ show((cur + d + slides.length) % slides.length); }
+  function restart(){ clearInterval(timer); if (!calm) timer = setInterval(()=>step(1), 6500); }
+  window.addEventListener("load", ()=>{
+    slides.slice(1).forEach(im=>{ im.srcset = im.dataset.srcset; im.src = im.dataset.src; });
+    restart();
+  });
+  dots.forEach((d,n)=>d.addEventListener("click",()=>{ show(n); restart(); }));
+  let hx = null, hy = 0;
+  hm.addEventListener("touchstart", e=>{ hx = e.touches[0].clientX; hy = e.touches[0].clientY; }, {passive:true});
+  hm.addEventListener("touchend", e=>{
+    if (hx === null) return;
+    const dx = e.changedTouches[0].clientX - hx, dy = e.changedTouches[0].clientY - hy; hx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { step(dx < 0 ? 1 : -1); restart(); }
+  }, {passive:true});
+
+  /* Xem ảnh lớn */
+  const LB = [["plan-site", "Mặt bằng tổng thể, 3 tháp đang bán", "Mặt bằng minh họa"], ["map", "Bản đồ vị trí và kết nối", "Bản đồ minh họa"], ["plan-60", "Mặt bằng 60 tiện ích nội khu", "Mặt bằng minh họa"], ["plan-orchid", "Orchid · mặt bằng điển hình tầng 3", "Mặt bằng"], ["plan-bamboo", "Bamboo · mặt bằng điển hình tầng 3", "Mặt bằng"], ["plan-tamarind", "Tamarind · mặt bằng điển hình tầng 3", "Mặt bằng"], ["st01", "Toàn cảnh dự án nhìn từ góc phố"], ["st02", "Toàn cảnh về đêm giữa khu dân cư Tam Hiệp"], ["st03", "Cụm tháp nhìn từ trên cao"], ["st04", "Hồ bơi và vườn nội khu nhìn từ trên cao"], ["st06", "Dòng hồ bơi chạy giữa các tháp"], ["st07", "Hồ bơi nội khu"], ["st09", "Bể sục cạnh lối dạo"], ["st10", "Lối dạo dưới tán cây"], ["st14", "Hồ cảnh quan và lối đá bước"], ["st15", "Khu thiền định giữa mặt nước"], ["st16", "Từ ban công nhìn xuống nội khu"], ["st18", "Quán cà phê khối đế nhìn ra vườn"], ["st22", "Sân bóng rổ ngoài trời"], ["st24", "Khu tập ngoài trời và đường chạy"], ["st25", "Khu vui chơi trẻ em"], ["st29", "Vườn, sân chơi và sân bóng rổ nhìn từ trên"], ["st32", "Quảng trường nhạc nước"], ["st33", "Phố đi bộ khối đế"], ["st37", "Góc phố thương mại khối đế"], ["st12", "Phố mua sắm chân đế"]];
+  const lb = $("#lb"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+  let li = 0, lastFocus = null;
+  function lbShow(n){
+    li = (n + LB.length) % LB.length;
+    lbImg.src = "/BPTH/img/" + LB[li][0] + "-l.webp"; lbImg.alt = LB[li][1];
+    lbCap.textContent = LB[li][1] + " · " + (LB[li][2] || "Phối cảnh minh họa") + " · " + (li+1) + "/" + LB.length;
+  }
+  function lbOpen(code){
+    lastFocus = document.activeElement;
+    const n = LB.findIndex(x=>x[0]===code); lbShow(n<0?0:n);
+    lb.hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
+  }
+  function lbClose(){ lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+  /* Mặt bằng tầng theo tháp */
+  document.querySelectorAll(".ptab").forEach(t=>t.addEventListener("click",()=>{
+    document.querySelectorAll(".ptab").forEach(x=>x.setAttribute("aria-selected", String(x===t)));
+    const code = t.dataset.plan, img = $("#planImg");
+    img.srcset = "/BPTH/img/" + code + "-m.webp 900w, /BPTH/img/" + code + "-l.webp 1920w";
+    img.src = "/BPTH/img/" + code + "-m.webp";
+    img.alt = "Mặt bằng điển hình tầng 3 tháp " + t.textContent;
+    $("#planBtn").dataset.lb = code;
+  }));
+  document.querySelectorAll("[data-lb]").forEach(b=>b.addEventListener("click",()=>lbOpen(b.dataset.lb)));
+  $("#lbClose").addEventListener("click", lbClose);
+  $("#lbPrev").addEventListener("click", ()=>lbShow(li-1));
+  $("#lbNext").addEventListener("click", ()=>lbShow(li+1));
+  lb.addEventListener("click", e=>{ if (e.target === lb) lbClose(); });
+  document.addEventListener("keydown", e=>{
+    if (lb.hidden) return;
+    if (e.key === "Escape") lbClose();
+    if (e.key === "ArrowLeft") lbShow(li-1);
+    if (e.key === "ArrowRight") lbShow(li+1);
+  });
+  let tx = null;
+  lb.addEventListener("touchstart", e=>{ tx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener("touchend", e=>{ if (tx===null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) lbShow(li + (dx<0?1:-1)); tx = null; });
+}
+
+if (typeof module !== "undefined") module.exports = { computePlan, PTTT, fmt };
+</script>
+</body>
+</html>
