@@ -205,12 +205,17 @@ function loanPlan(q, o){
   const base = self ? (o.selfLoan ? self.map(i=>({ off:Math.round(q.rows[i].month || 0), amt:q.rows[i].pay })) : [])
     : q.rows.filter(r=>r.src === "bank").map(r=>({ off:Math.round(r.month || 0), amt:r.pay }));
   const full = base.reduce((a,x)=>a + x.amt, 0);
-  const want = self && isFinite(o.amt) && o.amt >= 0 ? Math.min(Math.round(o.amt), full) : full;
+  /* o.amtExact: số tiền khách nhập là tổng khoản vay, vay bao nhiêu tính bấy nhiêu. Phần trong khoản 50% giải ngân theo tiến độ,
+     phần vượt tính giải ngân lúc nhận nhà (ngoài chính sách CĐT, lãi r2). Không có amtExact (tìm căn theo tài chính) thì o.amt là mức trần */
+  const ask = self && isFinite(o.amt) && o.amt >= 0 ? Math.round(o.amt) : NaN;
+  const want = isFinite(ask) ? Math.min(ask, full) : full;
+  const over = o.amtExact && isFinite(ask) ? Math.max(0, ask - full) : 0;
   let acc = 0;
   const tr = base.map((x,i)=>{ const a = i === base.length - 1 ? want - acc : Math.round(x.amt * want / full); acc += a; return { off:x.off, amt:a }; }).filter(x=>x.amt > 0);
   /* Vay thêm đợt bàn giao (25% + VAT, không gồm phí bảo trì): ngoài chính sách Chủ đầu tư, lãi theo ngân hàng */
   const iBG = q.rows.length - 2;
-  const ext = o.addBG ? q.rows[iBG].pay - q.rows[iBG].fee : 0;
+  const bgPay = q.rows[iBG].pay - q.rows[iBG].fee;
+  const ext = over > 0 ? over : (o.addBG && !(o.amtExact && isFinite(ask)) ? bgPay : 0);
   if (ext > 0) tr.push({ off:M, amt:ext, ext:true });
   if (!tr.length) return null;
   const L = tr.reduce((a,x)=>a + x.amt, 0), hasBase = want > 0;
@@ -276,7 +281,7 @@ function loanPlan(q, o){
     if (!Y) Y = years_[y - 1] = { y, int:0, prin:0, pay:0, rent:0, n:0, end:0 };
     Y.int += m.interest; Y.prin += m.principal; Y.pay += m.pay; Y.rent += m.rent; Y.n++; Y.end = m.bal - m.principal;
   }
-  return { code, tr, L, full, base:want, short:full - want, ext, M, years, N, r0:r0*100, r1:r1*100, r2:r2*100, n0, capEnd, method:o.method === "deu" ? "deu" : o.method === "bac" ? "bac" : "goc", months, segs, years_,
+  return { code, tr, L, full, base:want, short:full - want, ext, extOver: over > 0, bgPay, M, years, N, r0:r0*100, r1:r1*100, r2:r2*100, n0, capEnd, method:o.method === "deu" ? "deu" : o.method === "bac" ? "bac" : "goc", months, segs, years_,
     totalInt: months.reduce((a,m)=>a + m.interest, 0), totalRent: months.reduce((a,m)=>a + m.rent, 0), over24: (code === "02" || code === "05") && M > 24 };
 }
 
@@ -322,10 +327,11 @@ const METHOD_TXT = { goc:"gốc chia đều, lãi trên dư nợ giảm dần", 
 function loanNotes(p){
   const out = [];
   if (p.code === "01" && p.base) out.push(`Khách tự vay cho các đợt 3–10 của PTTT 01: ngân hàng giải ngân dần theo từng đợt (tháng 2, 4, 6, 8, 10, 12, 14, 18 sau HĐMB), lãi tính trên số đã giải ngân nên dư nợ và tiền lãi tăng dần đến khi đủ ${vnd(p.base)}. Ưu đãi ngân hàng tính từ lần giải ngân đầu.`);
-  const head = p.base ? `Khách vay ${vnd(p.base)}, ít hơn mức tối đa ${vnd(p.full)}.` : "Khách không vay khoản này.";
+  const head = p.base ? `Khách vay ${vnd(p.base)}, ít hơn khoản 50% (${vnd(p.full)}).` : "Khách không vay khoản này.";
   if (p.short > 0.5) out.push(`${head} Phần còn lại ${vnd(p.short)} khách tự đóng ${p.code === "01" ? "vào các đợt 3–10 theo tiến độ" : "trong 20 ngày sau ký HĐMB"}.`);
   if (p.method === "bac") out.push("Trả bậc thang: tiền gốc năm đầu thấp, mỗi năm tăng 20% nên số trả hằng tháng tăng dần theo thu nhập. Chỉ áp dụng khi ngân hàng có gói trả bậc thang; điều kiện theo ngân hàng duyệt.");
-  if (p.ext) out.push(`Vay thêm đợt bàn giao ${vnd(p.ext)} (25% và VAT, không gồm phí bảo trì 2%)${p.base ? " là phần vượt mức vay 50%," : ""} nằm ngoài chính sách Chủ đầu tư. Khách làm việc riêng với ngân hàng về lãi suất và mức vay của phần này; bảng tính tạm dùng ${p.r2.toLocaleString("vi-VN",{maximumFractionDigits:2})}%/năm từ tháng ${p.M + 1}.`);
+  if (p.ext && p.extOver) out.push(`Khách vay ${vnd(p.L)}, nhiều hơn khoản 50% (${vnd(p.full)}). Phần vượt ${vnd(p.ext)} tính giải ngân lúc nhận nhà (tháng ${p.M}), nằm ngoài chính sách Chủ đầu tư${p.ext > p.bgPay + 0.5 ? `, và lớn hơn số tiền đợt nhận nhà (${vnd(p.bgPay)}); ngân hàng duyệt mức vay theo hồ sơ và giá trị căn` : ""}. Bảng tính tạm dùng lãi ${p.r2.toLocaleString("vi-VN",{maximumFractionDigits:2})}%/năm cho phần này từ tháng ${p.M + 1}.`);
+  else if (p.ext) out.push(`Vay thêm đợt bàn giao ${vnd(p.ext)} (25% và VAT, không gồm phí bảo trì 2%)${p.base ? " là phần vượt mức vay 50%," : ""} nằm ngoài chính sách Chủ đầu tư. Khách làm việc riêng với ngân hàng về lãi suất và mức vay của phần này; bảng tính tạm dùng ${p.r2.toLocaleString("vi-VN",{maximumFractionDigits:2})}%/năm từ tháng ${p.M + 1}.`);
   return out.map(t=>`<p class="lp-note">${t}</p>`).join("");
 }
 
