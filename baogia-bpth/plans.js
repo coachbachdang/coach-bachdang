@@ -109,10 +109,11 @@ const SH_PLAN = {"W":1600,"H":649,"u":{"A1-01":{"b":[632.5,143.6,743.3,304.5]},"
 /* Sơ đồ mã căn tầng 1 tháp Orchid (bản marketing của Chủ đầu tư, ghi TT tim tường và LL thông thủy từng căn, khớp bảng giá 21/21 căn).
    sh-a1-doc.webp 518 x 2002, đã xóa các dấu sao vẽ tay. b: khung căn theo tường trên sơ đồ */
 const SH_DOC = {"W":518,"H":2002,"u":{"A1-01":[267,836,472,981],"A1-02":[266,987,472,1135],"A1-03":[266,1141,472,1242],"A1-04":[266,1494,472,1658],"A1-05":[267,1664,472,1813],"A1-06":[267,1819,472,1999],"A1-07":[40,1848,261,1999],"A1-08":[41,1751,261,1842],"A1-09":[40,1572,261,1672],"A1-10":[40,1436,261,1566],"A1-11":[41,1296,241,1431],"A1-12":[43,1157,261,1290],"A1-13":[40,1021,261,1150],"A1-14":[40,886,261,1015],"A1-15":[40,746,261,880],"A1-16":[40,606,226,740],"A1-17":[40,467,226,600],"A1-18":[43,331,226,462],"A1-19":[43,194,211,325],"A1-20":[43,37,261,188],"A1-21":[267,37,472,189]}};
-/* Tháp Orchid trên mặt bằng tổng thể tầng 1: sh-tongthe.webp (1600 x 1130, trong trang), sh-tongthe-x.webp (bản gốc 2483 x 1754, mở khi chạm) */
+/* Tháp Orchid trên mặt bằng tổng thể tầng 1: sh-tongthe.webp (1600 x 1130, trong trang), sh-tongthe-x.jpg (đúng file gốc 2483 x 1754 của CĐT, không nén lại; mở khi chạm) */
 const SH_SITE = { W:2483, H:1754, b:[1650, 545, 1814, 1240],
   /* khung tòa trên sơ đồ mã căn [40,37,473,1999] ứng với [1658,553,1806,1231] trên mặt bằng tổng thể (cùng chiều, đã đối chiếu nhãn A1-17, A1-01, sảnh A2) */
   m:{ d:[40, 37, 473, 1999], s:[1658, 553, 1806, 1231] } };
+const SH_TAG_BIG = { gap:20, w:140 };
 function shSiteBox(J){
   const { d, s } = SH_SITE.m, kx = (s[2] - s[0]) / (d[2] - d[0]), ky = (s[3] - s[1]) / (d[3] - d[1]), [x0, y0, x1, y1] = J.d;
   return [s[0] + (x0 - d[0]) * kx, s[1] + (y0 - d[1]) * ky, s[0] + (x1 - d[0]) * kx, s[1] + (y1 - d[1]) * ky].map(v=>Math.round(v));
@@ -148,14 +149,18 @@ function shSiteSvg(J){
   const S = SH_SITE, [x0, y0, x1, y1] = S.b, vb = [0, 0, S.W, S.H];
   let unit = "";
   if (J) {
-    const [u0, v0, u1, v1] = shSiteBox(J), cy = Math.round((v0 + v1) / 2), cx = Math.round((u0 + u1) / 2), px = x1 + 34;
-    unit = `<rect x="${u0}" y="${v0}" width="${u1-u0}" height="${v1-v0}" fill="#d1462f" fill-opacity=".85" stroke="#fff" stroke-width="4"/>`+
-      `<circle cx="${cx}" cy="${cy}" r="60" fill="none" stroke="#d1462f" stroke-width="8"><animate attributeName="r" values="50;90;50" dur="1.8s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>`+
-      `<path d="M${u1} ${cy}H${px}" stroke="#d1462f" stroke-width="6"/>`+
-      `<rect x="${px}" y="${cy - 39}" width="236" height="78" rx="39" fill="#d1462f" stroke="#fff" stroke-width="4"/><text x="${px + 118}" y="${cy + 15}" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">${J.code}</text>`;
+    /* phóng to là xem đúng cỡ file gốc, nhãn mã căn nhỏ lại cho vừa khung nhìn điện thoại */
+    const [u0, v0, u1, v1] = shSiteBox(J), cy = Math.round((v0 + v1) / 2), cx = Math.round((u0 + u1) / 2), big = !!J.big;
+    const px = x1 + (big ? SH_TAG_BIG.gap : 34), pw = big ? SH_TAG_BIG.w : 236, ph = big ? 46 : 78, fs = big ? 26 : 44, rr = big ? "26;44;26" : "50;90;50";
+    /* trong trang tô đặc cho dễ thấy; phóng to thì tô nhạt để vẫn thấy nhãn căn trên ảnh */
+    unit = (J.big ? `<rect x="${u0}" y="${v0}" width="${u1-u0}" height="${v1-v0}" fill="#d1462f" fill-opacity=".22" stroke="#d1462f" stroke-width="5"/>`
+                  : `<rect x="${u0}" y="${v0}" width="${u1-u0}" height="${v1-v0}" fill="#d1462f" fill-opacity=".85" stroke="#fff" stroke-width="4"/>`)+
+      `<circle cx="${cx}" cy="${cy}" r="40" fill="none" stroke="#d1462f" stroke-width="${big ? 5 : 8}"><animate attributeName="r" values="${rr}" dur="1.8s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>`+
+      `<path d="M${u1} ${cy}H${px}" stroke="#d1462f" stroke-width="${big ? 4 : 6}"/>`+
+      `<rect x="${px}" y="${cy - ph/2}" width="${pw}" height="${ph}" rx="${ph/2}" fill="#d1462f" stroke="#fff" stroke-width="${big ? 3 : 4}"/><text x="${px + pw/2}" y="${cy + fs*.34}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff">${J.code}</text>`;
   }
   return `<svg class="pl-floor" viewBox="${vb.join(" ")}" role="img" aria-label="${J ? `Shophouse ${J.code} trong ` : ""}tháp Orchid trên mặt bằng tổng thể tầng 1">`+
-    `<image href="/baogia-bpth/plan/sh-tongthe${J && J.big ? "-x" : ""}.webp" width="${S.W}" height="${S.H}"/>`+
+    `<image href="/baogia-bpth/plan/${J && J.big ? "sh-tongthe-x.jpg" : "sh-tongthe.webp"}" width="${S.W}" height="${S.H}"/>`+
     planDim(vb, S.b, .42, S.W, S.H)+
     `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="none" stroke="#d1462f" stroke-width="9" rx="10"/>`+
     `<rect x="${x0 - 300}" y="${y0 + 16}" width="282" height="78" rx="39" fill="#d1462f"/><text x="${x0 - 159}" y="${y0 + 68}" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">Tháp Orchid</text>`+
@@ -209,7 +214,8 @@ function planOpen(code){
 }
 function shSiteOpen(code){
   const J = shPlanInfo(code);
-  plShow(`${J ? `Shophouse ${J.code} · ` : ""}mặt bằng tổng thể tầng 1`, shSiteSvg(J ? { ...J, big:true } : null), "pl-ov-site", "", J ? { W:SH_SITE.W, b:shSiteBox(J) } : { W:SH_SITE.W, b:SH_SITE.b });
+  plShow(`${J ? `Shophouse ${J.code} · ` : ""}mặt bằng tổng thể tầng 1`, shSiteSvg(J ? { ...J, big:true } : null), "pl-ov-site", "",
+    { W:SH_SITE.W, b: J ? ((u)=>[SH_SITE.b[0], u[1], SH_SITE.b[2] + SH_TAG_BIG.gap + SH_TAG_BIG.w, u[3]])(shSiteBox(J)) : SH_SITE.b });   /* cả bề ngang tháp và nhãn mã căn nằm trong khung nhìn */
 }
 document.addEventListener("click", e=>{
   const b = e.target.closest("[data-plan-open], [data-site-open], [data-img-open]"); if (!b) return;
@@ -243,7 +249,7 @@ const PLAN_CSS = `
 .pl-ov-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
 .pl-ov-in{width:max(2200px,240vw)}
 .pl-ov-in.pl-ov-v{width:clamp(780px,200vw,1100px)}
-.pl-ov-in.pl-ov-site{width:max(1500px,320vw)}
+.pl-ov-in.pl-ov-site{width:2483px}   /* đúng 1 điểm ảnh của file gốc trên 1 điểm màn hình, như phóng to ảnh trên điện thoại */
 .pl-ov-in.pl-ov-fit{width:100%}
 .pl-ov-in.pl-ov-fit.pl-ov-z{width:max(1400px,260vw)}
 .pl-ov-img{display:block;width:100%;height:auto;cursor:zoom-in}
