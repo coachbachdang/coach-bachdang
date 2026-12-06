@@ -104,42 +104,47 @@ function planBlockHtml(code, opt){
     `<p class="pl-note">Bản vẽ ${I.sheet} của Chủ đầu tư, dùng để minh họa vị trí căn theo số căn; nội thất trên bản vẽ chỉ để tham khảo. Hướng, view và diện tích chính thức theo hồ sơ của Chủ đầu tư và HĐMB.</p></div>`;
 }
 /* Shophouse tầng 1 tháp Orchid (A1-01 đến A1-21), theo bản vẽ 261204_BPTH_ARC_MB-SHOPHOUSE của Chủ đầu tư, trang mặt bằng tầng 1 tháp A.
-   b: khung căn, c: nhãn mã căn trên bản vẽ. Tọa độ quy về khung 1600 x 649.
-   Ảnh ở /baogia-bpth/plan/: sh-a1-m.webp (trong trang), sh-a1-x.webp (phóng to), sh-a1-{số căn}.webp (vùng căn, khung như planUnitSvg). */
-const SH_PLAN = {"W":1600,"H":649,"u":{"A1-01":{"b":[632.5,143.6,743.3,304.5],"c":[723.9,75.0]},"A1-02":{"b":[747.1,143.6,861.0,304.5],"c":[813.9,75.0]},"A1-03":{"b":[864.8,143.6,938.6,304.5],"c":[938.0,75.0]},"A1-04":{"b":[1128.8,143.6,1257.5,304.5],"c":[1233.1,75.0]},"A1-05":{"b":[1261.2,143.6,1375.2,304.5],"c":[1305.1,75.0]},"A1-06":{"b":[1378.9,143.6,1516.5,304.5],"c":[1487.5,71.1]},"A1-07":{"b":[1401.0,332.2,1516.5,474.9],"c":[1464.9,580.2]},"A1-08":{"b":[1326.9,332.2,1397.6,474.9],"c":[1360.3,580.2]},"A1-09":{"b":[1191.7,332.2,1266.5,474.9],"c":[1255.6,580.2]},"A1-10":{"b":[1087.1,332.2,1188.3,474.9],"c":[1151.0,580.2]},"A1-11":{"b":[982.5,332.2,1062.5,474.9],"c":[1046.4,580.2]},"A1-12":{"b":[899.0,332.2,979.1,474.9],"c":[941.7,580.2]},"A1-13":{"b":[773.2,332.2,872.6,474.9],"c":[837.1,580.2]},"A1-14":{"b":[670.1,332.2,769.5,474.9],"c":[732.5,580.2]},"A1-15":{"b":[564.0,332.2,644.0,474.9],"c":[627.8,580.2]},"A1-16":{"b":[480.5,332.2,560.5,474.9],"c":[523.2,580.2]},"A1-17":{"b":[354.7,332.2,454.0,474.9],"c":[418.6,580.2]},"A1-18":{"b":[271.2,332.2,351.0,474.9],"c":[313.9,580.2]},"A1-19":{"b":[145.4,332.2,245.7,474.9],"c":[209.3,580.2]},"A1-20":{"b":[26.2,332.2,143.6,474.9],"c":[96.6,580.2]},"A1-21":{"b":[26.2,143.6,137.0,304.5],"c":[84.8,75.0]}}};
-/* Tháp Orchid trên mặt bằng tổng thể tầng 1 (sh-tongthe.webp, 1280 x 904) */
-const SH_SITE = { W:1280, H:904, b:[850, 280, 940, 636] };
+   b: khung căn, tọa độ quy về khung 1600 x 649. Ảnh /baogia-bpth/plan/sh-a1-{số căn}.webp: vùng căn, khung như planUnitSvg. */
+const SH_PLAN = {"W":1600,"H":649,"u":{"A1-01":{"b":[632.5,143.6,743.3,304.5]},"A1-02":{"b":[747.1,143.6,861.0,304.5]},"A1-03":{"b":[864.8,143.6,938.6,304.5]},"A1-04":{"b":[1128.8,143.6,1257.5,304.5]},"A1-05":{"b":[1261.2,143.6,1375.2,304.5]},"A1-06":{"b":[1378.9,143.6,1516.5,304.5]},"A1-07":{"b":[1401.0,332.2,1516.5,474.9]},"A1-08":{"b":[1326.9,332.2,1397.6,474.9]},"A1-09":{"b":[1191.7,332.2,1266.5,474.9]},"A1-10":{"b":[1087.1,332.2,1188.3,474.9]},"A1-11":{"b":[982.5,332.2,1062.5,474.9]},"A1-12":{"b":[899.0,332.2,979.1,474.9]},"A1-13":{"b":[773.2,332.2,872.6,474.9]},"A1-14":{"b":[670.1,332.2,769.5,474.9]},"A1-15":{"b":[564.0,332.2,644.0,474.9]},"A1-16":{"b":[480.5,332.2,560.5,474.9]},"A1-17":{"b":[354.7,332.2,454.0,474.9]},"A1-18":{"b":[271.2,332.2,351.0,474.9]},"A1-19":{"b":[145.4,332.2,245.7,474.9]},"A1-20":{"b":[26.2,332.2,143.6,474.9]},"A1-21":{"b":[26.2,143.6,137.0,304.5]}}};
+/* Sơ đồ mã căn tầng 1 tháp Orchid (bản marketing của Chủ đầu tư, ghi TT tim tường và LL thông thủy từng căn, khớp bảng giá 21/21 căn).
+   sh-a1-doc.webp 518 x 2002, đã xóa các dấu sao vẽ tay. b: khung căn theo tường trên sơ đồ */
+const SH_DOC = {"W":518,"H":2002,"u":{"A1-01":[267,836,472,981],"A1-02":[266,987,472,1135],"A1-03":[266,1141,472,1242],"A1-04":[266,1494,472,1658],"A1-05":[267,1664,472,1813],"A1-06":[267,1819,472,1999],"A1-07":[40,1848,261,1999],"A1-08":[41,1751,261,1842],"A1-09":[40,1572,261,1672],"A1-10":[40,1436,261,1566],"A1-11":[41,1296,241,1431],"A1-12":[43,1157,261,1290],"A1-13":[40,1021,261,1150],"A1-14":[40,886,261,1015],"A1-15":[40,746,261,880],"A1-16":[40,606,226,740],"A1-17":[40,467,226,600],"A1-18":[43,331,226,462],"A1-19":[43,194,211,325],"A1-20":[43,37,261,188],"A1-21":[267,37,472,189]}};
+/* Tháp Orchid trên mặt bằng tổng thể tầng 1: sh-tongthe.webp (1600 x 1130, trong trang), sh-tongthe-x.webp (bản gốc 2483 x 1754, mở khi chạm) */
+const SH_SITE = { W:2483, H:1754, b:[1650, 545, 1814, 1240] };
 /* Hình ảnh minh họa của Chủ đầu tư: [tên ảnh, chú thích]; ảnh nhỏ {tên}-t.webp */
 const SH_GALLERY = [["sh-g1","Phố thương mại khối đế"],["sh-g2","Quảng trường và mặt tiền thương mại"],["sh-g3","Sân bóng rổ và dãy quán nội khu"],
   ["sh-g4","Không gian cà phê"],["sh-g5","Spa nhìn ra hồ bơi"],["sh-g6","Phối cảnh dự án"],["sh-g7","Vị trí dự án và Vincom Plaza"],["sh-g8","Mặt bằng 60 tiện ích nội khu"]];
 function shPlanInfo(code){
   const m = /^A0?1-(\d{1,2})$/.exec(String(code || "").trim().toUpperCase()); if (!m) return null;
   const k = "A1-" + m[1].padStart(2, "0"), u = SH_PLAN.u[k];
-  return u ? { code:k, unit:k.slice(3), u } : null;
+  return u && SH_DOC.u[k] ? { code:k, unit:k.slice(3), u, d:SH_DOC.u[k] } : null;
 }
+/* Vùng căn trên bản vẽ CAD (tháp nằm ngang), xoay 90° theo chiều kim đồng hồ cho cùng chiều với sơ đồ mã căn và mặt bằng tổng thể */
 function shUnitSvg(I, cls){
   const [x0, y0, x1, y1] = I.u.b, w = x1 - x0, h = y1 - y0, pad = Math.round(Math.max(w, h) * 0.16);
   const vb = [Math.round(x0 - pad), Math.round(y0 - pad), Math.round(w + 2*pad), Math.round(h + 2*pad)];
-  return `<svg class="${cls || "pl-unit"}" viewBox="${vb.join(" ")}" role="img" aria-label="Mặt bằng shophouse ${I.code}">`+
+  return `<svg class="${cls || "pl-unit"}" viewBox="0 0 ${vb[3]} ${vb[2]}" role="img" aria-label="Mặt bằng shophouse ${I.code}">`+
+    `<g transform="translate(${vb[3]} 0) rotate(90) translate(${-vb[0]} ${-vb[1]})">`+
     `<image href="/baogia-bpth/plan/sh-a1-${I.unit}.webp" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" preserveAspectRatio="none"/>`+
     planDim(vb, I.u.b, .62, SH_PLAN.W, SH_PLAN.H)+
-    `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#d1462f" stroke-width="${Math.max(1.5, w/60)}" rx="2"/></svg>`;
+    `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#d1462f" stroke-width="${Math.max(1.5, w/60)}" rx="2"/></g></svg>`;
 }
-function shFloorSvg(I, big){
-  const [x0, y0, x1, y1] = I.u.b, [cx, cy] = I.u.c, vb = [0, 0, SH_PLAN.W, SH_PLAN.H], sw = big ? 5 : 9;   /* bản vẽ ngang, trên điện thoại thu nhỏ nhiều: nét đậm hơn */
-  return `<svg class="pl-floor" viewBox="${vb.join(" ")}" role="img" aria-label="Vị trí shophouse ${I.code} trên mặt bằng tầng 1 tháp Orchid">`+
-    `<image href="/baogia-bpth/plan/sh-a1-${big ? "x" : "m"}.webp" width="${SH_PLAN.W}" height="${SH_PLAN.H}"/>`+
-    planDim(vb, I.u.b, .5, SH_PLAN.W, SH_PLAN.H)+
-    `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#d1462f" fill-opacity="${big ? .08 : .16}" stroke="#d1462f" stroke-width="${sw}" rx="3"/>`+
-    `<circle cx="${cx}" cy="${cy}" r="24" fill="none" stroke="#d1462f" stroke-width="${sw}"><animate attributeName="r" values="${big ? "16;28;16" : "22;40;22"}" dur="1.8s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle></svg>`;
+/* Vị trí căn trên sơ đồ mã căn: trong trang là một khung cao 640 quanh căn, phóng to là cả sơ đồ */
+function shDocSvg(I, full){
+  const D = SH_DOC, [x0, y0, x1, y1] = I.d, wh = 640;
+  const top = full ? 0 : Math.max(0, Math.min(D.H - wh, Math.round((y0 + y1) / 2 - wh / 2))), vb = [0, top, D.W, full ? D.H : wh];
+  return `<svg class="pl-floor" viewBox="${vb.join(" ")}" role="img" aria-label="Vị trí shophouse ${I.code} trên sơ đồ mã căn tầng 1 tháp Orchid">`+
+    `<image href="/baogia-bpth/plan/sh-a1-doc.webp" width="${D.W}" height="${D.H}"/>`+
+    planDim(vb, I.d, .5, D.W, D.H)+
+    `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#d1462f" fill-opacity=".1" stroke="#d1462f" stroke-width="4" rx="3"/></svg>`;
 }
 function shSiteSvg(){
   const S = SH_SITE, [x0, y0, x1, y1] = S.b, vb = [0, 0, S.W, S.H];
   return `<svg class="pl-floor" viewBox="${vb.join(" ")}" role="img" aria-label="Tháp Orchid trên mặt bằng tổng thể tầng 1">`+
     `<image href="/baogia-bpth/plan/sh-tongthe.webp" width="${S.W}" height="${S.H}"/>`+
     planDim(vb, S.b, .42, S.W, S.H)+
-    `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="none" stroke="#d1462f" stroke-width="5" rx="6"/>`+
-    `<rect x="${x0 - 172}" y="${y0 + 10}" width="162" height="44" rx="22" fill="#d1462f"/><text x="${x0 - 91}" y="${y0 + 40}" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Tháp Orchid</text></svg>`;
+    `<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="none" stroke="#d1462f" stroke-width="9" rx="10"/>`+
+    `<rect x="${x0 - 300}" y="${y0 + 16}" width="282" height="78" rx="39" fill="#d1462f"/><text x="${x0 - 159}" y="${y0 + 68}" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">Tháp Orchid</text></svg>`;
 }
 /* Khối mặt bằng, sa bàn và hình ảnh cho phiếu báo giá shophouse và ô chi tiết căn */
 function shPlanBlockHtml(code, opt){
@@ -148,12 +153,12 @@ function shPlanBlockHtml(code, opt){
   const gal = SH_GALLERY.map(([f, t])=>`<a class="sh-g" href="/baogia-bpth/plan/${f}.webp" target="_blank" rel="noopener"><img src="/baogia-bpth/plan/${f}-t.webp" alt="${t}" loading="lazy"><span>${t}</span></a>`).join("");
   return `<div class="pl-block">`+
     `<div class="pl-row"><figure class="pl-fig"><button type="button" class="pl-zoom" data-plan-open="${I.code}" aria-label="Phóng to mặt bằng shophouse">${shUnitSvg(I)}</button>`+
-      `<figcaption>Shophouse ${I.code} trên bản vẽ tầng 1, đúng chiều thực tế</figcaption></figure>`+
+      `<figcaption>Shophouse ${I.code} trên bản vẽ tầng 1, cùng chiều với sơ đồ bên dưới</figcaption></figure>`+
       `<figure class="pl-fig pl-fig-t">${planTowerSvg(1)}<figcaption>Tòa Orchid · tầng 1</figcaption></figure></div>`+
-    `<figure class="pl-fig"><button type="button" class="pl-zoom" data-plan-open="${I.code}" aria-label="Phóng to mặt bằng tầng 1">${shFloorSvg(I)}</button>`+
-      `<figcaption>Vị trí ${I.code} trên mặt bằng tầng 1 tháp Orchid${o.noTap ? "" : `<span class="pl-tap"> · chạm để phóng to</span>`}</figcaption></figure>`+
-    `<figure class="pl-fig"><div class="pl-zoom pl-still">${shSiteSvg()}</div><figcaption>Tháp Orchid trên mặt bằng tổng thể tầng 1</figcaption></figure>`+
-    `<p class="pl-note">Bản vẽ mặt bằng tầng 1 tháp A của Chủ đầu tư, dùng để minh họa vị trí theo mã căn. Diện tích, ranh giới và công năng chính thức theo hồ sơ của Chủ đầu tư và HĐMB.</p>`+
+    `<figure class="pl-fig"><button type="button" class="pl-zoom" data-plan-open="${I.code}" aria-label="Phóng to sơ đồ mã căn tầng 1">${shDocSvg(I)}</button>`+
+      `<figcaption>Vị trí ${I.code} trên sơ đồ tầng 1 tháp Orchid · TT: diện tích tim tường, LL: thông thủy (m²)${o.noTap ? "" : `<span class="pl-tap"> · chạm để xem cả tầng</span>`}</figcaption></figure>`+
+    `<figure class="pl-fig"><a class="pl-zoom" href="/baogia-bpth/plan/sh-tongthe-x.webp" target="_blank" rel="noopener" aria-label="Mở mặt bằng tổng thể tầng 1 cỡ lớn">${shSiteSvg()}</a><figcaption>Tháp Orchid trên mặt bằng tổng thể tầng 1${o.noTap ? "" : `<span class="pl-tap"> · chạm để xem ảnh gốc</span>`}</figcaption></figure>`+
+    `<p class="pl-note">Bản vẽ mặt bằng tầng 1 tháp A và sơ đồ mã căn của Chủ đầu tư, dùng để minh họa vị trí theo mã căn. Diện tích, ranh giới và công năng chính thức theo hồ sơ của Chủ đầu tư và HĐMB.</p>`+
     (o.noMedia ? "" : `<div class="sh-media" data-no-pdf><div class="pl-mh">Sa bàn và hình ảnh minh họa</div>`+
       `<figure class="pl-fig"><video class="sh-vid" controls playsinline muted preload="none" poster="/baogia-bpth/plan/sh-saban.jpg" src="/baogia-bpth/plan/sh-saban.mp4"></video><figcaption>Sa bàn dự án</figcaption></figure>`+
       `<div class="sh-gal">${gal}</div>`+
@@ -171,11 +176,11 @@ function planOpen(code){
     document.addEventListener("keydown", e=>{ if (e.key === "Escape") ov.hidden = true; });
   }
   ov.innerHTML = `<div class="pl-ov-bar"><b>${I ? `Căn ${I.p.code} · tòa ${I.T.name} · mẫu ${I.u.m}` : `Shophouse ${J.code} · tầng 1 tòa Orchid`}</b><button type="button" data-plan-close aria-label="Đóng">✕</button></div>`+
-    `<div class="pl-ov-scroll"><div class="pl-ov-in">${I ? planFloorSvg(I, true) : shFloorSvg(J, true)}</div></div>`+
+    `<div class="pl-ov-scroll"><div class="pl-ov-in${J ? " pl-ov-v" : ""}">${I ? planFloorSvg(I, true) : shDocSvg(J, true)}</div></div>`+
     `<div class="pl-ov-unit">${I ? planUnitSvg(I, "pl-unit pl-unit-big") : shUnitSvg(J, "pl-unit pl-unit-big")}</div>`;
   ov.hidden = false;
   const sc = ov.querySelector(".pl-ov-scroll"), inner = ov.querySelector(".pl-ov-in");
-  requestAnimationFrame(()=>{ const k = inner.clientWidth / (I ? PLAN_W : SH_PLAN.W), [x0, y0, x1, y1] = (I || J).u.b;
+  requestAnimationFrame(()=>{ const k = inner.clientWidth / (I ? PLAN_W : SH_DOC.W), [x0, y0, x1, y1] = I ? I.u.b : J.d;
     sc.scrollLeft = (x0 + x1) / 2 * k - sc.clientWidth / 2; sc.scrollTop = (y0 + y1) / 2 * k - sc.clientHeight / 2; });
 }
 document.addEventListener("click", e=>{ const b = e.target.closest("[data-plan-open]"); if (b) { e.preventDefault(); planOpen(b.dataset.planOpen); } });
@@ -203,6 +208,7 @@ const PLAN_CSS = `
 .pl-ov-bar button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:36px;height:36px;font-size:1rem}
 .pl-ov-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
 .pl-ov-in{width:max(2200px,240vw)}
+.pl-ov-in.pl-ov-v{width:clamp(780px,200vw,1100px)}
 .pl-ov-unit{background:#fff;border-top:1px solid #d6e0db;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
 .pl-unit-big{max-height:30vh;width:auto;max-width:100%}
 @media print{.sh-media{display:none}#shPlan{order:99}.pl-lay{max-height:330px;width:auto;max-width:100%;margin:0 auto}.pl-row{grid-template-columns:1fr 80px}.pl-unit{max-height:200px}.pl-floor{max-height:260px;width:auto;max-width:100%;margin:0 auto}.pl-zoom{border:0}.pl-tap{display:none}.pl-block{break-inside:avoid}}
