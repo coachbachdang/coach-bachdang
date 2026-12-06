@@ -24,6 +24,50 @@ TVS = [
 
 ME_NAME, ME_PHONE, ME_TEL = "Bạch Đằng", "0784 313 668", "0784313668"
 
+PRIVACY_DATE = "06/12/2026"
+
+def privacy(tv, base, dom, out_dir):
+    s = open(os.path.join(ROOT, "chinh-sach-quyen-rieng-tu.html"), encoding="utf-8").read()
+    n, ph, tel = tv["name"], tv["phone"], tv["tel"]
+    R = [
+        ("Chính sách quyền riêng tư | Bạch Đằng · Tư vấn Bcons Central Park", f"Chính sách quyền riêng tư | {n} · Tư vấn Bcons Central Park"),
+        ("Cách Bạch Đằng thu thập, sử dụng, lưu trữ và bảo vệ thông tin cá nhân khi anh chị đăng ký tư vấn, tra giá căn hộ Bcons Central Park hoặc gửi biểu mẫu trên Facebook.",
+         f"Cách {n} thu thập, sử dụng, lưu trữ và bảo vệ thông tin cá nhân khi anh chị đăng ký tư vấn, tra giá căn hộ Bcons Central Park trên {dom}."),
+        (f'href="{ORIGIN}/chinh-sach-quyen-rieng-tu"', f'href="{base}/chinh-sach-quyen-rieng-tu"'),
+        ("Bạch Đằng · Tư vấn căn hộ</span>", f"{n} · Tư vấn căn hộ</span>"),
+        ("Cập nhật ngày 24/11/2026", f"Cập nhật ngày {PRIVACY_DATE}"),
+        ("Chính sách này cho anh chị biết Bạch Đằng thu thập", f"Chính sách này cho anh chị biết {n} thu thập"),
+        ("<li>Trang thông tin dự án Bcons Central Park: hoangbachdang.com/BPTH</li>", f"<li>Trang thông tin dự án Bcons Central Park: {dom}</li>"),
+        ("<li>Công cụ tra giá theo mã căn và phiếu báo giá: hoangbachdang.com/baogia-bpth/phieu</li>", f"<li>Công cụ tra giá theo mã căn và phiếu báo giá: {dom}/baogia-bpth/phieu</li>"),
+        ("      <li>Biểu mẫu đăng ký trong quảng cáo trên Facebook, Instagram của Bạch Đằng</li>\n", ""),
+        ("<p>Hoàng Bạch Đằng, chuyên viên tư vấn căn hộ, Sàn Trung Tâm | Bcons Homes.</p>",
+         f"<p>{n}, chuyên viên tư vấn căn hộ, Sàn Trung Tâm | Bcons Homes.</p>"),
+        ('<p>Điện thoại, Zalo: <a href="tel:0784313668">0784 313 668</a> · Email: <a href="mailto:hoangbachdang@gmail.com">hoangbachdang@gmail.com</a></p>',
+         f'<p>Điện thoại, Zalo: <a href="tel:{tel}">{ph}</a></p>\n'
+         f'    <p>Trang này và danh sách đăng ký do anh Hoàng Bạch Đằng, chuyên viên tư vấn cùng Sàn Trung Tâm | Bcons Homes, vận hành kỹ thuật. '
+         f'Thông tin anh chị gửi qua trang này được lưu trong danh sách đăng ký do anh Bạch Đằng quản lý, có ghi người tư vấn là {n}, để {n} liên hệ tư vấn cho anh chị.</p>'),
+        ("      <li>Với biểu mẫu trên Facebook: các câu trả lời anh chị điền trong biểu mẫu</li>\n", ""),
+        ("Bạch Đằng không thu thập số căn cước", f"{n} không thu thập số căn cước"),
+        ("Bạch Đằng chỉ xử lý thông tin khi anh chị đánh dấu đồng ý", f"{n} chỉ xử lý thông tin khi anh chị đánh dấu đồng ý"),
+        ("bằng cách nhắn Zalo hoặc gọi 0784 313 668.", f"bằng cách nhắn Zalo hoặc gọi {ph}."),
+        ("Bạch Đằng không mua, bán, cho thuê", f"{n} và anh Bạch Đằng không mua, bán, cho thuê"),
+        ("Vercel (lưu trữ website), Meta (khi anh chị gửi biểu mẫu trên Facebook, Instagram), Zalo", "Vercel (lưu trữ website), Zalo"),
+        ("Để thực hiện các quyền trên, anh chị gọi hoặc nhắn Zalo 0784 313 668, hoặc gửi email hoangbachdang@gmail.com. Bạch Đằng sẽ phản hồi",
+         f"Để thực hiện các quyền trên, anh chị gọi hoặc nhắn Zalo {ph}. {n} sẽ phản hồi"),
+        ('nhắn "KHÔNG GỌI" qua Zalo hoặc tin nhắn tới 0784 313 668.', f'nhắn "KHÔNG GỌI" qua Zalo hoặc tin nhắn tới {ph}.'),
+        ("<p>Danh sách đăng ký chỉ do Bạch Đằng quản lý, không công khai trên trang.",
+         f"<p>Danh sách đăng ký chỉ {n} và anh Bạch Đằng (người vận hành kỹ thuật) xem được, không công khai trên trang."),
+        ("Bạch Đằng không chủ động thu thập thông tin của người dưới 18 tuổi.", f"{n} không chủ động thu thập thông tin của người dưới 18 tuổi."),
+        ("<p>© 2026 Bạch Đằng | 0784 313 668 · ", f"<p>© 2026 {n} | {ph} · "),
+    ]
+    for a, b in R:
+        assert s.count(a) == 1, f"chính sách: không thấy đúng 1 lần: {a[:60]}"
+        s = s.replace(a, b)
+    left = [m.group(0) for m in re.finditer(r"0784 ?313 ?668|784313668|hoangbachdang@|hoangbachdang\.com|Facebook|Meta", s)]
+    assert not left, f"chính sách còn: {left[:5]}"
+    assert s.count("Bạch Đằng") == 4, s.count("Bạch Đằng")   # chỉ các câu nói rõ anh Bạch Đằng vận hành, quản lý danh sách
+    open(os.path.join(out_dir, "chinh-sach-quyen-rieng-tu.html"), "w", encoding="utf-8").write(s)
+
 def build(tv):
     dom = tv.get("domain") or f'{tv["slug"]}.vercel.app'
     base = f"https://{dom}"
@@ -93,6 +137,9 @@ a{{display:block;margin:10px 0;padding:12px 16px;border-radius:10px;text-decorat
 """
     open(os.path.join(out_dir, "404.html"), "w", encoding="utf-8").write(page404)
 
+    # Chính sách quyền riêng tư riêng: người tư vấn chịu trách nhiệm, nói rõ danh sách đăng ký lưu chung do Bạch Đằng quản lý
+    privacy(tv, base, dom, out_dir)
+
     proxy = lambda src, dst: {"source": src, "destination": ORIGIN + dst}
     cfg = {
         "cleanUrls": True,
@@ -101,7 +148,6 @@ a{{display:block;margin:10px 0;padding:12px 16px;border-radius:10px;text-decorat
             proxy("/baogia-bpth/plan/:path*", "/baogia-bpth/plan/:path*"),
             proxy("/baogia-bpth/vendor/:path*", "/baogia-bpth/vendor/:path*"),
             proxy("/baogia-bpth/:file(engine\\.js|plans\\.js|xuat-excel\\.js|xuat-pdf\\.js|gia-can\\.json|data\\.enc\\.json)", "/baogia-bpth/:file"),
-            proxy("/chinh-sach-quyen-rieng-tu", "/chinh-sach-quyen-rieng-tu"),
         ],
         "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}],
     }
