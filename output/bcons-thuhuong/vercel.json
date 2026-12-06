@@ -2,18 +2,6 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/BPTH/index.html"
-    },
-    {
-      "source": "/bpth",
-      "destination": "/BPTH/index.html"
-    },
-    {
-      "source": "/bpth/",
-      "destination": "/BPTH/index.html"
-    },
-    {
       "source": "/BPTH/img/:path*",
       "destination": "https://hoangbachdang.com/BPTH/img/:path*"
     },
