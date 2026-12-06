@@ -66,5 +66,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/output/bcons-thuhuong/:path*",
+      "destination": "https://bcons-thuhuong.vercel.app/:path*",
+      "permanent": false
+    }
   ]
 }
