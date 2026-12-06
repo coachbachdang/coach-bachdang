@@ -19,6 +19,37 @@ async function pdfInlineSvgImages(root){
     const d = await cache.get(href); if (d) { im.setAttribute("href", d); im.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", d); }
   }
 }
+/* Mặt bằng (SVG chỉ có viewBox, bề rộng tự co): html2canvas dựng lại trang trong khung riêng và tính sai bề rộng,
+   hình bị cắt hoặc co thành một vạch. Đặt sẵn kích thước điểm ảnh theo tỷ lệ khung nhìn: ngang cao tối đa 300, dọc 420, rộng tối đa 700 */
+function pdfSizeSvgs(root){
+  root.querySelectorAll("svg.pl-floor").forEach(s=>{
+    const vb = (s.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+    if (vb.length !== 4 || !(vb[2] > 0 && vb[3] > 0)) return;
+    const maxH = vb[3] > vb[2] ? 420 : 300, h = Math.min(maxH, 700 * vb[3] / vb[2]), w = h * vb[2] / vb[3];
+    s.setAttribute("width", Math.round(w)); s.setAttribute("height", Math.round(h));
+    s.style.cssText += `;width:${Math.round(w)}px;height:${Math.round(h)}px;max-width:none;max-height:none;margin:0 auto;display:block`;
+  });
+}
+/* html2canvas vẽ các mặt bằng SVG lớn bị phóng lệch, chỉ còn một phần hình. Tự vẽ từng mặt bằng ra ảnh PNG (gấp đôi độ nét)
+   rồi thay vào chỗ SVG; trình duyệt nào không vẽ được thì giữ nguyên SVG */
+async function pdfRasterSvgs(root){
+  for (const s of root.querySelectorAll("svg.pl-floor")) {
+    const w = +s.getAttribute("width"), h = +s.getAttribute("height"); if (!(w > 0 && h > 0)) continue;
+    try {
+      const c = s.cloneNode(true); c.removeAttribute("style"); c.querySelectorAll("animate").forEach(a=>a.remove());
+      if (!c.getAttribute("xmlns")) c.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      const im = new Image();
+      await new Promise((ok, fail)=>{ im.onload = ok; im.onerror = fail; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(c)); });
+      const cv = document.createElement("canvas"); cv.width = Math.round(w * 2); cv.height = Math.round(h * 2);
+      const g = cv.getContext("2d"), draw = ()=>{ g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height); };
+      /* Safari: ảnh lồng trong SVG có thể nạp trễ hơn sự kiện onload, vẽ lại lần hai cho chắc */
+      draw(); await new Promise(r=>setTimeout(r, 150)); draw();
+      const img = document.createElement("img"); img.src = cv.toDataURL("image/jpeg", .9); img.alt = s.getAttribute("aria-label") || "";
+      img.className = s.getAttribute("class"); img.style.cssText = `width:${w}px;height:${h}px;max-width:none;max-height:none;margin:0 auto;display:block`;
+      s.replaceWith(img);
+    } catch (_) { /* giữ SVG */ }
+  }
+}
 /* Bỏ các khối @media theo bề rộng màn hình và @media print: PDF luôn dùng bố cục máy tính, trên iPhone cũng vậy */
 function pdfDesktopCss(css){
   let out = "", i = 0;
@@ -58,6 +89,8 @@ async function sheetToPdf(el, name, meta = {}){
   const plan = clone.querySelector("#shPlan"), fine = clone.querySelector(".fine");
   if (plan && fine && plan.innerHTML.trim()) fine.parentNode.insertBefore(plan, fine);
   await pdfInlineSvgImages(clone);
+  pdfSizeSvgs(clone);
+  await pdfRasterSvgs(clone);
   const ifr = document.createElement("iframe");
   ifr.setAttribute("aria-hidden", "true"); ifr.tabIndex = -1;
   ifr.style.cssText = "position:absolute;left:-20000px;top:0;width:1000px;height:1400px;border:0";
