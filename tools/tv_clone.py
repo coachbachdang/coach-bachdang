@@ -74,6 +74,10 @@ def build(tv):
         assert "window.TV = " in s, f"{rel}: thiếu window.TV"
         p = os.path.join(out_dir, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w", encoding="utf-8").write(s)
+        if rel == "BPTH/index.html":
+            # Trang chủ = trang thông tin (file thật, không dùng rewrite: rewrite tới .../index.html báo 404 khi bật cleanUrls)
+            open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(
+                s.replace(f'<link rel="canonical" href="{base}/BPTH">', f'<link rel="canonical" href="{base}/">'))
 
     # Trang 404 riêng: gõ sai đường dẫn vẫn về trang của người tư vấn
     page404 = f"""<!doctype html>
@@ -93,9 +97,6 @@ a{{display:block;margin:10px 0;padding:12px 16px;border-radius:10px;text-decorat
     cfg = {
         "cleanUrls": True,
         "rewrites": [
-            {"source": "/", "destination": "/BPTH/index.html"},
-            {"source": "/bpth", "destination": "/BPTH/index.html"},
-            {"source": "/bpth/", "destination": "/BPTH/index.html"},
             proxy("/BPTH/img/:path*", "/BPTH/img/:path*"),
             proxy("/baogia-bpth/plan/:path*", "/baogia-bpth/plan/:path*"),
             proxy("/baogia-bpth/vendor/:path*", "/baogia-bpth/vendor/:path*"),
