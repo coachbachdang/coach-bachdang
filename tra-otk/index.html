@@ -218,6 +218,13 @@ h2{font-size:clamp(30px,4.2vw,46px)}
 .thiep .acts .btn{background:var(--red);color:#fff;flex:1 1 180px}
 .thiep .acts .btn.line{background:transparent;color:var(--ink)}
 .thiep p.ok{margin:0;font-weight:600;color:var(--green);min-height:1.2em}
+.tbox{position:fixed;inset:0;z-index:50;background:rgba(20,4,4,.78);display:grid;place-items:center;padding:16px;overflow:auto}
+.tbox .in{width:min(460px,100%);background:var(--bg);color:var(--ink);border-radius:18px;padding:14px;display:grid;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.tbox p{margin:0;font-size:15px;text-align:center}
+.tbox img{width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:12px;-webkit-touch-callout:default;user-select:auto}
+.tbox .row{display:flex;gap:10px}
+.tbox .btn{flex:1;background:var(--red);color:#fff;white-space:nowrap;padding:12px 14px}
+.tbox .btn.line{background:transparent;color:var(--ink)}
 @media(max-width:860px){.thiep .wrap{grid-template-columns:minmax(0,1fr)}.thiep .preview{position:static}}
 </style>
 <section class="band thiep" id="thiep"><div class="wrap">
@@ -258,6 +265,13 @@ h2{font-size:clamp(30px,4.2vw,46px)}
       <button class="btn line" type="button" id="t_share">Gửi qua Zalo, Facebook</button>
     </div>
     <p class="ok" id="t_ok" aria-live="polite"></p>
+  </div>
+  <div class="tbox" id="t_box" hidden role="dialog" aria-modal="true" aria-labelledby="t_hint">
+    <div class="in">
+      <p id="t_hint"></p>
+      <img id="t_img" alt="Thiệp chúc Tết của anh chị" width="1080" height="1350">
+      <div class="row"><a class="btn" id="t_dl" href="#" download>Tải ảnh về</a><button class="btn line" type="button" id="t_close">Đóng</button></div>
+    </div>
   </div>
 </div></section>
 
@@ -658,15 +672,32 @@ form .btn[disabled]{opacity:.6}
 
   const fileName = () => "thiep-chuc-tet-" + ($("t_ten").value.trim() || "tra-otk").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() + ".jpg";
   const toBlob = () => new Promise(r => cv.toBlob(r, "image/jpeg", 0.92));
-  async function save() {
-    const b = await toBlob();
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(b); a.download = fileName();
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    $("t_ok").textContent = "Đã lưu ảnh thiệp vào máy. Anh chị mở Zalo hoặc Facebook và gửi ảnh vừa lưu.";
+  const touch = matchMedia("(pointer: coarse)").matches;
+  /* Trình duyệt trong Zalo, Facebook, điện thoại thường chặn tải tệp: hiện thiệp thành ảnh để khách nhấn giữ và lưu. */
+  let lastFocus = null;
+  function openSave(note) {
+    const url = cv.toDataURL("image/jpeg", 0.92);
+    $("t_img").src = url;
+    $("t_dl").href = url;
+    $("t_dl").download = fileName();
+    $("t_hint").innerHTML = (note ? note + " " : "") + (touch
+      ? "Nhấn giữ vào thiệp, chọn <b>Lưu ảnh</b> (iPhone: <b>Thêm vào Ảnh</b>)."
+      : "Bấm <b>Tải ảnh về</b>, hoặc bấm chuột phải vào thiệp và chọn <b>Lưu hình ảnh</b>.");
+    lastFocus = document.activeElement;
+    $("t_box").hidden = false;
+    document.body.style.overflow = "hidden";
+    $("t_close").focus();
   }
-  $("t_save").addEventListener("click", save);
+  function closeSave() {
+    $("t_box").hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  $("t_close").addEventListener("click", closeSave);
+  $("t_box").addEventListener("click", e => { if (e.target === $("t_box")) closeSave(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("t_box").hidden) closeSave(); });
+  $("t_dl").addEventListener("click", () => { $("t_ok").textContent = "Đã lưu ảnh thiệp. Anh chị mở Zalo hoặc Facebook và gửi ảnh vừa lưu."; });
+  $("t_save").addEventListener("click", () => openSave(""));
   $("t_share").addEventListener("click", async () => {
     try {
       const file = new File([await toBlob()], fileName(), { type: "image/jpeg" });
@@ -676,7 +707,7 @@ form .btn[disabled]{opacity:.6}
         return;
       }
     } catch (err) { if (err && err.name === "AbortError") return; }
-    save();
+    openSave("Máy này chưa gửi thẳng được, anh chị lưu ảnh rồi gửi qua Zalo hoặc Facebook.");
   });
 
   $("tf").addEventListener("submit", async e => {
