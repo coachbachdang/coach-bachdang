@@ -152,16 +152,16 @@ h2{font-size:clamp(30px,4.2vw,46px)}
     <table class="ptab">
       <thead><tr><th>Loại trà</th><th class="n">Giá mỗi ký</th><th class="n">Quy ra 100g</th></tr></thead>
       <tbody>
-        <tr><td>Trà Đinh</td><td class="n"><b>2.000.000đ</b></td><td class="n">200.000đ</td></tr>
-        <tr><td>Nõn Tôm</td><td class="n"><b>1.000.000đ</b></td><td class="n">100.000đ</td></tr>
-        <tr><td>Móc Câu Đặc Biệt</td><td class="n"><b>700.000đ</b></td><td class="n">70.000đ</td></tr>
-        <tr><td>Móc Câu</td><td class="n"><b>500.000đ</b></td><td class="n">50.000đ</td></tr>
-        <tr><td>Trà Búp Loại 1</td><td class="n"><b>300.000đ</b></td><td class="n">30.000đ</td></tr>
-        <tr><td>Trà Búp Loại 2</td><td class="n"><b>200.000đ</b></td><td class="n">20.000đ</td></tr>
-        <tr><td>Hàng đặt</td><td class="n"><b>Báo giá riêng</b></td><td class="n">Theo yêu cầu</td></tr>
+        <tr><td><a class="pick" href="#dat-hang" data-tra="Trà Đinh">Trà Đinh</a></td><td class="n"><b>2.000.000đ</b></td><td class="n">200.000đ</td></tr>
+        <tr><td><a class="pick" href="#dat-hang" data-tra="Nõn Tôm">Nõn Tôm</a></td><td class="n"><b>1.000.000đ</b></td><td class="n">100.000đ</td></tr>
+        <tr><td><a class="pick" href="#dat-hang" data-tra="Móc Câu Đặc Biệt">Móc Câu Đặc Biệt</a></td><td class="n"><b>700.000đ</b></td><td class="n">70.000đ</td></tr>
+        <tr><td><a class="pick" href="#dat-hang" data-tra="Móc Câu">Móc Câu</a></td><td class="n"><b>500.000đ</b></td><td class="n">50.000đ</td></tr>
+        <tr><td><a class="pick" href="#dat-hang" data-tra="Trà Búp Loại 1">Trà Búp Loại 1</a></td><td class="n"><b>300.000đ</b></td><td class="n">30.000đ</td></tr>
+        <tr><td><a class="pick" href="#dat-hang" data-tra="Trà Búp Loại 2">Trà Búp Loại 2</a></td><td class="n"><b>200.000đ</b></td><td class="n">20.000đ</td></tr>
+        <tr><td><a class="pick" href="#dat-hang" data-tra="Hàng đặt">Hàng đặt</a></td><td class="n"><b>Báo giá riêng</b></td><td class="n">Theo yêu cầu</td></tr>
       </tbody>
     </table>
-    <p class="pnote">Giá theo bảng niêm yết của chủ hàng, có thể thay đổi theo thời điểm. Cột 100g chỉ để dễ so sánh.</p>
+    <p class="pnote">Bấm tên loại trà để đặt nhanh. Giá theo bảng niêm yết của chủ hàng, có thể thay đổi theo thời điểm. Cột 100g chỉ để dễ so sánh.</p>
   </div>
 </div></section>
 
@@ -371,6 +371,18 @@ form .btn{background:var(--red);color:#fff;width:100%}
 form .note{margin:0;font-size:13px;color:var(--soft);text-align:center}
 form .btn[disabled]{opacity:.6}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.teas{border:0;margin:0;padding:0;min-width:0}
+.teas legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.teas legend span{font-weight:500;color:var(--soft)}
+.teas .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:8px}
+.teas label{display:flex;flex-direction:column;justify-content:center;gap:0;padding:8px 12px;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-weight:600;font-size:14px;line-height:1.3;cursor:pointer;user-select:none}
+.teas label small{font-weight:500;color:var(--soft);font-size:13px}
+.teas input{position:absolute;opacity:0;width:1px;height:1px}
+.teas label.on{border-color:var(--red);background:var(--red);color:#fff}
+.teas label.on small{color:#ffe3c0}
+.teas label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.ptab .pick{color:inherit;font-weight:600;text-decoration:underline dotted var(--red);text-underline-offset:4px}
+.ptab .pick:hover{color:var(--red)}
 @media(max-width:760px){.order .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -393,11 +405,24 @@ form .btn[disabled]{opacity:.6}
       <label>Họ tên<input id="ten" name="ten" autocomplete="name" placeholder="Nguyễn Văn A"></label>
       <label>Số điện thoại<input id="sdt" name="sdt" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></label>
     </div>
+    <fieldset class="teas" id="teas">
+      <legend>Loại trà <span>(chọn một hoặc nhiều, giá mỗi ký)</span></legend>
+      <div class="opts">
+        <label><input type="checkbox" name="loaitra" value="Trà Đinh">Trà Đinh <small>2.000.000đ</small></label>
+        <label><input type="checkbox" name="loaitra" value="Nõn Tôm">Nõn Tôm <small>1.000.000đ</small></label>
+        <label><input type="checkbox" name="loaitra" value="Móc Câu Đặc Biệt">Móc Câu Đặc Biệt <small>700.000đ</small></label>
+        <label><input type="checkbox" name="loaitra" value="Móc Câu">Móc Câu <small>500.000đ</small></label>
+        <label><input type="checkbox" name="loaitra" value="Trà Búp Loại 1">Trà Búp Loại 1 <small>300.000đ</small></label>
+        <label><input type="checkbox" name="loaitra" value="Trà Búp Loại 2">Trà Búp Loại 2 <small>200.000đ</small></label>
+        <label><input type="checkbox" name="loaitra" value="Hàng đặt">Hàng đặt <small>báo giá riêng</small></label>
+        <label><input type="checkbox" name="loaitra" value="Chưa biết, nhờ tư vấn">Nhờ tư vấn <small>chưa biết chọn loại nào</small></label>
+      </div>
+    </fieldset>
     <div class="row2">
       <label>Nhu cầu<select id="nhucau" name="nhucau">
         <option>Trà uống mỗi ngày (theo gói, theo ký)</option><option>Quà biếu gia đình</option><option>Quà tặng doanh nghiệp</option><option>Làm đại lý</option><option>Hỏi giá các loại trà</option>
       </select></label>
-      <label>Số lượng<input id="sl" name="sl" inputmode="text" placeholder="Ví dụ 5 hộp, 1 ký"></label>
+      <label>Số lượng<input id="sl" name="sl" inputmode="text" placeholder="Ví dụ 2 hộp Nõn Tôm, 1 ký Móc Câu"></label>
     </div>
     <label>Địa chỉ nhận hàng<input id="dc" name="dc" autocomplete="street-address" placeholder="Số nhà, đường, phường, tỉnh"></label>
     <label>Ghi chú<textarea id="gc" name="gc" placeholder="Ngân sách mỗi hộp, ngày cần nhận, người nhận..."></textarea></label>
@@ -435,12 +460,15 @@ form .btn[disabled]{opacity:.6}
   f.addEventListener("submit", async e => {
     e.preventDefault();
     if (busy) return;
-    const d = {ten:$("ten").value.trim(), sdt:$("sdt").value.trim(), nhucau:$("nhucau").value, sl:$("sl").value.trim(), dc:$("dc").value.trim(), gc:$("gc").value.trim(), web:$("web").value};
+    const loaitra = [...document.querySelectorAll('#teas input:checked')].map(i => i.value);
+    const d = {ten:$("ten").value.trim(), sdt:$("sdt").value.trim(), loaitra, nhucau:$("nhucau").value, sl:$("sl").value.trim(), dc:$("dc").value.trim(), gc:$("gc").value.trim(), web:$("web").value};
     const digits = d.sdt.replace(/\D/g, "");
     if (!d.ten) { $("err").textContent = "Anh chị cho em xin họ tên."; $("ten").focus(); return; }
     if (digits.length < 9 || digits.length > 11) { $("err").textContent = "Số điện thoại chưa đúng, anh chị kiểm tra giúp em."; $("sdt").focus(); return; }
     $("err").textContent = "";
-    const lines = ["Chào Bạch Đằng, mình muốn đặt Trà Thái Nguyên OTK.", "Họ tên: " + d.ten, "SĐT: " + d.sdt, "Nhu cầu: " + d.nhucau];
+    const lines = ["Chào Bạch Đằng, mình muốn đặt Trà Thái Nguyên OTK.", "Họ tên: " + d.ten, "SĐT: " + d.sdt];
+    if (loaitra.length) lines.push("Loại trà: " + loaitra.join(", "));
+    lines.push("Nhu cầu: " + d.nhucau);
     if (d.sl) lines.push("Số lượng: " + d.sl);
     if (d.dc) lines.push("Địa chỉ nhận: " + d.dc);
     if (d.gc) lines.push("Ghi chú: " + d.gc);
@@ -469,11 +497,19 @@ form .btn[disabled]{opacity:.6}
       gift.addEventListener("click", () => { if (!$("t_ten").value) $("t_ten").value = d.ten; if (window.veThiep) window.veThiep(); });
       note.append(document.createElement("br"), gift);
       f.reset();
+      document.querySelectorAll("#teas label").forEach(l => l.classList.remove("on"));
     }
     $("msg").classList.add("on");
     $("copyNote").textContent = "";
     $("msg").scrollIntoView({behavior: "smooth", block: "center"});
   });
+  const pill = i => i.closest("label").classList.toggle("on", i.checked);
+  document.querySelectorAll("#teas input").forEach(i => i.addEventListener("change", () => pill(i)));
+  document.querySelectorAll(".pick").forEach(a => a.addEventListener("click", () => {
+    const i = document.querySelector('#teas input[value="' + a.dataset.tra + '"]');
+    if (i) { i.checked = true; pill(i); }
+    setTimeout(() => $("ten").focus({preventScroll: true}), 600);
+  }));
   $("copy").addEventListener("click", async () => {
     const t = $("msgText").textContent;
     try { await navigator.clipboard.writeText(t); $("copyNote").textContent = "Đã sao chép. Mở Zalo và dán vào khung chat."; }

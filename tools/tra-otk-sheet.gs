@@ -6,7 +6,7 @@ var SHEET_ID = '1-AAM4CUJUhfzkIB3OLNqvATITBWsUqboIOl49uHHN3M';
 var EMAIL = 'hoangbachdang@gmail.com';
 var TZ = 'Asia/Ho_Chi_Minh';
 var TABS = {
-  don: { name: 'Đơn hàng', head: ['Thời gian', 'Họ tên', 'SĐT', 'Nhu cầu', 'Số lượng', 'Địa chỉ nhận', 'Ghi chú', 'Trạng thái', 'Mã đơn'] },
+  don: { name: 'Đơn hàng', head: ['Thời gian', 'Họ tên', 'SĐT', 'Loại trà', 'Nhu cầu', 'Số lượng', 'Địa chỉ nhận', 'Ghi chú', 'Trạng thái', 'Mã đơn'] },
   thiep: { name: 'Khách nhận thiệp', head: ['Thời gian', 'Họ tên', 'SĐT/Zalo', 'Ngày sinh (ngày/tháng)', 'Thiệp gửi tới', 'Lời chúc', 'Mã'] }
 };
 
@@ -27,6 +27,11 @@ function tab(key) {
   if (!sh) sh = ss.insertSheet(t.name);
   if (sh.getLastRow() === 0) sh.appendRow(t.head);
   if (sh.getFrozenRows() === 0) sh.setFrozenRows(1);
+  // Bảng tạo trước khi có cột "Loại trà": chèn cột sau "SĐT", dữ liệu cũ tự dời sang phải.
+  if (key === 'don' && sh.getRange(1, 3).getValue() === 'SĐT' && sh.getRange(1, 4).getValue() !== 'Loại trà') {
+    sh.insertColumnAfter(3);
+    sh.getRange(1, 4).setValue('Loại trà');
+  }
   return sh;
 }
 
@@ -40,13 +45,14 @@ function doPost(e) {
       tab('thiep').appendRow([cell(d.t), cell(d.ten), cell(d.sdt), d.ns ? "'" + String(d.ns).slice(0, 10) : '', cell(d.toi), cell(d.loichuc), cell(d.id)]);
       return out({ ok: true });
     }
-    tab('don').appendRow([cell(d.t), cell(d.ten), cell(d.sdt), cell(d.nhucau), cell(d.sl), cell(d.dc), cell(d.gc), 'Mới', cell(d.id)]);
+    tab('don').appendRow([cell(d.t), cell(d.ten), cell(d.sdt), cell(d.loaitra), cell(d.nhucau), cell(d.sl), cell(d.dc), cell(d.gc), 'Mới', cell(d.id)]);
     try {
       MailApp.sendEmail(EMAIL, '[Trà OTK] Đơn mới: ' + d.ten + ' – ' + d.sdt,
         'Đơn mới từ hoangbachdang.com/tra-otk\n\n'
         + 'Thời gian: ' + d.t + '\n'
         + 'Họ tên: ' + d.ten + '\n'
         + 'SĐT: ' + d.sdt + '  (Zalo: https://zalo.me/' + String(d.sdt).replace(/\D/g, '') + ')\n'
+        + 'Loại trà: ' + (d.loaitra || '') + '\n'
         + 'Nhu cầu: ' + d.nhucau + '\n'
         + 'Số lượng: ' + (d.sl || '') + '\n'
         + 'Địa chỉ nhận: ' + (d.dc || '') + '\n'
