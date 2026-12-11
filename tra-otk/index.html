@@ -299,14 +299,20 @@ form .btn{background:var(--red);color:#fff;width:100%}
 .msg .acts{display:flex;flex-wrap:wrap;gap:10px}
 .msg .acts .btn{background:var(--red);color:#fff}
 .msg .acts .btn.line{background:transparent;color:var(--ink)}
+.msg .ok{margin:0 0 10px;font-weight:700;color:var(--green)}
+.msg .ok.warn{color:#b3121b}
+form .note{margin:0;font-size:13px;color:var(--soft);text-align:center}
+form .btn[disabled]{opacity:.6}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:760px){.order .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band order" id="dat-hang"><div class="wrap">
   <div>
     <h2>Đặt hàng nhanh</h2>
-    <p class="intro">Điền vài dòng, trang sẽ soạn sẵn tin nhắn. Anh chị dán vào Zalo 0349.158.658 là xong, em báo giá và hẹn ngày giao.</p>
+    <p class="intro">Điền vài dòng và bấm gửi, em nhận được đơn ngay rồi gọi lại báo giá, hẹn ngày giao. Cần nhanh hơn, anh chị gửi thêm tin nhắn soạn sẵn qua Zalo 0349.158.658.</p>
     <div class="msg" id="msg" aria-live="polite">
+      <p class="ok" id="okNote"></p>
       <pre id="msgText"></pre>
       <div class="acts">
         <button class="btn" type="button" id="copy">Sao chép tin nhắn</button>
@@ -328,8 +334,10 @@ form .btn{background:var(--red);color:#fff;width:100%}
     </div>
     <label>Địa chỉ nhận hàng<input id="dc" name="dc" autocomplete="street-address" placeholder="Số nhà, đường, phường, tỉnh"></label>
     <label>Ghi chú<textarea id="gc" name="gc" placeholder="Ngân sách mỗi hộp, ngày cần nhận, người nhận..."></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input id="web" name="web" tabindex="-1" autocomplete="off"></label>
     <p class="err" id="err"></p>
-    <button class="btn" type="submit">Soạn tin nhắn đặt hàng</button>
+    <button class="btn" type="submit" id="send">Gửi đơn đặt hàng</button>
+    <p class="note">Thông tin chỉ dùng để liên hệ báo giá và giao trà.</p>
   </form>
 </div></section>
 
@@ -352,13 +360,15 @@ form .btn{background:var(--red);color:#fff;width:100%}
 
 <script>
 {
-  /* Gắn URL Google Apps Script (Web App) vào đây nếu muốn lưu đơn vào Google Sheet; để trống thì chỉ soạn tin nhắn Zalo. */
-  const LEAD_ENDPOINT = "";
+  /* Đơn gửi về /api/tra-don: ghi vào Google Sheet "Đơn hàng Trà OTK" và bản lưu dự phòng của website. */
+  const LEAD_ENDPOINT = "/api/tra-don";
   const $ = id => document.getElementById(id);
   const f = $("f");
-  f.addEventListener("submit", e => {
+  let busy = false;
+  f.addEventListener("submit", async e => {
     e.preventDefault();
-    const d = {ten:$("ten").value.trim(), sdt:$("sdt").value.trim(), nhucau:$("nhucau").value, sl:$("sl").value.trim(), dc:$("dc").value.trim(), gc:$("gc").value.trim()};
+    if (busy) return;
+    const d = {ten:$("ten").value.trim(), sdt:$("sdt").value.trim(), nhucau:$("nhucau").value, sl:$("sl").value.trim(), dc:$("dc").value.trim(), gc:$("gc").value.trim(), web:$("web").value};
     const digits = d.sdt.replace(/\D/g, "");
     if (!d.ten) { $("err").textContent = "Anh chị cho em xin họ tên."; $("ten").focus(); return; }
     if (digits.length < 9 || digits.length > 11) { $("err").textContent = "Số điện thoại chưa đúng, anh chị kiểm tra giúp em."; $("sdt").focus(); return; }
@@ -368,12 +378,26 @@ form .btn{background:var(--red);color:#fff;width:100%}
     if (d.dc) lines.push("Địa chỉ nhận: " + d.dc);
     if (d.gc) lines.push("Ghi chú: " + d.gc);
     $("msgText").textContent = lines.join("\n");
+    busy = true;
+    $("send").disabled = true;
+    $("send").textContent = "Đang gửi đơn...";
+    let ok = false;
+    try {
+      const r = await fetch(LEAD_ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(d)});
+      ok = r.ok;
+    } catch (err) {}
+    busy = false;
+    $("send").disabled = false;
+    $("send").textContent = "Gửi đơn đặt hàng";
+    const note = $("okNote");
+    note.className = ok ? "ok" : "ok warn";
+    note.textContent = ok
+      ? "Em đã nhận đơn của anh chị, sẽ gọi lại sớm để báo giá và hẹn ngày giao. Cần nhanh hơn, anh chị gửi thêm tin nhắn dưới đây qua Zalo."
+      : "Đơn chưa gửi được do lỗi mạng. Anh chị sao chép tin nhắn dưới đây và gửi qua Zalo giúp em.";
+    if (ok) f.reset();
     $("msg").classList.add("on");
     $("copyNote").textContent = "";
     $("msg").scrollIntoView({behavior: "smooth", block: "center"});
-    if (LEAD_ENDPOINT) {
-      try { fetch(LEAD_ENDPOINT, {method: "POST", mode: "no-cors", body: JSON.stringify({...d, nguon: "tra-otk", luc: new Date().toLocaleString("vi-VN")})}).catch(() => {}); } catch (err) {}
-    }
   });
   $("copy").addEventListener("click", async () => {
     const t = $("msgText").textContent;
