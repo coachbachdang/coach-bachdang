@@ -1,14 +1,16 @@
-// Đơn đặt hàng Trà Thái Nguyên OTK — form ở hoangbachdang.com/tra-otk.
-// Mỗi đơn được ghi vào 2 nơi:
+// Đơn đặt hàng và khách nhận thiệp Trà Thái Nguyên OTK — form ở hoangbachdang.com/tra-otk.
+// Mỗi bản ghi được ghi vào 2 nơi:
 //   1. Google Sheet "Đơn hàng Trà OTK" của chủ trang, qua Apps Script (mã nguồn: tools/tra-otk-sheet.gs). Script cũng gửi email báo đơn mới.
 //   2. Upstash Redis (cùng kho với /api/qlch), làm bản lưu dự phòng 2.000 đơn gần nhất nếu Google lỗi.
-// POST (JSON) từ form: {ten, sdt, nhucau, sl, dc, gc, web}. "web" là ô bẫy máy spam, người thật để trống.
+// POST (JSON) đơn hàng: {ten, sdt, nhucau, sl, dc, gc, web}. "web" là ô bẫy máy spam, người thật để trống.
+// POST (JSON) khách nhận thiệp: {loai: "thiep", ten, sdt, ns (ngày/tháng sinh), toi (người nhận thiệp), loichuc, web}.
 // GET ?ping=1: báo kho dự phòng và Google Sheet đã nối chưa, không trả dữ liệu.
 // GET kèm header x-key: trả bản lưu dự phòng (chỉ chủ trang giữ mã; ở đây chỉ có mã băm SHA-256).
 const crypto = require('crypto');
 
-const SHEET_URL = ''; // URL ứng dụng web Apps Script gắn với Google Sheet "Đơn hàng Trà OTK"
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxskjwXSWDx24jNpwXrYJOkz3gEMKQZws8HBx66QWHYjA4c_HJppT1y2H-O_C44cF9A/exec'; // Apps Script "Ghi đơn Trà OTK"
 const LIST = 'tra:don';
+const LIST_THIEP = 'tra:thiep';
 const MAX = 2000;
 const READ_HASH = 'a2f507b7f147235ee4b60fce01bfa4a72d4fd2b859dd0908cc18758ee5f94663';
 const NHUCAU = ['Trà uống mỗi ngày (theo gói, theo ký)', 'Quà biếu gia đình', 'Quà tặng doanh nghiệp', 'Làm đại lý', 'Hỏi giá các loại trà'];
@@ -67,6 +69,25 @@ function keyOk(key) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+function cleanCard(b) {
+  const ten = text(b.ten, 60);
+  const sdt = text(b.sdt, 20);
+  const digits = sdt.replace(/\D/g, '');
+  if (!ten || digits.length < 9 || digits.length > 11) return null;
+  const m = text(b.ns, 10).match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})$/);
+  const ns = m && +m[1] >= 1 && +m[1] <= 31 && +m[2] >= 1 && +m[2] <= 12 ? ('0' + m[1]).slice(-2) + '/' + ('0' + m[2]).slice(-2) : '';
+  return {
+    loai: 'thiep',
+    id: Date.now().toString(36) + crypto.randomBytes(3).toString('hex'),
+    t: now(),
+    ten,
+    sdt,
+    ns,
+    toi: text(b.toi, 60),
+    loichuc: text(b.loichuc, 300),
+  };
+}
+
 function cleanOrder(b) {
   const ten = text(b.ten, 80);
   const sdt = text(b.sdt, 20);
@@ -99,7 +120,8 @@ module.exports = async (req, res) => {
     const b = parseBody(req);
     if (!b) return res.status(400).json({ ok: false });
     if (text(b.web, 200)) return res.status(200).json({ ok: true }); // máy spam điền ô bẫy: bỏ qua, không báo lỗi
-    const o = cleanOrder(b);
+    const card = b.loai === 'thiep';
+    const o = card ? cleanCard(b) : cleanOrder(b);
     if (!o) return res.status(400).json({ ok: false, error: 'input' });
 
     let saved = false;
@@ -110,7 +132,8 @@ module.exports = async (req, res) => {
         const rl = 'tra:don:rl:' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16);
         const r = await redis('/pipeline', [['INCR', rl], ['EXPIRE', rl, '600']]);
         if (r[0] && r[0].result > 6) return res.status(429).json({ ok: false, error: 'rate' });
-        await redis('/pipeline', [['LPUSH', LIST, JSON.stringify(o)], ['LTRIM', LIST, '0', String(MAX - 1)]]);
+        const list = card ? LIST_THIEP : LIST;
+        await redis('/pipeline', [['LPUSH', list, JSON.stringify(o)], ['LTRIM', list, '0', String(MAX - 1)]]);
         saved = true;
       } catch (_) {}
     }

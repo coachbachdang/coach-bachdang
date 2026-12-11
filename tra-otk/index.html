@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: Tết gift shop, warm and festive but tidy
    IDEA the brand's own red tea tin and yellow shop sign: slab lettering, red field, gold rim, green "Thái Nguyên"
@@ -28,6 +28,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0a);--ink:light-dark(#22140f,#f6ecdf);--soft:light-dark(#6b5048,#cdb8a8);--red:#b3121b;--red2:#7d0b11;--gold:#f2c14e;--green:light-dark(#1d6b3a,#2e8a50);--panel:light-dark(#fbf1e6,#241310);--line:light-dark(#ead8c6,#3a201b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
@@ -56,7 +57,7 @@ h2{font-size:clamp(30px,4.2vw,46px)}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#">Trà OTK</a>
-  <nav class="nav"><a href="#hang-ngay">Uống mỗi ngày</a><a href="#bang-gia">Bảng giá</a><a href="#qua-tet">Quà biếu</a><a href="#doanh-nghiep">Doanh nghiệp</a><a href="#pha-tra">Cách pha</a><a href="#dai-ly">Đại lý</a><a href="#dat-hang">Đặt hàng</a></nav>
+  <nav class="nav"><a href="#hang-ngay">Uống mỗi ngày</a><a href="#bang-gia">Bảng giá</a><a href="#qua-tet">Quà biếu</a><a href="#thiep">Thiệp Tết</a><a href="#doanh-nghiep">Doanh nghiệp</a><a href="#pha-tra">Cách pha</a><a href="#dai-ly">Đại lý</a><a href="#dat-hang">Đặt hàng</a></nav>
   <a class="btn gold" href="https://zalo.me/0349158658">Zalo 0349.158.658</a>
 </div></header>
 
@@ -66,7 +67,7 @@ h2{font-size:clamp(30px,4.2vw,46px)}
 .season .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;text-align:center}
 .season a{color:#7d0b11;font-weight:800}
 </style>
-<div class="season" id="mua"><div class="wrap"><span>Mùa quà Tết 2027: đặt trước 20/1 để kịp giao trước Tết.</span><a href="#doanh-nghiep">Quà Tết doanh nghiệp có báo giá riêng</a></div></div>
+<div class="season" id="mua"><div class="wrap"><span>Mùa quà Tết 2027: đặt trước 20/1 để kịp giao trước Tết.</span><a href="#doanh-nghiep">Quà Tết doanh nghiệp có báo giá riêng</a><a href="#thiep">Tạo thiệp chúc Tết miễn phí</a></div></div>
 
 <style>
 .hero{background:radial-gradient(120% 90% at 70% 30%,#c81c24 0%,var(--red) 45%,var(--red2) 100%);color:#fff7ea}
@@ -195,6 +196,71 @@ h2{font-size:clamp(30px,4.2vw,46px)}
   </div>
 </div></section>
 
+<!-- THIỆP TRI ÂN: khách tự tạo thiệp mang tên mình (vẽ ngay trên máy khách), lưu ảnh hoặc gửi qua Zalo/Facebook.
+     Khách tích "muốn nhận thiệp" thì tên, Zalo, ngày sinh được ghi vào Google Sheet "Đơn hàng Trà OTK", trang "Khách nhận thiệp".
+     Đổi chữ trên thiệp theo mùa ở biến CARD trong script cuối trang. -->
+<style>
+.thiep{background:var(--panel)}
+.thiep .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.thiep .kicker{margin:0 0 8px;color:var(--red);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+:root[data-theme=dark] .thiep .kicker{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .thiep .kicker{color:var(--gold)}}
+.thiep .letter p{max-width:36em}
+.thiep .letter>p:not(.kicker):not(.sign){color:var(--soft);margin:12px 0 0}
+.thiep .sign{margin:14px 0 22px;font-weight:700}
+.thiep form{background:var(--bg)}
+.thiep .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
+.thiep .check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--red)}
+.thiep .preview{position:sticky;top:84px;display:grid;gap:14px}
+.thiep canvas{width:100%;height:auto;aspect-ratio:4/5;border-radius:18px;box-shadow:0 16px 36px rgba(60,0,0,.28);background:#7d0b11}
+.thiep .acts{display:none;flex-wrap:wrap;gap:10px}
+.thiep .acts.on{display:flex}
+.thiep .acts .btn{background:var(--red);color:#fff;flex:1 1 180px}
+.thiep .acts .btn.line{background:transparent;color:var(--ink)}
+.thiep p.ok{margin:0;font-weight:600;color:var(--green);min-height:1.2em}
+@media(max-width:860px){.thiep .wrap{grid-template-columns:minmax(0,1fr)}.thiep .preview{position:static}}
+</style>
+<section class="band thiep" id="thiep"><div class="wrap">
+  <div class="letter">
+    <p class="kicker">Lời tri ân</p>
+    <h2>Tặng anh chị một tấm thiệp Tết</h2>
+    <p>Cảm ơn anh chị đã ghé Trà Thái Nguyên OTK. Mỗi ấm trà được rót ra là một lần người thân ngồi lại bên nhau, và em trân trọng từng lần anh chị chọn trà OTK cho những khoảnh khắc ấy.</p>
+    <p>Tết này, em tặng anh chị tấm thiệp chúc Tết ghi tên anh chị, để gửi tới người thương qua Zalo hay Facebook. Hoàn toàn miễn phí, không cần mua hàng.</p>
+    <p class="sign">Bạch Đằng, Trà Thái Nguyên OTK</p>
+    <form id="tf" novalidate>
+      <div class="row2">
+        <label>Tên anh chị (ký trên thiệp)<input id="t_ten" maxlength="40" autocomplete="name" placeholder="Ví dụ: Gia đình Minh Anh"></label>
+        <label>Gửi tới<input id="t_toi" maxlength="40" placeholder="Ví dụ: Bố mẹ, Anh Hùng"></label>
+      </div>
+      <label>Lời chúc<select id="t_mau">
+        <option value="0">Năm mới an khang, gia đình sum vầy</option>
+        <option value="1">Kính chúc ông bà, cha mẹ</option>
+        <option value="2">Gửi người luôn ở bên mình</option>
+        <option value="3">Gửi đối tác, khách hàng</option>
+        <option value="tu">Tự viết lời chúc</option>
+      </select></label>
+      <label id="t_tu_wrap" hidden>Lời chúc của anh chị<textarea id="t_tu" maxlength="220" placeholder="Viết vài dòng gửi người nhận"></textarea></label>
+      <label class="check"><input type="checkbox" id="t_nhan"><span>Em muốn nhận thiệp chúc mừng sinh nhật và thiệp Tết năm sau từ Trà OTK qua Zalo</span></label>
+      <div class="row2" id="t_more" hidden>
+        <label>Số Zalo<input id="t_sdt" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></label>
+        <label>Ngày sinh (ngày/tháng)<input id="t_ns" inputmode="numeric" maxlength="5" placeholder="Ví dụ 15/08"></label>
+      </div>
+      <label class="hp" aria-hidden="true">Website<input id="t_web" tabindex="-1" autocomplete="off"></label>
+      <p class="err" id="t_err"></p>
+      <button class="btn" type="submit" id="t_go">Tạo thiệp của tôi</button>
+      <p class="note">Số Zalo và ngày sinh chỉ dùng để Trà OTK gửi thiệp chúc mừng. Anh chị nhắn "dừng" là em ngừng gửi.</p>
+    </form>
+  </div>
+  <div class="preview" id="t_preview">
+    <canvas id="card" width="1080" height="1350" role="img" aria-label="Thiệp chúc Tết xem trước, cập nhật theo tên và lời chúc anh chị nhập"></canvas>
+    <div class="acts" id="t_acts">
+      <button class="btn" type="button" id="t_save">Lưu ảnh thiệp</button>
+      <button class="btn line" type="button" id="t_share">Gửi qua Zalo, Facebook</button>
+    </div>
+    <p class="ok" id="t_ok" aria-live="polite"></p>
+  </div>
+</div></section>
+
 <style>
 .biz{background:var(--red);color:#fff7ea}
 .biz .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -301,6 +367,7 @@ form .btn{background:var(--red);color:#fff;width:100%}
 .msg .acts .btn.line{background:transparent;color:var(--ink)}
 .msg .ok{margin:0 0 10px;font-weight:700;color:var(--green)}
 .msg .ok.warn{color:#b3121b}
+.msg .ok a{color:var(--red);font-weight:800}
 form .note{margin:0;font-size:13px;color:var(--soft);text-align:center}
 form .btn[disabled]{opacity:.6}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -392,9 +459,17 @@ form .btn[disabled]{opacity:.6}
     const note = $("okNote");
     note.className = ok ? "ok" : "ok warn";
     note.textContent = ok
-      ? "Em đã nhận đơn của anh chị, sẽ gọi lại sớm để báo giá và hẹn ngày giao. Cần nhanh hơn, anh chị gửi thêm tin nhắn dưới đây qua Zalo."
+      ? "Cảm ơn anh chị " + d.ten + " đã tin chọn Trà Thái Nguyên OTK. Em đã nhận đơn, sẽ gọi lại sớm để báo giá và hẹn ngày giao. Cần nhanh hơn, anh chị gửi thêm tin nhắn dưới đây qua Zalo."
       : "Đơn chưa gửi được do lỗi mạng. Anh chị sao chép tin nhắn dưới đây và gửi qua Zalo giúp em.";
-    if (ok) f.reset();
+    if (ok) {
+      try { localStorage.setItem("traotk_ten", d.ten); } catch (err) {}
+      const gift = document.createElement("a");
+      gift.href = "#thiep";
+      gift.textContent = "Nhận tấm thiệp chúc Tết em tặng anh chị";
+      gift.addEventListener("click", () => { if (!$("t_ten").value) $("t_ten").value = d.ten; if (window.veThiep) window.veThiep(); });
+      note.append(document.createElement("br"), gift);
+      f.reset();
+    }
     $("msg").classList.add("on");
     $("copyNote").textContent = "";
     $("msg").scrollIntoView({behavior: "smooth", block: "center"});
@@ -403,6 +478,191 @@ form .btn[disabled]{opacity:.6}
     const t = $("msgText").textContent;
     try { await navigator.clipboard.writeText(t); $("copyNote").textContent = "Đã sao chép. Mở Zalo và dán vào khung chat."; }
     catch (err) { $("copyNote").textContent = "Máy không cho sao chép tự động. Anh chị nhấn giữ đoạn tin nhắn để sao chép."; }
+  });
+}
+</script>
+
+<script>
+{
+  /* Chữ trên thiệp: đổi theo mùa (Tết, Trung thu, 20/11...). */
+  const CARD = {
+    nhan: "TRÀ THÁI NGUYÊN OTK",
+    dong1: "Chúc Mừng",
+    dong2: "Năm Mới",
+    phu: "Xuân Đinh Mùi 2027",
+    chan: "hoangbachdang.com/tra-otk",
+    loi: [
+      "Năm mới an khang, gia đình sum vầy. Chúc mỗi sớm mai bên chén trà đều là một ngày bình an.",
+      "Kính chúc ông bà, cha mẹ năm mới mạnh khỏe, sống vui bên con cháu, mỗi ngày đều thảnh thơi.",
+      "Cảm ơn vì đã luôn ở bên. Chúc năm mới nhiều niềm vui, công việc hanh thông, lòng luôn an yên.",
+      "Kính chúc anh chị và gia đình năm mới vạn sự như ý, làm ăn phát đạt, an vui trọn vẹn."
+    ]
+  };
+  const $ = id => document.getElementById(id);
+  const cv = $("card"), cx = cv.getContext("2d");
+  const W = 1080, H = 1350, GOLD = "#f2c14e", CREAM = "#fff3dc";
+  const FONTS = ['130px "Alfa Slab One"', '600 40px "Be Vietnam Pro"', '500 46px "Be Vietnam Pro"', '700 64px "Dancing Script"'];
+  let fontsReady = null;
+  const loadFonts = () => fontsReady || (fontsReady = Promise.all(FONTS.map(f => document.fonts.load(f, "Chúc Mừng Năm Mới ăâđêôơư ẢẠẰẶỄỘỜỢỨỰ"))).catch(() => {}));
+
+  const loiChuc = () => $("t_mau").value === "tu" ? ($("t_tu").value.trim() || "Viết lời chúc của anh chị ở đây.") : CARD.loi[+$("t_mau").value];
+
+  function wrap(text, maxW) {
+    const words = text.split(/\s+/), lines = [];
+    let line = "";
+    for (const w of words) {
+      const t = line ? line + " " + w : w;
+      if (cx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  function fit(text, font, size, maxW) {
+    do { cx.font = font.replace("{s}", size); size -= 2; } while (cx.measureText(text).width > maxW && size > 20);
+  }
+  function flower(x, y, r, rot) {
+    cx.save(); cx.translate(x, y); cx.rotate(rot);
+    cx.fillStyle = "#f7c933";
+    for (let i = 0; i < 5; i++) { cx.beginPath(); cx.ellipse(0, -r * .62, r * .46, r * .58, 0, 0, Math.PI * 2); cx.fill(); cx.rotate(Math.PI * 2 / 5); }
+    cx.fillStyle = "#e0861a"; cx.beginPath(); cx.arc(0, 0, r * .26, 0, Math.PI * 2); cx.fill();
+    cx.fillStyle = "#b3121b";
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; cx.beginPath(); cx.arc(Math.cos(a) * r * .36, Math.sin(a) * r * .36, r * .06, 0, Math.PI * 2); cx.fill(); }
+    cx.restore();
+  }
+  function branch(pts, width) {
+    cx.strokeStyle = "#4a2312"; cx.lineCap = "round"; cx.lineJoin = "round";
+    for (let i = 1; i < pts.length; i++) {
+      cx.lineWidth = width * (1 - (i - 1) / pts.length);
+      cx.beginPath(); cx.moveTo(pts[i - 1][0], pts[i - 1][1]); cx.lineTo(pts[i][0], pts[i][1]); cx.stroke();
+    }
+  }
+  function lantern(x, y, s) {
+    cx.strokeStyle = GOLD; cx.lineWidth = 3;
+    cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, y - 62 * s); cx.stroke();
+    cx.fillStyle = GOLD; cx.fillRect(x - 26 * s, y - 64 * s, 52 * s, 12 * s); cx.fillRect(x - 26 * s, y + 52 * s, 52 * s, 12 * s);
+    const g = cx.createRadialGradient(x - 18 * s, y - 14 * s, 6 * s, x, y, 70 * s);
+    g.addColorStop(0, "#ff5a4a"); g.addColorStop(1, "#a80d16");
+    cx.fillStyle = g; cx.beginPath(); cx.ellipse(x, y, 62 * s, 56 * s, 0, 0, Math.PI * 2); cx.fill();
+    cx.strokeStyle = "rgba(242,193,78,.75)"; cx.lineWidth = 2.5;
+    for (const k of [-.55, 0, .55]) { cx.beginPath(); cx.ellipse(x, y, 62 * s * Math.abs(k || .02), 56 * s, 0, 0, Math.PI * 2); cx.stroke(); }
+    cx.strokeStyle = GOLD; cx.lineWidth = 2;
+    for (let i = -3; i <= 3; i++) { cx.beginPath(); cx.moveTo(x + i * 4 * s, y + 64 * s); cx.lineTo(x + i * 4 * s, y + 104 * s); cx.stroke(); }
+  }
+
+  function draw() {
+    const ten = $("t_ten").value.trim() || "Tên anh chị";
+    const toi = $("t_toi").value.trim();
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.textAlign = "center"; cx.textBaseline = "alphabetic";
+    const bg = cx.createRadialGradient(540, 520, 60, 540, 600, 980);
+    bg.addColorStop(0, "#d42a2c"); bg.addColorStop(.5, "#b3121b"); bg.addColorStop(1, "#650910");
+    cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
+    // đốm sáng
+    for (let i = 0; i < 26; i++) {
+      const x = (i * 397 + 113) % W, y = (i * 271 + 89) % H, r = 10 + (i * 37) % 46;
+      cx.fillStyle = "rgba(255,214,120," + (0.05 + (i % 5) * 0.025) + ")";
+      cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+    }
+    // khung vàng
+    cx.strokeStyle = GOLD; cx.lineWidth = 6; cx.strokeRect(34, 34, W - 68, H - 68);
+    cx.lineWidth = 2; cx.strokeRect(52, 52, W - 104, H - 104);
+    for (const [x, y] of [[52, 52], [W - 52, 52], [52, H - 52], [W - 52, H - 52]]) {
+      cx.save(); cx.translate(x, y); cx.rotate(Math.PI / 4); cx.fillStyle = GOLD; cx.fillRect(-11, -11, 22, 22); cx.restore();
+    }
+    // cành mai góc trái, góc phải dưới
+    branch([[40, 330], [120, 250], [210, 190], [300, 120], [390, 80]], 16);
+    branch([[160, 215], [150, 140], [175, 80]], 8);
+    branch([[40, H - 96], [110, H - 138], [180, H - 166], [228, H - 210]], 11);
+    branch([[W - 40, H - 96], [W - 110, H - 138], [W - 180, H - 166], [W - 228, H - 210]], 11);
+    [[120, 250, 30, .2], [210, 190, 34, .9], [300, 122, 28, .4], [392, 80, 24, 1.1], [150, 140, 22, .6], [176, 80, 20, .1], [250, 230, 18, .3], [62, 300, 22, .7],
+     [110, H - 138, 24, .5], [180, H - 166, 20, 1.2], [226, H - 210, 17, .3], [72, H - 112, 18, .9],
+     [W - 110, H - 138, 24, .1], [W - 180, H - 166, 20, .8], [W - 226, H - 210, 17, 1.4], [W - 72, H - 112, 18, .4]]
+      .forEach(([x, y, r, a]) => flower(x, y, r, a));
+    lantern(W - 230, 190, 1); lantern(W - 110, 140, .78);
+    // chữ
+    cx.fillStyle = GOLD; cx.font = '700 30px "Be Vietnam Pro", sans-serif';
+    if ("letterSpacing" in cx) cx.letterSpacing = "6px";
+    cx.fillText(CARD.nhan, W / 2, 270);
+    if ("letterSpacing" in cx) cx.letterSpacing = "0px";
+    cx.shadowColor = "rgba(60,0,0,.45)"; cx.shadowOffsetY = 6; cx.shadowBlur = 10;
+    fit(CARD.dong1, '{s}px "Alfa Slab One", Georgia, serif', 104, 860); cx.fillText(CARD.dong1, W / 2, 400);
+    fit(CARD.dong2, '{s}px "Alfa Slab One", Georgia, serif', 128, 900); cx.fillText(CARD.dong2, W / 2, 530);
+    cx.shadowColor = "transparent"; cx.shadowBlur = 0; cx.shadowOffsetY = 0;
+    cx.fillStyle = CREAM; cx.font = '600 40px "Be Vietnam Pro", sans-serif';
+    cx.fillText(CARD.phu, W / 2, 600);
+    cx.strokeStyle = GOLD; cx.lineWidth = 2;
+    cx.beginPath(); cx.moveTo(330, 650); cx.lineTo(510, 650); cx.moveTo(570, 650); cx.lineTo(750, 650); cx.stroke();
+    cx.save(); cx.translate(540, 650); cx.rotate(Math.PI / 4); cx.fillStyle = GOLD; cx.fillRect(-9, -9, 18, 18); cx.restore();
+    let y = 735;
+    if (toi) {
+      cx.fillStyle = GOLD; fit("Kính gửi " + toi, '700 {s}px "Dancing Script", cursive', 58, 840);
+      cx.fillText("Kính gửi " + toi, W / 2, y); y += 78;
+    } else y += 20;
+    cx.fillStyle = CREAM;
+    let size = 46, lines;
+    do { cx.font = '500 ' + size + 'px "Be Vietnam Pro", sans-serif'; lines = wrap(loiChuc(), 820); size -= 3; } while (lines.length > 5 && size > 28);
+    const lh = Math.round((size + 3) * 1.42);
+    lines.slice(0, 6).forEach((l, i) => cx.fillText(l, W / 2, y + i * lh));
+    const sy = Math.min(Math.max(y + (Math.min(lines.length, 6) - 1) * lh + 110, 1090), 1150);
+    cx.fillStyle = GOLD; fit(ten + " kính chúc", '700 {s}px "Dancing Script", cursive', 68, 540);
+    cx.fillText(ten + " kính chúc", W / 2, sy);
+    cx.fillStyle = "rgba(255,243,220,.72)"; cx.font = '500 24px "Be Vietnam Pro", sans-serif';
+    cx.fillText(CARD.chan, W / 2, H - 82);
+  }
+
+  let timer = 0;
+  const redraw = () => { clearTimeout(timer); timer = setTimeout(() => loadFonts().then(draw), 80); };
+  window.veThiep = redraw;
+  ["t_ten", "t_toi", "t_tu"].forEach(id => $(id).addEventListener("input", redraw));
+  $("t_mau").addEventListener("change", () => { $("t_tu_wrap").hidden = $("t_mau").value !== "tu"; redraw(); });
+  $("t_nhan").addEventListener("change", () => { $("t_more").hidden = !$("t_nhan").checked; });
+  try { const n = localStorage.getItem("traotk_ten"); if (n) $("t_ten").value = n; } catch (err) {}
+  draw();
+  loadFonts().then(draw);
+
+  const fileName = () => "thiep-chuc-tet-" + ($("t_ten").value.trim() || "tra-otk").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() + ".jpg";
+  const toBlob = () => new Promise(r => cv.toBlob(r, "image/jpeg", 0.92));
+  async function save() {
+    const b = await toBlob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = fileName();
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $("t_ok").textContent = "Đã lưu ảnh thiệp vào máy. Anh chị mở Zalo hoặc Facebook và gửi ảnh vừa lưu.";
+  }
+  $("t_save").addEventListener("click", save);
+  $("t_share").addEventListener("click", async () => {
+    try {
+      const file = new File([await toBlob()], fileName(), { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "Thiệp chúc Tết" });
+        $("t_ok").textContent = "Thiệp đã sẵn sàng gửi đi. Chúc anh chị một mùa Tết đầm ấm.";
+        return;
+      }
+    } catch (err) { if (err && err.name === "AbortError") return; }
+    save();
+  });
+
+  $("tf").addEventListener("submit", async e => {
+    e.preventDefault();
+    const ten = $("t_ten").value.trim();
+    if (!ten) { $("t_err").textContent = "Anh chị cho em xin tên để ký trên thiệp."; $("t_ten").focus(); return; }
+    if ($("t_mau").value === "tu" && !$("t_tu").value.trim()) { $("t_err").textContent = "Anh chị viết vài dòng lời chúc giúp em."; $("t_tu").focus(); return; }
+    const nhan = $("t_nhan").checked, sdt = $("t_sdt").value.trim(), digits = sdt.replace(/\D/g, ""), ns = $("t_ns").value.trim();
+    if (nhan && (digits.length < 9 || digits.length > 11)) { $("t_err").textContent = "Số Zalo chưa đúng, anh chị kiểm tra giúp em."; $("t_sdt").focus(); return; }
+    if (nhan && ns && !/^\d{1,2}\s*[\/.\-]\s*\d{1,2}$/.test(ns)) { $("t_err").textContent = "Ngày sinh ghi theo dạng ngày/tháng, ví dụ 15/08."; $("t_ns").focus(); return; }
+    $("t_err").textContent = "";
+    try { localStorage.setItem("traotk_ten", ten); } catch (err) {}
+    await loadFonts(); draw();
+    $("t_acts").classList.add("on");
+    $("t_ok").textContent = "Thiệp của anh chị đã xong. Lưu ảnh hoặc gửi ngay cho người thương.";
+    $("t_preview").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (nhan) {
+      try {
+        const r = await fetch("/api/tra-don", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ loai: "thiep", ten, sdt, ns, toi: $("t_toi").value.trim(), loichuc: loiChuc(), web: $("t_web").value }) });
+        if (r.ok) $("t_ok").textContent = "Thiệp của anh chị đã xong. Em đã ghi nhớ Zalo" + (ns ? " và ngày sinh" : "") + " của anh chị để gửi lời chúc vào những ngày đặc biệt.";
+      } catch (err) {}
+    }
   });
 }
 </script>
