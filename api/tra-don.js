@@ -2,7 +2,7 @@
 // Mỗi bản ghi được ghi vào 2 nơi:
 //   1. Google Sheet "Đơn hàng Trà OTK" của chủ trang, qua Apps Script (mã nguồn: tools/tra-otk-sheet.gs). Script cũng gửi email báo đơn mới.
 //   2. Upstash Redis (cùng kho với /api/qlch), làm bản lưu dự phòng 2.000 đơn gần nhất nếu Google lỗi.
-// POST (JSON) đơn hàng: {ten, sdt, nhucau, sl, dc, gc, web}. "web" là ô bẫy máy spam, người thật để trống.
+// POST (JSON) đơn hàng: {ten, sdt, loaitra: [..], nhucau, sl, dc, gc, web}. "web" là ô bẫy máy spam, người thật để trống.
 // POST (JSON) khách nhận thiệp: {loai: "thiep", ten, sdt, ns (ngày/tháng sinh), toi (người nhận thiệp), loichuc, web}.
 // GET ?ping=1: báo kho dự phòng và Google Sheet đã nối chưa, không trả dữ liệu.
 // GET kèm header x-key: trả bản lưu dự phòng (chỉ chủ trang giữ mã; ở đây chỉ có mã băm SHA-256).
@@ -13,6 +13,7 @@ const LIST = 'tra:don';
 const LIST_THIEP = 'tra:thiep';
 const MAX = 2000;
 const READ_HASH = 'a2f507b7f147235ee4b60fce01bfa4a72d4fd2b859dd0908cc18758ee5f94663';
+const LOAI_TRA = ['Trà Đinh', 'Nõn Tôm', 'Móc Câu Đặc Biệt', 'Móc Câu', 'Trà Búp Loại 1', 'Trà Búp Loại 2', 'Hàng đặt', 'Chưa biết, nhờ tư vấn'];
 const NHUCAU = ['Trà uống mỗi ngày (theo gói, theo ký)', 'Quà biếu gia đình', 'Quà tặng doanh nghiệp', 'Làm đại lý', 'Hỏi giá các loại trà'];
 
 function redisCfg() {
@@ -98,6 +99,7 @@ function cleanOrder(b) {
     t: now(),
     ten,
     sdt,
+    loaitra: (Array.isArray(b.loaitra) ? b.loaitra : [b.loaitra]).filter((x) => LOAI_TRA.includes(x)).filter((x, i, a) => a.indexOf(x) === i).join(', '),
     nhucau: NHUCAU.includes(b.nhucau) ? b.nhucau : NHUCAU[4],
     sl: text(b.sl, 80),
     dc: text(b.dc, 200),
