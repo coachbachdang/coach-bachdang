@@ -7,7 +7,7 @@ var EMAIL = 'hoangbachdang@gmail.com';
 var TZ = 'Asia/Ho_Chi_Minh';
 var TABS = {
   don: { name: 'Đơn hàng', head: ['Thời gian', 'Họ tên', 'SĐT', 'Loại trà', 'Nhu cầu', 'Số lượng', 'Địa chỉ nhận', 'Ghi chú', 'Trạng thái', 'Mã đơn'] },
-  thiep: { name: 'Khách nhận thiệp', head: ['Thời gian', 'Họ tên', 'SĐT/Zalo', 'Ngày sinh (ngày/tháng)', 'Thiệp gửi tới', 'Lời chúc', 'Mã'] }
+  thiep: { name: 'Khách nhận thiệp', head: ['Thời gian', 'Họ tên', 'SĐT/Zalo', 'Ngày sinh', 'Thiệp gửi tới', 'Lời chúc', 'Mã'] }
 };
 
 // Chặn chuỗi bị Google Sheet hiểu thành công thức, giữ số 0 đầu số điện thoại.

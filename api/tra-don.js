@@ -3,7 +3,7 @@
 //   1. Google Sheet "Đơn hàng Trà OTK" của chủ trang, qua Apps Script (mã nguồn: tools/tra-otk-sheet.gs). Script cũng gửi email báo đơn mới.
 //   2. Upstash Redis (cùng kho với /api/qlch), làm bản lưu dự phòng 2.000 đơn gần nhất nếu Google lỗi.
 // POST (JSON) đơn hàng: {ten, sdt, loaitra: [..], nhucau, sl, dc, gc, web}. "web" là ô bẫy máy spam, người thật để trống.
-// POST (JSON) khách nhận thiệp: {loai: "thiep", ten, sdt, ns (ngày/tháng sinh), toi (người nhận thiệp), loichuc, web}.
+// POST (JSON) khách nhận thiệp: {loai: "thiep", ten, sdt, ns (ngày/tháng hoặc ngày/tháng/năm sinh), toi (người nhận thiệp), loichuc, web}.
 // GET ?ping=1: báo kho dự phòng và Google Sheet đã nối chưa, không trả dữ liệu.
 // GET kèm header x-key: trả bản lưu dự phòng (chỉ chủ trang giữ mã; ở đây chỉ có mã băm SHA-256).
 const crypto = require('crypto');
@@ -75,8 +75,9 @@ function cleanCard(b) {
   const sdt = text(b.sdt, 20);
   const digits = sdt.replace(/\D/g, '');
   if (!ten || digits.length < 9 || digits.length > 11) return null;
-  const m = text(b.ns, 10).match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})$/);
-  const ns = m && +m[1] >= 1 && +m[1] <= 31 && +m[2] >= 1 && +m[2] <= 12 ? ('0' + m[1]).slice(-2) + '/' + ('0' + m[2]).slice(-2) : '';
+  const m = text(b.ns, 12).match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[\/.\-]\s*(\d{4}))?$/);
+  const year = m && m[3] && +m[3] >= 1900 && +m[3] <= new Date().getFullYear() ? '/' + m[3] : '';
+  const ns = m && +m[1] >= 1 && +m[1] <= 31 && +m[2] >= 1 && +m[2] <= 12 ? ('0' + m[1]).slice(-2) + '/' + ('0' + m[2]).slice(-2) + year : '';
   return {
     loai: 'thiep',
     id: Date.now().toString(36) + crypto.randomBytes(3).toString('hex'),
