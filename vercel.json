@@ -77,21 +77,6 @@
       "source": "/output/tramocotk/:path*",
       "destination": "https://tramocotk.vercel.app/:path*",
       "permanent": false
-    },
-    {
-      "source": "/tra-otk",
-      "destination": "https://tramocotk.vercel.app/",
-      "permanent": false
-    },
-    {
-      "source": "/tra-otk/",
-      "destination": "https://tramocotk.vercel.app/",
-      "permanent": false
-    },
-    {
-      "source": "/tra-otk/img/:path*",
-      "destination": "https://tramocotk.vercel.app/img/:path*",
-      "permanent": false
     }
   ]
 }
