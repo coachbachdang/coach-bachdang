@@ -1,5 +1,7 @@
 """Tạo trang Trà Mộc OTK ở tên miền riêng tramocotk.vercel.app từ trang gốc tra-otk/index.html.
 
+Trang Trà Mộc OTK không ghi tên Bạch Đằng ở bất cứ đâu khách nhìn thấy (chữ, ảnh, thẻ chia sẻ).
+
 output/tramocotk/ là Root Directory của dự án Vercel tên "tramocotk" (nhóm ageas-life, cùng kho GitHub này,
 nối ngày 15/12/2026; Framework Preset: Other).
 Thư mục chỉ chứa index.html đã đổi địa chỉ, 404.html và vercel.json. Ảnh (/tra-otk/img/...) và
@@ -22,6 +24,7 @@ REPLACE = [
     ('<link rel="canonical" href="https://hoangbachdang.com/tra-otk">', f'<link rel="canonical" href="{BASE}/">'),
     ('<meta property="og:url" content="https://hoangbachdang.com/tra-otk">', f'<meta property="og:url" content="{BASE}/">'),
     ('chan: "hoangbachdang.com/tra-otk",', f'chan: "{SLUG}.vercel.app",'),
+    ('<meta property="og:image" content="https://hoangbachdang.com/tra-otk/img/og.jpg">', f'<meta property="og:image" content="{BASE}/tra-otk/img/og.jpg">'),
 ]
 
 VERCEL = {
