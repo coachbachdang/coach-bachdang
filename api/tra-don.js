@@ -1,4 +1,4 @@
-// Đơn đặt hàng và khách nhận thiệp Trà Thái Nguyên OTK — form ở hoangbachdang.com/tra-otk.
+// Đơn đặt hàng và khách nhận thiệp Trà Thái Nguyên OTK — form ở tramocotk.vercel.app (dự án Vercel riêng, gọi API này qua rewrite).
 // Mỗi bản ghi được ghi vào 2 nơi:
 //   1. Google Sheet "Đơn hàng Trà OTK" của chủ trang, qua Apps Script (mã nguồn: tools/tra-otk-sheet.gs). Script cũng gửi email báo đơn mới.
 //   2. Upstash Redis (cùng kho với /api/qlch), làm bản lưu dự phòng 2.000 đơn gần nhất nếu Google lỗi.
