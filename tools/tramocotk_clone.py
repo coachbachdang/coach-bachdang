@@ -1,6 +1,7 @@
 """Tạo trang Trà Mộc OTK ở tên miền riêng tramocotk.vercel.app từ trang gốc tra-otk/index.html.
 
-output/tramocotk/ là Root Directory của dự án Vercel tên "tramocotk" (cùng kho GitHub này).
+output/tramocotk/ là Root Directory của dự án Vercel tên "tramocotk" (nhóm ageas-life, cùng kho GitHub này,
+nối ngày 15/12/2026; Framework Preset: Other).
 Thư mục chỉ chứa index.html đã đổi địa chỉ, 404.html và vercel.json. Ảnh (/tra-otk/img/...) và
 API đặt hàng, nhận thiệp (/api/tra-don) lấy thẳng từ hoangbachdang.com qua rewrite, nên đơn hàng
 vẫn về cùng Google Sheet "Đơn hàng Trà OTK" và email báo đơn.
