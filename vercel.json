@@ -72,6 +72,11 @@
       "source": "/output/bcons-thuhuong/:path*",
       "destination": "https://bcons-thuhuong.vercel.app/:path*",
       "permanent": false
+    },
+    {
+      "source": "/output/tramocotk/:path*",
+      "destination": "https://tramocotk.vercel.app/:path*",
+      "permanent": false
     }
   ]
 }

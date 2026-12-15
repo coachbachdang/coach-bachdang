@@ -1,0 +1,24 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/tra-otk/img/:path*",
+      "destination": "https://hoangbachdang.com/tra-otk/img/:path*"
+    },
+    {
+      "source": "/api/tra-don",
+      "destination": "https://hoangbachdang.com/api/tra-don"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

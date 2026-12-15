@@ -130,11 +130,12 @@ module.exports = async (req, res) => {
     let saved = false;
     if (redisCfg()) {
       try {
-        // Chặn gửi dồn: tối đa 6 đơn mỗi 10 phút từ một kết nối. Khóa đếm là mã băm, tự xóa.
-        const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+        // Chặn gửi dồn: tối đa 20 đơn mỗi 10 phút từ một kết nối (trang tramocotk.vercel.app gửi qua rewrite,
+        // nhiều khách có thể chung một địa chỉ chuyển tiếp). Khóa đếm là mã băm, tự xóa.
+        const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim();
         const rl = 'tra:don:rl:' + crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16);
         const r = await redis('/pipeline', [['INCR', rl], ['EXPIRE', rl, '600']]);
-        if (r[0] && r[0].result > 6) return res.status(429).json({ ok: false, error: 'rate' });
+        if (r[0] && r[0].result > 20) return res.status(429).json({ ok: false, error: 'rate' });
         const list = card ? LIST_THIEP : LIST;
         await redis('/pipeline', [['LPUSH', list, JSON.stringify(o)], ['LTRIM', list, '0', String(MAX - 1)]]);
         saved = true;
