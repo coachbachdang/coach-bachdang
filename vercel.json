@@ -24,6 +24,14 @@
     {
       "source": "/qlch/",
       "destination": "/qlch/index.html"
+    },
+    {
+      "source": "/bcls",
+      "destination": "/bcls/index.html"
+    },
+    {
+      "source": "/bcls/",
+      "destination": "/bcls/index.html"
     }
   ],
   "headers": [
