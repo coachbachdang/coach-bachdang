@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bát Cực Linh Số</title>
-<meta name="claude:search" content="Ứng dụng học và luận số theo phương pháp Bát Cực Linh Số: nhập số điện thoại hoặc biển số để tách cặp số, xem 8 sao (Thiên Y, Sinh Khí, Diên Niên, Phục Vị, Tuyệt Mệnh, Họa Hại, Ngũ Quỷ, Lục Sát), mức năng lượng và quy luật khắc chế. Có diễn giải chuyên sâu từng sao, chuỗi nhân quả giữa các cặp, so sánh nhiều số, báo cáo in cho khách tải về dạng PDF, ma trận 64 cặp, thẻ tra cứu 8 sao, bài luyện trắc nghiệm và tóm tắt sách, mỗi quy tắc gắn nhãn Sách hoặc Tham khảo. Nền trắng, dải mực tàu với núi và dấu son đỏ; giống công cụ xem phong thủy sim số.">
+<meta name="claude:search" content="Ứng dụng học và luận số theo phương pháp Bát Cực Linh Số: nhập số điện thoại hoặc biển số để tách cặp số, xem 8 sao (Thiên Y, Sinh Khí, Diên Niên, Phục Vị, Tuyệt Mệnh, Họa Hại, Ngũ Quỷ, Lục Sát), mức năng lượng và quy luật khắc chế. Giao diện chia tab. Có diễn giải chuyên sâu từng sao, chuỗi nhân quả giữa các cặp, so sánh nhiều số, báo cáo in cho khách tải về dạng PDF, ma trận 64 cặp, thẻ tra cứu 8 sao, bài luyện trắc nghiệm và tóm tắt sách, mỗi quy tắc gắn nhãn Sách hoặc Tham khảo. Nền trắng, dải mực tàu với núi và dấu son đỏ; giống công cụ xem phong thủy sim số.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#15171c,#ecebe6);--mute:light-dark(#585d68,#a6aab3);--line:light-dark(#e3e1dc,#2c2f37);--panel:light-dark(#f5f4f1,#1a1c22);--seal:light-dark(#c8102e,#ff5c55);--night:#1b1f31;--paper:#f3f1ea}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -35,15 +35,24 @@ button{font:inherit;color:inherit;min-height:44px;border-radius:10px;cursor:poin
 
 <style>
 header{background:var(--night);color:var(--paper);position:relative;overflow:hidden;padding-bottom:0}
-header .wrap{position:relative;z-index:1;padding-bottom:clamp(56px,8vw,96px)}
-header p{color:#c9c7d6;margin:12px 0 0}
-header .cn{color:#ff6b5f;font-size:20px;display:block;margin-bottom:6px;letter-spacing:.08em}
-header svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(70px,11vw,130px)}
-.sun{position:absolute;right:max(7vw,20px);top:28px;width:clamp(36px,5vw,56px);aspect-ratio:1;border-radius:50%;background:#e0352c}
-nav{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:12px 10px;white-space:nowrap}
-nav a:hover{color:var(--seal)}
+header.band{padding-top:clamp(18px,3vw,34px)}
+header .wrap{position:relative;z-index:1;padding-bottom:clamp(34px,5vw,58px)}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{color:#c9c7d6;margin:8px 0 0;font-size:15px}
+header .cn{color:#ff6b5f;font-size:17px;display:block;margin-bottom:4px;letter-spacing:.08em}
+header svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(40px,6vw,72px)}
+.sun{position:absolute;right:max(7vw,20px);top:20px;width:clamp(30px,4vw,48px);aspect-ratio:1;border-radius:50%;background:#e0352c}
+.tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 14px -12px rgba(0,0,0,.35)}
+.tabs .scroll{display:flex;gap:6px;align-items:center;max-width:1240px;margin:0 auto;padding:8px max(4vw,12px);scrollbar-width:none}
+.tabs .scroll::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:99px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;border:1px solid transparent}
+.tabs a:hover{border-color:var(--line)}
+.tabs a[aria-current=page]{background:var(--seal);color:#fff}
+.tabs .sep{flex:none;width:1px;height:24px;background:var(--line);margin:0 4px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600;background:var(--bg)}
+.pager a.nx{background:var(--seal);border-color:var(--seal);color:#fff}
+#khac .pager{border-color:#353a55}#khac .pager a:not(.nx){background:#262b44;border-color:#353a55}
 </style>
 <header class="band">
   <div class="sun" aria-hidden="true"></div>
@@ -58,8 +67,8 @@ nav a:hover{color:var(--seal)}
     <path d="M0 118 C160 104 300 122 460 110 C620 98 760 124 920 112 C1040 104 1120 116 1200 110 L1200 130 L0 130Z" fill="var(--bg)"/>
   </svg>
 </header>
-<nav aria-label="Mục lục"><div class="scroll">
-  <a href="#luan">Luận số</a><a href="#sosanh">So sánh</a><a href="#matran">Ma trận 64 cặp</a><a href="#sao">8 sao</a><a href="#khac">Khắc chế</a><a href="#luyen">Luyện tập</a><a href="#baocao">Báo cáo in</a><a href="#tomtat">Tóm tắt sách</a><a href="#doichieu">Đối chiếu</a><a href="#nguon">Nguồn</a>
+<nav class="tabs" id="tabs" aria-label="Các phần của app"><div class="scroll" id="tabbar">
+  <a href="#luan" data-t="luan">Luận số</a><a href="#sosanh" data-t="sosanh">So sánh</a><a href="#baocao" data-t="baocao">Báo cáo in</a><span class="sep"></span><a href="#matran" data-t="matran">Ma trận 64 cặp</a><a href="#sao" data-t="sao">8 sao</a><a href="#khac" data-t="khac">Khắc chế</a><a href="#luyen" data-t="luyen">Luyện tập</a><a href="#tomtat" data-t="tomtat">Tóm tắt sách</a><a href="#nguon" data-t="nguon">Nguồn</a>
 </div></nav>
 
 <style>
@@ -112,7 +121,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .dim{color:var(--mute);font-size:14px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--seal);color:#fff;text-decoration:none;font-weight:600}
 </style>
-<section class="band" id="luan"><div class="wrap">
+<section class="band panel" id="luan"><div class="wrap">
   <h2>Luận một dãy số</h2>
   <label for="num">Số điện thoại, biển số xe hoặc dãy chữ – số</label>
   <div class="inrow"><input id="num" autocomplete="off" autocapitalize="characters" spellcheck="false" value="0555 868 139"></div>
@@ -133,7 +142,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .mini{height:8px;border-radius:4px;background:var(--seal);margin:4px 0 6px;max-width:140px;overflow:hidden}
 .mini i{display:block;height:100%;background:light-dark(#2a7a4b,#5fc58a)}
 </style>
-<section class="band" id="sosanh"><div class="wrap">
+<section class="band panel" id="sosanh"><div class="wrap">
   <h2>So sánh nhiều số</h2>
   <p class="lead">Đặt các số cạnh nhau để chọn số hoặc cải số: tỷ lệ cát – hung, sao nổi bật, hung tinh còn cần sao chế, cặp cuối và 0/5.</p>
   <label for="cmp" style="display:block;font-weight:600;margin-bottom:6px">Mỗi dòng một số, tối đa 6 số</label>
@@ -159,7 +168,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .detail dt{color:var(--mute);font-size:14px}
 .detail dd{margin:0}
 </style>
-<section class="band" id="matran"><div class="wrap">
+<section class="band panel" id="matran"><div class="wrap">
   <h2>Ma trận 64 cặp số</h2>
   <p class="lead">Hàng là chữ số đứng trước, cột là chữ số đứng sau. Chạm một ô để xem chi tiết; chạm tên sao để tô sáng 8 cặp của sao đó. Mẹo nhớ: hàng số 1 chính là 8 cặp mạnh nhất của 8 sao, cộng thêm 22 cho Phục Vị; ô có hai chữ số cùng nhóm 1-3-4-9 hoặc 2-6-7-8 luôn là cát tinh.</p>
   <div class="chips" id="chips"></div>
@@ -182,7 +191,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .lvl svg{color:var(--c)}
 .lvl b{letter-spacing:.06em}
 </style>
-<section class="band" id="sao"><div class="wrap">
+<section class="band panel" id="sao"><div class="wrap">
   <h2>8 sao: ý nghĩa, ngũ hành, mức năng lượng</h2>
   <p class="lead">4 cát tinh: Thiên Y, Sinh Khí, Diên Niên, Phục Vị. 4 hung tinh: Tuyệt Mệnh, Họa Hại, Ngũ Quỷ, Lục Sát. Mỗi sao có đúng 8 cặp số, chia 4 mức năng lượng: mạnh, khá, trung, yếu.</p>
   <div class="cards" id="cards"></div>
@@ -200,7 +209,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .flip b{display:block;font-size:18px}
 .flip span{font-size:15px;color:#c9c7d6}
 </style>
-<section class="band" id="khac"><div class="wrap">
+<section class="band panel" id="khac"><div class="wrap">
   <h2>Quy luật khắc chế (tr. 22–23)</h2>
   <p class="lead">Mỗi hung tinh có cát tinh chế hóa. Khi luận một dãy số, xét xem hung tinh xuất hiện đã có sao chế đi cùng hay chưa.</p>
   <div class="rule"><b>Thiên Y</b><span class="arw">chế hóa →</span><b class="r">Tuyệt Mệnh</b></div>
@@ -234,7 +243,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .fb{min-height:52px;margin-top:14px}
 #next{background:var(--seal);color:#fff;border-color:var(--seal);font-weight:600;margin-top:6px}
 </style>
-<section class="band" id="luyen"><div class="wrap">
+<section class="band panel" id="luyen"><div class="wrap">
   <h2>Luyện thuộc 64 cặp</h2>
   <p class="lead">Mỗi câu ra một cặp số ngẫu nhiên. Chọn sao, hoặc chọn mức năng lượng, rồi xem đáp án kèm từ khóa của sao.</p>
   <div class="quiz">
@@ -261,7 +270,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .abc div{background:var(--bg);border-radius:8px;text-align:center;padding:6px 0;font-weight:800}
 .abc small{display:block;font-size:13px;color:var(--mute);font-weight:600}
 </style>
-<section class="band" id="tomtat"><div class="wrap">
+<section class="band panel" id="tomtat"><div class="wrap">
   <h2>Cốt lõi cuốn sách trong 6 bước</h2>
   <p class="lead">Nền tảng của phương pháp là Hậu Thiên Bát Quái: mỗi chữ số ứng một quẻ (1 Khảm, 2 Khôn, 3 Chấn, 4 Tốn, 6 Càn, 7 Đoài, 8 Cấn, 9 Ly), hai chữ số kề nhau tạo một từ trường. Tổ hợp từ trường đó ảnh hưởng tới tài vận, hôn nhân, sự nghiệp, sức khỏe (tr. 22).</p>
   <ol class="steps">
@@ -282,7 +291,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .notes b{display:block;font-size:17px;margin-bottom:4px}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 </style>
-<section class="band" id="doichieu"><div class="wrap">
+<section class="band panel" id="doichieu"><div class="wrap">
   <h2>Đối chiếu giữa các trang sách</h2>
   <p class="lead">Những điểm cần nắm khi dạy lại hoặc luận cho khách, để mọi người trong đội dùng cùng một chuẩn.</p>
   <ul class="notes">
@@ -309,7 +318,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #scaler{transform-origin:top left;width:max-content}
 #srcList a{color:var(--ink)}#srcList b{display:inline-block;min-width:2.4em}
 </style>
-<section class="band" id="baocao"><div class="wrap">
+<section class="band panel" id="baocao"><div class="wrap">
   <h2>Báo cáo in cho khách</h2>
   <p class="lead">Báo cáo dùng số đang luận ở phần đầu trang, trình bày theo thế mạnh và điểm cân bằng. Điền phần của coach, xem trước bên dưới, rồi tải PDF để in hoặc gửi khách.</p>
   <div class="rf2">
@@ -323,7 +332,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
   <div id="pv"><div id="scaler"><div class="sheet" id="sheet"></div></div></div>
 </div></section>
 
-<section class="band" id="nguon"><div class="wrap">
+<section class="band panel" id="nguon"><div class="wrap">
   <h2>Nguồn tham khảo</h2>
   <p class="lead">Mã S là sách gốc. Mã K là tài liệu tham khảo bên ngoài, dùng cho diễn giải chuyên sâu, chuỗi nhân quả và số 0, 5; mỗi mục trong app ghi mã ngay cạnh để truy lại.</p>
   <ul class="notes" id="srcList"></ul>
@@ -531,25 +540,27 @@ const CLV={TY:'Tiền bạc, hôn nhân, công danh',SK:'Quý nhân, người th
 function reportHTML(){
   const {d,conv}=toDigits(state.num),r=analyze(d);
   const t=new Date(),ds=`${String(t.getDate()).padStart(2,'0')}/${String(t.getMonth()+1).padStart(2,'0')}/${t.getFullYear()}`;
-  const head=`<div class="rh"><div><div class="rk">Báo cáo luận giải số</div><div class="rs">Theo phương pháp Bát Cực Linh Số · 八极灵数</div></div><div class="seal">数</div></div>
-  <table class="meta"><tr><td>Khách hàng</td><td>${esc(state.kh||'')||'—'}</td><td>Ngày</td><td>${ds}</td></tr><tr><td>Số luận</td><td><b>${esc(state.num.trim())}</b></td><td>Người luận</td><td>${esc(state.coach||'')||'—'}</td></tr></table>`;
+  const head=`<div class="keep"><div class="rh"><div><div class="rk">Báo cáo luận giải số</div><div class="rs">Theo phương pháp Bát Cực Linh Số · 八极灵数</div></div><div class="seal">数</div></div>
+  <table class="meta"><tr><td>Khách hàng</td><td>${esc(state.kh||'')||'—'}</td><td>Ngày</td><td>${ds}</td></tr><tr><td>Số luận</td><td><b>${esc(state.num.trim())}</b></td><td>Người luận</td><td>${esc(state.coach||'')||'—'}</td></tr></table></div>`;
   if(!r.pairs.length)return head+'<p>Dãy số chưa đủ chữ số để ghép cặp.</p>';
   const {P,cnt,cat,order,C,chain}=stats(d,r),hung=P.length-cat;
-  const goal=state.goal?`<h2>Mục tiêu của anh/chị</h2><p>${esc(state.goal)}</p>`:'';
-  const over=`<h2>Tổng quan dãy số</h2><p>Dãy luận <b>${d}</b>${conv.length?` (chữ đổi số: ${conv.map(([c,v])=>c+'='+v).join(', ')})`:''} gồm <b>${P.length} cặp</b>: ${cat} cát tinh, ${hung} hung tinh.</p>
+  const goal=state.goal?`<div class="keep"><h2>Mục tiêu của anh/chị</h2><p>${esc(state.goal)}</p></div>`:'';
+  const over=`<div class="keep"><h2>Tổng quan dãy số</h2><p>Dãy luận <b>${d}</b>${conv.length?` (chữ đổi số: ${conv.map(([c,v])=>c+'='+v).join(', ')})`:''} gồm <b>${P.length} cặp</b>: ${cat} cát tinh, ${hung} hung tinh.</p>
   <div class="cmp"><i style="width:${cat/P.length*100}%"></i><b style="width:${hung/P.length*100}%"></b></div>
-  <p>Sao nổi bật: ${order.slice(0,3).map(k=>`<b>${nm(k)}</b> ×${cnt[k]} (${CLV[k].toLowerCase()})`).join('; ')}.</p>`;
+  <p>Sao nổi bật: ${order.slice(0,3).map(k=>`<b>${nm(k)}</b> ×${cnt[k]} (${CLV[k].toLowerCase()})`).join('; ')}.</p></div>`;
   const tb=`<table class="rt"><thead><tr><th>Cặp</th><th>Sao</th><th>Mức</th><th>Chủ đề</th></tr></thead><tbody>${P.map(p=>`<tr><td><b>${ptxt(p)}</b></td><td><i class="sw" style="background:${ST[p.k].c}"></i>${nm(p.k)}</td><td>${LV[p.l-1]}</td><td>${CLV[p.k]}</td></tr>`).join('')}</tbody></table>`;
-  const str=`<h2>Thế mạnh của dãy số</h2>${order.slice(0,4).map(k=>`<div class="blk"><h3><i class="sw" style="background:${ST[k].c}"></i>${nm(k)} <span>×${cnt[k]} · ${ST[k].g?'cát tinh':'hung tinh'}</span></h3><ul>${DOM[k].d.filter(x=>x[1]).map(([l,tx])=>`<li><b>${l}:</b> ${tx}</li>`).join('')}</ul></div>`).join('')}`;
+  const blks=order.slice(0,4).map(k=>`<div class="blk"><h3><i class="sw" style="background:${ST[k].c}"></i>${nm(k)} <span>×${cnt[k]} · ${ST[k].g?'cát tinh':'hung tinh'}</span></h3><ul>${DOM[k].d.filter(x=>x[1]).map(([l,tx])=>`<li><b>${l}:</b> ${tx}</li>`).join('')}</ul></div>`);
+  const str=`<div class="keep"><h2>Thế mạnh của dãy số</h2>${blks[0]}</div>${blks.slice(1).join('')}`;
   const good=chain.filter(x=>ST[x.a.k].g&&ST[x.b.k].g&&!NOPOS.includes(x.a.k+'>'+x.b.k)&&x.t);
-  const ch=good.length?`<h2>Chuỗi năng lượng nâng đỡ</h2><ul>${good.map(x=>`<li><b>${ptxt(x.a)} → ${ptxt(x.b)}</b> (${nm(x.a.k)} → ${nm(x.b.k)}): ${x.t}</li>`).join('')}</ul>`:'';
+  const ch=good.length?`<div class="keep"><h2>Chuỗi năng lượng nâng đỡ</h2><ul>${good.map(x=>`<li><b>${ptxt(x.a)} → ${ptxt(x.b)}</b> (${nm(x.a.k)} → ${nm(x.b.k)}): ${x.t}</li>`).join('')}</ul></div>`:'';
   const bal=[...order.filter(k=>DOM[k].c).map(k=>`<li><b>${nm(k)}:</b> ${DOM[k].c}</li>`),...C.map(c=>`<li><b>${nm(c.h)}:</b> ${c.ok?`đã có ${list(c.need)} đồng hành cân bằng`:`bổ sung ${list(c.miss)} để cân bằng`}</li>`)];
-  const balh=bal.length?`<h2>Điểm cân bằng</h2><ul>${bal.join('')}</ul>`:'';
-  const note=state.note?`<h2>Nhận định của coach</h2><p>${esc(state.note).replace(/\n/g,'<br>')}</p>`:'';
+  const balh=bal.length?`<div class="keep"><h2>Điểm cân bằng</h2><ul>${bal.join('')}</ul></div>`:'';
+  const note=state.note?`<div class="keep"><h2>Nhận định của coach</h2><p>${esc(state.note).replace(/\n/g,'<br>')}</p></div>`:'';
   const recs=String(state.rec||'').split('\n').map(s=>s.trim()).filter(Boolean);
-  const rec=recs.length?`<h2>Khuyến nghị</h2><ol>${recs.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'';
+  const rec=recs.length?`<div class="keep"><h2>Khuyến nghị</h2><ol>${recs.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:'';
   const foot=`<div class="rf">Diễn giải dựa trên sách <i>Luận Giải Số Điện Thoại theo phương pháp Bát Cực Linh Số</i> (Thẩm Lập Minh, Xích Long Tử biên dịch) và các tài liệu tham khảo về năng lượng số. Báo cáo là một góc nhìn tham khảo theo truyền thống phương Đông; mọi quyết định thuộc về anh/chị.</div>`;
-  return head+goal+over+tb+str+ch+balh+note+rec+foot;
+  const tail=[ch,balh,note,rec].filter(Boolean),lastSec=tail.pop()||'';
+  return head+goal+over+tb+str+tail.join('')+`<div class="keep">${lastSec}${foot}</div>`;
 }
 function renderReport(){
   const h=reportHTML();$('sheet').innerHTML=h;fitSheet();
@@ -570,7 +581,9 @@ const SHEETCSS=`.sheet{width:700px;background:#fff;color:#16181d;font:15px/1.6 '
 .sheet .rt{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.sheet .rt th{text-align:left;background:#1b1f31;color:#fff;padding:6px 8px;font-weight:600}.sheet .rt td{padding:6px 8px;border-bottom:1px solid #e2e0da;vertical-align:top}.sheet .rt tr{break-inside:avoid}
 .sheet .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .sheet .blk{border:1px solid #e2e0da;border-radius:10px;padding:10px 12px;margin-bottom:10px;break-inside:avoid}
-.sheet .rf{margin-top:22px;padding-top:10px;border-top:1px solid #e2e0da;font-size:12.5px;color:#555b66}`;
+.sheet .rf{margin-top:22px;padding-top:10px;border-top:1px solid #e2e0da;font-size:12.5px;color:#555b66}
+.sheet .keep,.sheet .blk,.sheet tr,.sheet li,.sheet .rf,.sheet .meta{break-inside:avoid;page-break-inside:avoid}
+.sheet h2{break-after:avoid;page-break-after:avoid}.sheet .rt thead{display:table-header-group}`;
 function loadPdfLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
 const fname=ext=>`Bao cao Bat Cuc Linh So ${toDigits(state.num).d||'so'}${state.kh?' '+String(state.kh).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').replace(/[^\w ]+/g,'').trim():''}.${ext}`;
 let DL=null;
@@ -580,7 +593,7 @@ async function savePdf(){
   try{
     await loadPdfLib();
     const src=`<div class="sheet">${$('sheet').innerHTML}</div>`;
-    const blob=await window.html2pdf().set({margin:[12,10,14,10],image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','.blk','h2']}}).from(src).outputPdf('blob');
+    const blob=await window.html2pdf().set({margin:[12,10,14,10],image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.keep','.blk','tr','li','.rf']}}).from(src).outputPdf('blob');
     await DL.save({filename:fname('pdf'),data:blob});msg.textContent='Đã tạo PDF.';
   }catch(e){msg.textContent=e&&e.code==='declined'?'Đã hủy lưu file.':e&&e.message==='lib'?'Chưa tải được thư viện PDF; dùng nút Tải bản HTML để in.':'Chưa lưu được file ('+((e&&e.code)||'lỗi')+').'}
 }
@@ -651,7 +664,20 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('next').addEventListener('click',()=>{newQ();quiz();save()});
 
 cards();abc();
-function start(d){let base={};try{base=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){}Object.assign(state,base,d||{});const y=state.y;delete state.y;all();save();if(y)requestAnimationFrame(()=>window.scrollTo(0,y))}
+const TABS=[['luan','Luận số',['luan']],['sosanh','So sánh',['sosanh']],['baocao','Báo cáo in',['baocao']],['matran','Ma trận 64 cặp',['matran']],['sao','8 sao',['sao']],['khac','Khắc chế',['khac']],['luyen','Luyện tập',['luyen']],['tomtat','Tóm tắt sách',['tomtat','doichieu']],['nguon','Nguồn',['nguon']]];
+const tabOf=h=>{h=String(h||'').replace(/^#/,'');const t=TABS.find(x=>x[2].includes(h));return t?t[0]:''};
+TABS.forEach((t,i)=>{const w=document.getElementById(t[2][t[2].length-1]).querySelector('.wrap'),pv=TABS[i-1],nx=TABS[i+1];w.insertAdjacentHTML('beforeend',`<div class="pager">${pv?`<a href="#${pv[0]}">← ${pv[1]}</a>`:'<span></span>'}${nx?`<a href="#${nx[0]}" class="nx">${nx[1]} →</a>`:''}</div>`)});
+function show(id,jump){
+  const t=TABS.find(x=>x[0]===id)||TABS[0];state.tab=t[0];
+  document.querySelectorAll('section.panel').forEach(s=>{s.hidden=!t[2].includes(s.id)});
+  const bar=$('tabbar');
+  document.querySelectorAll('#tabbar a').forEach(a=>{const on=a.dataset.t===t[0];a.setAttribute('aria-current',on?'page':'false');if(on)bar.scrollLeft=a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2});
+  if(t[0]==='baocao')requestAnimationFrame(fitSheet);
+  if(jump){const y=document.querySelector('header').offsetHeight;if(window.scrollY>y)window.scrollTo(0,y)}
+}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1),id=tabOf(h);if(!id)return;show(id,true);if(h!==id){const el=document.getElementById(h);if(el)el.scrollIntoView()}save()});
+$('tabbar').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&location.hash==='#'+a.dataset.t){e.preventDefault();show(a.dataset.t,true)}});
+function start(d){let base={};try{base=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){}Object.assign(state,base,d||{});const y=state.y;delete state.y;all();show(tabOf(location.hash)||state.tab||'luan',false);save();if(y)requestAnimationFrame(()=>window.scrollTo(0,y))}
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
