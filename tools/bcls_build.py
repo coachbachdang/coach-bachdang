@@ -54,7 +54,7 @@ rep("""(async()=>{try{DL=(await window.claude?.use?.('downloads'))||null}catch(e
 DL={save:nativeSave};$('bPdf').hidden=$('bHtml').hidden=$('bPrint').hidden=false;
 $('bPrint').addEventListener('click',()=>window.print());""")
 rep("</style>\n<script>new MutationObserver",
-    "@media print{@page{size:A4;margin:14mm}body{background:#fff}body>*:not(#baocao){display:none!important}#baocao{padding:0;background:#fff}#baocao>.wrap>*:not(#pv){display:none!important}#pv{box-shadow:none;max-width:none;height:auto!important;overflow:visible;border-radius:0}#scaler{transform:none!important;width:auto}.sheet{width:auto!important;padding:0}}\n</style>\n<script>new MutationObserver")
+    "@media print{@page{size:A4;margin:14mm}body{background:#fff}body>*:not(#baocao){display:none!important}#baocao,#baocao[hidden]{display:block!important;padding:0;background:#fff}#baocao>.wrap>*:not(#pv){display:none!important}#pv{box-shadow:none!important;max-width:none!important;height:auto!important;overflow:visible!important;border-radius:0!important;background:#fff}.sheet{font-size:14px!important}.sheet .rf{margin-top:14px!important}.sheet h2{margin:16px 0 6px!important}#scaler{transform:none!important;width:auto!important}.sheet{width:auto!important;padding:0}}\n</style>\n<script>new MutationObserver")
 
 (ROOT / "bcls").mkdir(exist_ok=True)
 (ROOT / "bcls" / "index.html").write_text(s, encoding="utf-8")
