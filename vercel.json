@@ -32,6 +32,22 @@
     {
       "source": "/bcls/",
       "destination": "/bcls/index.html"
+    },
+    {
+      "source": "/qtbh",
+      "destination": "/qtbh/index.html"
+    },
+    {
+      "source": "/qtbh/",
+      "destination": "/qtbh/index.html"
+    },
+    {
+      "source": "/QTBH",
+      "destination": "/qtbh/index.html"
+    },
+    {
+      "source": "/QTBH/",
+      "destination": "/qtbh/index.html"
     }
   ],
   "headers": [
@@ -71,6 +87,19 @@
         {
           "key": "Cache-Control",
           "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/qtbh(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
         }
       ]
     }
