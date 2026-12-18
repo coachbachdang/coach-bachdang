@@ -9,512 +9,84 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1d19);--ink:light-dark(#13201d,#e6eeea);--mut:light-dark(#566863,#a3b6b0);--g:#12312c;--t:light-dark(#1d6b63,#6cc0b2);--b:light-dark(#8a5f17,#e0b665);--bb:#c9a15a;--card:light-dark(#f0f5f2,#12302a);--line:light-dark(#d3dfda,#264840)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.in{max-width:1240px;margin-inline:auto}
-h1,h2,h3,h4{line-height:1.12;margin:0}
-a{color:var(--t)}
-button,select,input{font:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--bb);outline-offset:2px}
-pre,.scroll{overflow-x:auto}
-.view{display:none}.view.on{display:block}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Màn hình khóa: nội dung quy trình được mã hóa trong app.enc.json, chỉ giải mã trên máy khi nhập đúng mật khẩu (cùng cách với /baogia-bpth) */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#12312c;color:#eef5f2;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}
+form{width:min(420px,100%);display:grid;gap:12px}
+small{color:#b9cfc8;font-size:14px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:0 0 4px}
+p{margin:0;color:#d2e2dc}
+label{font-size:14px;font-weight:600}
+input[type=password]{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid #3f6b61;background:#0d2622;color:#fff;width:100%}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:#c9a15a}
+button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:999px;background:#c9a15a;color:#12312c;cursor:pointer}
+button:disabled{opacity:.7}
+.err{color:#ffb4a8;min-height:22px;font-size:15px}
+:focus-visible{outline:3px solid #c9a15a;outline-offset:2px}
 </style>
 </head>
 <body>
-
-<style>
-.top{background:var(--g);color:#f3f7f5;position:relative;overflow:hidden;padding-bottom:28px}
-.top .in{position:relative}
-.top small{color:#cfe0da;font-size:14px}
-.top h1{font-size:clamp(30px,4.6vw,50px);font-weight:700;margin:8px 0 10px;max-width:16ch}
-.top p{margin:0;max-width:58ch;color:#d9e6e1}
-.sky{position:absolute;right:0;top:-8px;width:min(42%,440px);height:auto;pointer-events:none}
-@media(max-width:700px){.sky{display:none}}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.tabs a{color:#f3f7f5;text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid #3f6b61;min-height:44px;display:inline-flex;align-items:center;font-weight:500;font-size:15px}
-.tabs a.on{background:var(--bb);border-color:var(--bb);color:#12312c}
-.rail{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:0;margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.stop{scroll-snap-align:start;text-align:left;background:none;border:0;color:inherit;padding:0 12px 0 0;display:grid;grid-template-rows:118px 26px auto;align-content:start}
-.stop .k{font-size:13px;color:#b9cfc8}
-@media(max-width:600px){.stop{grid-template-rows:140px 26px auto}}
-.stop .n{font-weight:700;font-size:19px;display:block}
-.stop .q{font-size:14px;color:#d2e2dc;display:block;font-style:italic}
-.stop .dot{position:relative;align-self:center;height:26px}
-.stop .dot::before{content:"";position:absolute;left:0;right:-12px;top:12px;height:2px;background:#3f6b61}
-.stop .dot::after{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:#12312c;border:2px solid #8fb5aa}
-.stop.add .dot::after{border-style:dashed}
-.stop.on .dot::after{background:var(--bb);border-color:var(--bb);box-shadow:0 0 0 5px #c9a15a40}
-.stop .s{font-weight:600;font-size:15px;color:#fff;display:block}
-.stop.on .s{color:var(--bb)}
-.stop .sk{font-size:13px;color:#b9cfc8}
-.lane{display:flex;gap:18px;margin-top:6px;font-size:13px;color:#b9cfc8;flex-wrap:wrap}
-</style>
-<header class="band top">
-  <svg class="sky" viewBox="0 0 440 300" aria-hidden="true">
-    <circle cx="96" cy="118" r="34" fill="#c9a15a" opacity=".9"/>
-    <g fill="#1d4a42"><rect x="150" y="70" width="70" height="230" rx="3"/><rect x="235" y="40" width="80" height="260" rx="3"/><rect x="330" y="95" width="66" height="205" rx="3"/></g>
-    <g fill="#285e54"><rect x="150" y="70" width="18" height="230"/><rect x="235" y="40" width="20" height="260"/><rect x="330" y="95" width="16" height="205"/></g>
-    <g fill="#c9a15a" opacity=".55"><rect x="176" y="92" width="10" height="6"/><rect x="196" y="92" width="10" height="6"/><rect x="176" y="118" width="10" height="6"/><rect x="196" y="144" width="10" height="6"/><rect x="266" y="64" width="12" height="6"/><rect x="290" y="64" width="12" height="6"/><rect x="266" y="92" width="12" height="6"/><rect x="290" y="120" width="12" height="6"/><rect x="266" y="148" width="12" height="6"/><rect x="354" y="118" width="10" height="6"/><rect x="374" y="146" width="10" height="6"/><rect x="354" y="174" width="10" height="6"/></g>
-    <g fill="#2f7a5e"><circle cx="140" cy="282" r="26"/><circle cx="182" cy="290" r="22"/><circle cx="318" cy="286" r="24"/><circle cx="410" cy="284" r="28"/></g>
-    <g fill="#3c8f6d"><circle cx="132" cy="276" r="14"/><circle cx="312" cy="278" r="12"/><circle cx="402" cy="274" r="14"/></g>
-    <text x="185" y="62" fill="#9fc3b8" font-size="11" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif">Orchid</text>
-    <text x="275" y="32" fill="#9fc3b8" font-size="11" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif">Bamboo</text>
-    <text x="363" y="87" fill="#9fc3b8" font-size="11" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif">Tamarind</text>
-  </svg>
-  <div class="in">
-    <small>Sàn Trung Tâm | Bcons Homes · dùng nội bộ cho đội tư vấn</small>
-    <h1>Quy trình bán hàng Bcons Central Park</h1>
-    <p>Khách đi qua 5 giai đoạn mua. Ở mỗi giai đoạn, người tư vấn có một việc rõ ràng để đưa khách sang bước kế tiếp, kèm câu nói mẫu, công cụ và chỉ số theo dõi.</p>
-    <nav class="tabs" id="tabs">
-      <a href="#nhan-biet" data-v="hanh-trinh">Hành trình</a>
-      <a href="#dinh-vi" data-v="dinh-vi">Định vị khách</a>
-      <a href="#chot" data-v="chot">Chốt và giải pháp</a>
-      <a href="#so-lieu" data-v="so-lieu">Số liệu tuần</a>
-    </nav>
-    <div class="lane"><span>Dòng trên: khách đang ở đâu</span><span>Dòng dưới: người tư vấn làm gì</span></div>
-    <div class="rail" id="rail"></div>
-  </div>
-</header>
-
-<style>
-.sd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
-@media(max-width:860px){.sd{grid-template-columns:minmax(0,1fr)}}
-.sd h2{font-size:clamp(26px,3.4vw,38px);font-weight:700}
-.sd h2 span{display:block;font-size:17px;font-weight:500;color:var(--mut);margin-top:8px;font-style:italic}
-.goal{margin:18px 0 0;padding:16px 18px;background:var(--g);color:#eef5f2;border-radius:14px}
-.goal b{color:var(--bb);display:block;font-size:14px;margin-bottom:2px}
-.sd h3{font-size:18px;margin:28px 0 12px}
-.br{display:grid;gap:10px}
-.br div{display:grid;grid-template-columns:minmax(110px,.42fr) minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
-.br b{color:var(--t)}
-.gp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gp section{background:var(--card);border-radius:14px;padding:14px 16px}
-.gp h4{font-size:15px;color:var(--b);margin-bottom:6px}
-.gp ul,.lst{margin:0;padding-left:18px}
-.gp li,.lst li{margin:5px 0;font-size:15px}
-.exit{margin-top:22px;border-left:4px solid var(--bb);padding:6px 0 6px 14px}
-.exit b{display:block;font-size:14px;color:var(--b)}
-.sc{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
-.sch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 14px;background:var(--card)}
-.sch b{font-size:15px}
-.cp{border:1px solid var(--t);background:none;color:var(--t);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;flex:none}
-.cp.ok{background:var(--t);color:var(--bg)}
-.sc pre{margin:0;padding:12px 14px;font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;white-space:pre-wrap}
-.tl{list-style:none;padding:0;margin:0}
-.tl li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-.tl li span{color:var(--mut);display:block;font-size:14px}
-.kpi{font-size:17px;font-weight:600;color:var(--t)}
-.map{color:var(--mut);font-size:14px;margin-top:8px}
-.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
-.nav2 a{text-decoration:none;font-weight:600;padding:10px 0;min-height:44px}
-</style>
-<main>
-<section class="band view" id="v-hanh-trinh"><div class="in" id="stage"></div></section>
-
-<style>
-.fm{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,44px)}
-@media(max-width:860px){.fm{grid-template-columns:minmax(0,1fr)}}
-.fm h2,.ch h2,.sl h2{font-size:clamp(26px,3.4vw,38px)}
-.lead{color:var(--mut);margin:10px 0 18px;max-width:60ch}
-.fl{display:grid;gap:12px}
-.fl label{display:grid;gap:4px;font-size:14px;font-weight:600}
-.fl select,.fl input{font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.eg{font-size:13px;color:var(--b);margin-top:8px}
-.rs{background:var(--card);border-radius:18px;padding:clamp(16px,2.6vw,26px)}
-.rs h3{font-size:22px}
-.rs .now{margin:14px 0;padding:14px 16px;background:var(--g);color:#eef5f2;border-radius:12px}
-.rs .now b{color:var(--bb);display:block;font-size:14px}
-.rs h4{font-size:15px;color:var(--b);margin:18px 0 6px}
-.rs p{margin:4px 0}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mut);font-weight:600}
-.note{font-size:13px;color:var(--mut)}
-</style>
-<section class="band view" id="v-dinh-vi"><div class="in fm">
-  <div>
-    <h2>Định vị khách</h2>
-    <p class="lead">Chọn những gì anh đã biết về khách. App xếp khách vào giai đoạn, gợi ý việc làm ngay, loại căn, phương thức thanh toán, bộ ảnh và kịch bản nên dùng.</p>
-    <form class="fl" id="pf">
-      <label>Tên gọi khách<input id="f-ten" autocomplete="off"></label>
-      <label>Khách đã đi tới đâu
-        <select id="f-gd">
-          <option value="nhan-biet">Mới thấy quảng cáo, bài đăng, booth</option>
-          <option value="quan-tam">Đã nhắn tin, để lại số, kết bạn Zalo</option>
-          <option value="tim-hieu">Đang trao đổi, hỏi về dự án</option>
-          <option value="nhu-cau">Đã rõ mục đích, ngân sách, đang chọn căn</option>
-          <option value="quyet-dinh">Đã xem nhà mẫu và báo giá, đang cân nhắc</option>
-          <option value="sau-mua">Đã cọc đăng ký hoặc ký thỏa thuận</option>
-        </select></label>
-      <label>Mục đích mua
-        <select id="f-md"><option value="o">Để gia đình ở</option><option value="dt">Đầu tư, tích lũy</option><option value="nt">Cho người thân</option><option value="x">Chưa rõ</option></select></label>
-      <label>Vị trí (đang ở)
-        <select id="f-vt"><option value="bh">Biên Hòa</option><option value="dn">Nơi khác trong Đồng Nai</option><option value="hcm">TP.HCM, Bình Dương</option><option value="x">Chưa rõ</option></select></label>
-      <label>Công việc
-        <select id="f-cv"><option value="vp">Văn phòng, khu công nghiệp</option><option value="kd">Kinh doanh, chủ doanh nghiệp</option><option value="tc">Kế toán, luật, ngân hàng</option><option value="ht">Nghỉ hưu</option><option value="x">Chưa rõ</option></select></label>
-      <label>Độ tuổi
-        <select id="f-tuoi"><option value="25">25–34</option><option value="35">35–55</option><option value="55">Trên 55</option><option value="x">Chưa rõ</option></select></label>
-      <label>Hành vi: khách quyết định nhờ
-        <select id="f-ht"><option value="v">Nhìn thấy (thị giác)</option><option value="a">Nghe, người quen kể (thính giác)</option><option value="k">Trải nghiệm, cảm nhận (xúc giác)</option><option value="ad">Số liệu, logic (nội tâm)</option><option value="x">Chưa rõ</option></select></label>
-      <label>Ngân sách (đã gồm VAT)
-        <select id="f-ns"><option value="b1">Dưới 2,5 tỷ</option><option value="b2">2,5–3,5 tỷ</option><option value="b3">3,5–5 tỷ</option><option value="b4">Trên 5 tỷ</option><option value="x">Chưa rõ</option></select></label>
-      <label>Cách thanh toán dự kiến
-        <select id="f-tt"><option value="nhanh">Tự có đủ, muốn chiết khấu cao nhất</option><option value="deu">Tự có, muốn dàn đều theo tiến độ</option><option value="vay-it">Vay dưới 50%</option><option value="vay50">Vay đủ 50%</option><option value="x">Chưa rõ</option></select></label>
-    </form>
-    <p class="eg" id="eg">Đang hiển thị một khách ví dụ. Đổi các ô trên theo khách của anh, app ghi nhớ trên máy này.</p>
-  </div>
-  <div class="rs" id="res"></div>
-</div></section>
-
-<style>
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
-.why section{border-top:4px solid var(--g);padding-top:12px}
-:root[data-theme=dark] .why section{border-top-color:var(--bb)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .why section{border-top-color:var(--bb)}}
-.why h3{font-size:19px;margin-bottom:8px}
-.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:16px}
-@media(max-width:700px){.money{grid-template-columns:minmax(0,1fr)}}
-.money div{padding:16px 18px;background:var(--card);border-left:4px solid var(--bb)}
-.money div+div{margin-left:4px}
-@media(max-width:700px){.money div+div{margin:4px 0 0}}
-.money b{display:block;font-size:20px;color:var(--t)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
-.ch h2+p{color:var(--mut);max-width:62ch}
-.ch h3.sec{font-size:22px;margin:40px 0 4px}
-</style>
-<section class="band view ch" id="v-chot"><div class="in">
-  <h2>Chốt và giải pháp</h2>
-  <p>Ở giai đoạn quyết định, khách cần 4 câu trả lời rõ ràng. Người tư vấn tóm lại quá trình, nêu đúng điều kiện, rồi để khách tự chọn.</p>
-  <h3 class="sec">Bốn câu hỏi tại sao</h3>
-  <div class="why" id="why"></div>
-  <h3 class="sec">Ba mốc tiền, nói tách bạch</h3>
-  <div class="money">
-    <div><b>Cọc đăng ký</b>30 triệu mỗi căn hộ (shophouse 50 triệu), được tính vào đợt 1. Điều kiện hoàn theo văn bản ký: gửi khách đọc trước.</div>
-    <div><b>Thỏa thuận đăng ký</b>Đợt 1 = 5% giá chưa VAT, đã gồm khoản cọc. Hạn hoàn tất khoảng 7 ngày sau khi cọc, xác nhận với admin.</div>
-    <div><b>Hợp đồng mua bán</b>Ký theo thông báo của chủ đầu tư, khi xong móng và có văn bản đủ điều kiện bán.</div>
-  </div>
-  <h3 class="sec">Kịch bản theo từng nhánh quyết định</h3>
-  <div class="cols" id="branch"></div>
-  <h3 class="sec">Nguyên tắc giữ niềm tin</h3>
-  <ul class="lst" id="rules"></ul>
-</div></section>
-
-<style>
-.sl .rows{margin-top:18px;display:grid;gap:14px}
-.row{display:grid;grid-template-columns:minmax(0,1.1fr) 96px minmax(0,1.6fr);gap:14px;align-items:center}
-@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) 88px}}
-.row label{font-weight:600;font-size:15px}
-.row label span{display:block;font-weight:400;font-size:13px;color:var(--mut)}
-.row input{font-size:16px;min-height:46px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-.bar{height:22px;background:var(--card);border-radius:8px;position:relative;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--t);border-radius:8px}
-.bw em{display:block;font-size:14px;font-style:normal;font-weight:600;margin-top:4px}
-@media(max-width:640px){.row .bw{grid-column:1/-1}}
-.cv{font-size:14px;color:var(--b);padding-left:4px}
-</style>
-<section class="band view sl" id="v-so-lieu"><div class="in">
-  <h2>Số liệu tuần</h2>
-  <p class="lead">Nhập số thật của tuần. Thanh màu cho biết mức đạt so với mục tiêu tuần; dòng vàng là tỷ lệ chuyển từ giai đoạn trước sang.</p>
-  <form class="rows" id="kf"></form>
-  <p class="eg" id="keg">Số đang hiển thị là số ví dụ. Thay bằng số tuần này của anh, app ghi nhớ trên máy này.</p>
-  <p class="note">Mục tiêu tuần lấy từ kế hoạch 90 ngày (15/09/2026): 630 lượt tiếp cận → 89 phiếu đăng ký tư vấn → 67 lượt tham quan → 10 giao dịch, chia đều 13 tuần. Tỷ lệ trong kế hoạch là số tham khảo của ngành, cần thay bằng số thật sau 3–4 tuần.</p>
-</div></section>
-</main>
-
-<style>
-footer{background:var(--g);color:#cfe0da;font-size:14px}
-footer p{margin:6px 0;max-width:90ch}
-footer b{color:#fff}
-</style>
-<footer class="band"><div class="in">
-  <p><b>Nguồn dữ liệu.</b> Khung 5 giai đoạn theo buổi đào tạo Bcons Homes; giai đoạn Đồng hành sau mua là phần bổ sung để khép vòng. Số liệu dự án theo bộ dữ liệu cập nhật 10/11/2026, giá theo file check giá áp dụng từ 07/11/2026, chính sách thuê lại 24 tháng hoặc chiết khấu thêm 4% theo thông báo 12/11/2026.</p>
-  <p>Giá và chính sách có thể điều chỉnh theo đợt mở bán: đối chiếu thông báo admin mới nhất trước khi gửi khách. Phối cảnh là hình ảnh minh họa.</p>
-  <p>Bạch Đằng · Chuyên viên tư vấn căn hộ · Sàn Trung Tâm | Bcons Homes · 0784 313 668</p>
-</div></footer>
-
+<form id="f" autocomplete="off">
+  <small>Bcons Central Park · nội bộ</small>
+  <h1>Quy trình bán hàng</h1>
+  <p>Trang dành cho đội tư vấn Sàn Trung Tâm | Bcons Homes. Nhập mật khẩu để mở.</p>
+  <label for="pw">Mật khẩu</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <label class="chk"><input type="checkbox" id="remember" checked>Ghi nhớ trên máy này</label>
+  <div class="err" id="err" role="alert"></div>
+  <button type="submit" id="go">Mở quy trình</button>
+</form>
 <script>
+"use strict";
 {
-const S = [
- {id:'nhan-biet', k:'Nhận biết', q:'Bạn là ai? Bạn đến từ đâu? Bạn cung cấp sản phẩm gì?', s:'Hiện diện đúng chỗ',
-  goal:'Khách nhớ được 3 điều: người tư vấn là ai, thuộc đơn vị nào, đang tư vấn sản phẩm gì.',
-  br:[['Bạn là ai?','Bạch Đằng, chuyên viên tư vấn căn hộ Bcons, nền tảng kỹ sư xây dựng. Một ảnh chân dung, một tên gọi, một số 0784 313 668 trên mọi kênh.'],
-      ['Bạn đến từ đâu?','Sàn Trung Tâm | Bcons Homes, một trong các đơn vị phân phối dự án, cùng Bcons PS Land, Tera Land, Sao Kim Land.'],
-      ['Bạn cung cấp sản phẩm gì?','Căn hộ Bcons Central Park, 236 Phan Trung, P. Tam Hiệp, Biên Hòa: từ studio đến 3 phòng ngủ góc. Giai đoạn 1 mở 3 tháp Orchid, Bamboo, Tamarind.']],
-  gt:'Marketing',
-  gp:[['Offline',['Thị trường: roadshow ở Vincom, GO Tân Hiệp, cổng khu công nghiệp, 2 buổi mỗi tuần','Tư vấn trực tiếp: lời giới thiệu 15 giây, danh thiếp có mã Zalo','Phát tờ rơi: đứng ngoài bán kính 300 m quanh nhà mẫu theo quy định dự án','Trực nhà mẫu 236 Phan Trung, 8h30–19h: khách đăng ký thông tin trước khi tham quan','Trực booth: chủ động chào, mời xem phối cảnh và tham quan ảo 360 độ','Khai thác mối quan hệ: khách đợt 1, người quen, môi giới hợp tác, liên hệ lại 12–15 người mỗi tuần']],
-      ['Online',['Facebook: Fanpage tư vấn căn hộ Bcons, Reels, quảng cáo biểu mẫu; caption mời khách nhắn Zalo hoặc Messenger (Facebook hạn chế bài có link)','Google: trang tư vấn hoangbachdang.com/BPTH','TikTok, YouTube: 3 video ngắn mỗi ngày','Zalo: trang cá nhân cập nhật dự án, nhóm khách quan tâm','bds.com.vn: tin đăng có ảnh thật nhà mẫu, phối cảnh ghi rõ hình ảnh minh họa']]],
-  exit:'Khách bình luận, nhắn tin, để lại tên và số điện thoại, hoặc dừng ở booth hỏi thêm.',
-  kpi:'Lượt tiếp cận mới mỗi tuần, mục tiêu khoảng 48',
-  map:'Ứng với bước 1 Kết nối trong quy trình tư vấn 6 bước. Khách ở giai đoạn tiền dự định: cung cấp thông tin giá trị, chưa chào bán.',
-  sc:[['Giới thiệu 15 giây (gặp trực tiếp, booth)','Dạ em chào anh/chị\nEm là Đằng, chuyên viên tư vấn căn hộ Bcons Central Park\nEm thuộc Sàn Trung Tâm | Bcons Homes, đơn vị phân phối dự án\nDự án ở 236 Phan Trung, phường Tam Hiệp, Biên Hòa\nAnh/chị dành cho em 1 phút giới thiệu nhanh nhé?'],
-      ['Lời chào Zalo khi vừa kết bạn','Dạ em chào anh/chị\nEm là Đằng, tư vấn căn hộ Bcons Central Park, 236 Phan Trung, Biên Hòa\nEm gửi anh/chị bộ ảnh phối cảnh và mặt bằng để mình xem trước\nAnh/chị đang quan tâm căn mấy phòng ngủ ạ?'],
-      ['Dòng giới thiệu trên Zalo, Facebook','Bạch Đằng – Tư vấn căn hộ Bcons Central Park\nHiểu nhà như kỹ sư, hiểu người như coach\nRõ từng đồng trước khi ký\nSàn Trung Tâm | Bcons Homes – Zalo 0784 313 668']],
-  tl:[['Trang tư vấn Bcons Central Park','https://hoangbachdang.com/BPTH','Gửi khách được, ghi rõ trang của người tư vấn'],['Tham quan ảo 360 độ','https://bcons-centralpark-360.2fvisual.com/','Gửi khách được'],['Danh mục 43 phối cảnh','','Trong tài liệu dự án, bộ ảnh theo nhóm khách ở mục Định vị khách']]},
-
- {id:'quan-tam', k:'Quan tâm', q:'Cái này có đáng để mình để ý?', s:'Bắt chuyện và phân loại',
-  goal:'Trong 1–2 lượt trao đổi đầu, biết khách đang tò mò, bị thu hút hay đã có nhu cầu, và có được Zalo cùng một bước hẹn kế tiếp.',
-  br:[['Tò mò','Gửi một thông tin có giá trị để khách tự xem: tham quan ảo 360 độ, bộ ảnh 4–5 tấm. Hẹn gửi cập nhật định kỳ.'],
-      ['Thu hút','Đi tiếp đúng điều đã thu hút khách: hồ bơi, cây xanh, mức giá hay vị trí. Gửi đúng chi tiết đó kèm một câu hỏi mở.'],
-      ['Có nhu cầu','Chuyển ngay sang Tìm hiểu: xin 10 phút gọi điện trong khung 8h–17h, đặt lịch cụ thể.']],
-  gt:'Cách tiếp cận',
-  gp:[['Thông tin sản phẩm, chính sách',['Chỉ đưa con số có văn bản: giá theo loại căn, đợt đầu 5%, dự kiến bàn giao Quý II/2029','Giá đã gồm VAT, chưa gồm phí bảo trì 2%','Chính sách có điều kiện thì nói kèm điều kiện: hỗ trợ lãi vay áp dụng trên khoản vay 50%, tối đa 24 tháng']],
-      ['Cách bắt chuyện',['Mỗi lượt nói tối đa 2 câu, câu cuối là một câu hỏi','Nhắc lại đúng từ khách vừa dùng','Khớp tốc độ và tông giọng của khách ngay từ câu chào']],
-      ['Hình ảnh cá nhân, công ty',['Một ảnh chân dung, một tên gọi, một số điện thoại trên Zalo, Facebook, danh thiếp','Dòng giới thiệu: Hiểu nhà như kỹ sư, hiểu người như coach','Tên sàn: Sàn Trung Tâm | Bcons Homes']],
-      ['Hình ảnh quảng cáo',['Phối cảnh 3D luôn ghi "Hình ảnh mang tính minh họa"','Chọn bộ ảnh theo nhóm khách (mục Định vị khách)','Ảnh ban công là một vị trí cụ thể: nói kèm "tầm nhìn tùy tầng và vị trí căn"']]],
-  exit:'Khách kết bạn Zalo, đồng ý nhận cuộc gọi, hoặc hỏi giá và loại căn cụ thể.',
-  kpi:'Số khách có Zalo hoặc số điện thoại mới mỗi tuần',
-  map:'Ứng với bước 1 Kết nối. Khách ở giai đoạn dự định: giúp khách nói ra điều mình thích và điều còn cân nhắc.',
-  sc:[['Trả lời bình luận hỏi giá','Dạ em cảm ơn anh/chị đã quan tâm\nMỗi căn một giá theo tầng và vị trí\nEm nhắn riêng anh/chị bảng giá theo loại căn để mình xem kỹ nhé'],
-      ['Khách tò mò','Dạ anh/chị cứ xem thong thả ạ\nEm gửi anh/chị link tham quan ảo 360 độ để mình xem toàn cảnh dự án\nhttps://bcons-centralpark-360.2fvisual.com/\nKhi cần thêm thông tin, anh/chị nhắn em bất cứ lúc nào ạ'],
-      ['Khách bị thu hút (ví dụ: hồ bơi)','Dạ anh/chị để ý hồ bơi đúng không ạ\nCụm hồ bơi khoảng 315 m² gồm hồ resort, hồ trẻ em và hồ massage thư giãn\nNhà mình hay bơi buổi sáng hay buổi chiều ạ?'],
-      ['Khách có nhu cầu','Dạ để em gửi đúng căn hợp với nhà mình, anh/chị cho em xin 10 phút gọi điện nhé\nAnh/chị tiện nghe máy buổi sáng hay buổi chiều ạ?'],
-      ['Khách hỏi "Sao em có số tôi?"','Dạ em có số anh/chị từ [nguồn thật]\nAnh/chị chọn giúp em: em gửi thông tin qua Zalo, hay em xóa số ngay ạ\nEm tôn trọng lựa chọn của anh/chị']],
-  tl:[['Tham quan ảo 360 độ','https://bcons-centralpark-360.2fvisual.com/','Gửi khách được'],['Video telesale Phần I, Phần II','','6 video kịch bản theo 3 tình huống: chưa biết dự án, đã biết chưa tham quan, đã tham quan']]},
-
- {id:'tim-hieu', k:'Tìm hiểu', q:'Dự án này có hợp với mình không?', s:'Định vị khách',
-  goal:'Xếp khách vào đúng nhóm mục đích và nắm đủ 4 yếu tố định vị, để chọn đúng kịch bản và đúng căn.',
-  br:[['Tò mò cho biết','Tôn trọng nhịp của khách: gửi bản tóm tắt dự án, cập nhật tiến độ hằng tháng, hẹn hỏi thăm lại sau 2–3 tuần.'],
-      ['Đang có nhu cầu thực tế','Dùng kịch bản telesale đúng nhóm, để ở hoặc đầu tư, và mời tham quan nhà mẫu ngay trong tuần.'],
-      ['Tìm hiểu cho người thân','Hỏi về người sẽ ở: đang ở đâu, cần gần đâu, khi nào dọn vào, ai đứng tên. Mời người thân cùng đi xem.']],
-  gt:'Định vị khách hàng',
-  gp:[['Vị trí',['Đang ở đâu, làm việc ở đâu, lộ trình đi lại hằng ngày','Người Biên Hòa: nâng cấp chỗ ở, chất lượng sống','Ở xa: nói thời gian di chuyển theo brochure kèm "chưa tính giờ cao điểm"']],
-      ['Công việc',['Giờ giấc làm việc, để gọi đúng lúc','Thu nhập đều hay theo mùa vụ, để chọn phương thức thanh toán','Kế toán, luật, ngân hàng: chuẩn bị danh mục văn bản pháp lý và trạng thái từng văn bản']],
-      ['Hành vi',['Khách quyết định nhờ nhìn thấy, nghe người quen kể, tự trải nghiệm hay đọc số liệu','Kênh khách hay xem: Facebook, Zalo, TikTok, gặp trực tiếp','Ai cùng quyết định trong nhà']],
-      ['Độ tuổi',['25–34: an cư, ngân sách, trường cho con','35–55, trụ cột gia đình: nâng cấp chỗ ở, tích lũy, lo cho con','Trên 55: ở gần con cháu, gần bệnh viện, sinh hoạt buổi sáng']]],
-  exit:'Biết mục đích mua, ngân sách sơ bộ, người cùng quyết định và thời điểm. Khách hẹn tham quan hoặc nhận phiếu báo giá.',
-  kpi:'Phiếu đăng ký tư vấn hoặc lịch hẹn mỗi tuần, mục tiêu khoảng 7',
-  map:'Ứng với bước 2 Khám phá mục tiêu và bước 3 Thực trạng. Khách chuyển từ dự định sang chuẩn bị.',
-  sc:[['Bộ câu hỏi định vị','Anh/chị tìm căn hộ để gia đình ở, để tích lũy, hay để lo cho người thân ạ?\nHiện nhà mình đang ở khu nào, anh/chị làm việc ở đâu ạ?\nNhà mình mấy người, các con đang học cấp mấy ạ?\nKhi chọn một tài sản lớn, anh/chị thường muốn xem tận mắt, nghe người quen chia sẻ, hay đọc kỹ số liệu trước ạ?\nAnh/chị tính chuyện nhà cửa trong năm nay, hay đang tham khảo trước ạ?'],
-      ['Khách tò mò cho biết','Dạ anh/chị tham khảo trước là rất hợp lý\nEm gửi anh/chị bản tóm tắt dự án và cập nhật tiến độ hằng tháng\nAnh/chị thích nhận qua Zalo hay Messenger ạ?'],
-      ['Khách có nhu cầu thực tế','Dạ với những gì anh/chị chia sẻ, em nghĩ mình nên tận mắt xem căn ở nhà mẫu\nNhà mẫu ở 236 Phan Trung, mở cửa 8h30 đến 19h hằng ngày\nAnh/chị tiện sáng thứ Bảy hay chiều Chủ nhật ạ?'],
-      ['Khách tìm cho người thân','Dạ người nhà mình hiện đang ở đâu ạ?\nNgười đó cần gần chỗ làm, gần bệnh viện, hay gần anh/chị nhất ạ?\nKhi nào người nhà cần dọn vào ạ?']],
-  tl:[['Kịch bản telesale 3 nhóm khách','','Trong tài liệu dự án: mua để ở, mua đầu tư, mua cho người thân'],['Công cụ Định vị khách','#dinh-vi','Gợi ý loại căn, phương thức, bộ ảnh theo hồ sơ khách']]},
-
- {id:'nhu-cau', k:'Nhu cầu', q:'Căn nào, giá bao nhiêu, trả thế nào?', s:'Tư vấn theo nhu cầu',
-  goal:'Cùng khách chọn ra 1–2 căn cụ thể và một phương thức thanh toán vừa sức, trên số liệu thật của đúng mã căn.',
-  br:[['Vị trí','Đo bằng lộ trình thật của khách. Theo brochure, chưa tính giờ cao điểm: 2 phút Vincom Biên Hòa, 5 phút GO Tân Hiệp và BV Nhi Đồng, 7 phút Quốc lộ 1A và BV Đa khoa Đồng Nai.'],
-      ['Giá tiền','Hỏi khoảng ngân sách trước, lọc loại căn sau. Gửi phiếu báo giá đúng mã căn: giá đã gồm VAT, chưa gồm phí bảo trì 2%.'],
-      ['Các yếu tố liên quan khác','Pháp lý, tiến độ, bàn giao, tiện ích, phí quản lý 11.000 đ/m²/tháng: trả lời theo văn bản; phần đang chờ văn bản thì hẹn gửi khi có.']],
-  gt:'Kỹ năng tư vấn',
-  gp:[['Khai thác nhu cầu',['Đi xuống chi tiết: mấy phòng ngủ, tầng, hướng, ngân sách mỗi tháng','Tóm lại nhu cầu bằng đúng từ của khách và hỏi lại','Hỏi khách cần thấy, nghe, trải nghiệm mấy lần thì thấy chắc chắn']],
-      ['Truyền tải thông tin',['4 bước: dữ kiện có nguồn → tác động → liên hệ nhu cầu khách → chứng minh bằng dự án','Mỗi lần một ý, chọn ý khớp với điều khách vừa nói','Nói bằng ngôn ngữ của khách: mặt bằng cho người thị giác, bảng số cho người nội tâm']],
-      ['Phân tích',['Đặt 2 phương thức thanh toán cạnh nhau trên cùng một căn, ghi phần chênh lệch kèm diễn giải','Vay dưới 50%: PTTT 01 hoặc 1N, khách tự làm việc với ngân hàng. Vay đủ 50%: PTTT 03, 04 hoặc 05','Trình bày dòng tiền theo từng đợt, giữ con số gọn trong giá căn']]],
-  exit:'Khách chọn được 1–2 mã căn và một phương thức thanh toán, đồng ý tham quan nhà mẫu hoặc xem lại phiếu báo giá cùng gia đình.',
-  kpi:'Lượt tham quan nhà mẫu mỗi tuần, mục tiêu khoảng 5',
-  map:'Ứng với bước 4 Trình bày theo chiến lược của khách và bước 5 Xử lý băn khoăn. Khách ở giai đoạn chuẩn bị.',
-  sc:[['Khai thác chi tiết','Cụ thể nhà mình cần mấy phòng ngủ ạ?\nAnh/chị thích tầng thấp để tiện đi lại, hay tầng cao để thoáng ạ?\nMỗi tháng để ra khoảng bao nhiêu thì anh/chị thấy thoải mái ạ?'],
-      ['Tóm lại nhu cầu','Dạ em tóm lại xem em hiểu đúng chưa nha\nAnh/chị cần [loại căn], ngân sách khoảng [số tiền], dọn vào khoảng [thời điểm]\nĐiều anh/chị quan tâm nhất là [điều khách nói]\nEm hiểu như vậy đúng chưa ạ?'],
-      ['Truyền tải vị trí theo 4 bước','Dự án ở 236 Phan Trung, theo brochure khoảng 2 phút ra Vincom Biên Hòa, 7 phút ra Quốc lộ 1A, chưa tính giờ cao điểm\nNghĩa là mua sắm và ra cửa ngõ đều gọn trong một vòng ngắn\nVới lộ trình đi làm của anh/chị, mình thử tính đường đi thật nhé?'],
-      ['So sánh 2 phương thức','Với căn này, em đặt 2 phương án cạnh nhau\nPhương án A thanh toán nhanh, phương án B đóng dàn theo 18 tháng\nPhần chênh lệch là [số tiền], đổi lại anh/chị có thêm thời gian chuẩn bị dòng tiền\nAnh/chị thấy phương án nào nhẹ nhàng với kế hoạch tài chính của nhà mình hơn ạ?']],
-  tl:[['Phiếu báo giá khách tự tra','https://hoangbachdang.com/baogia-bpth/phieu','Khách để lại tên và số điện thoại để xem giá đúng mã căn'],['Trang giá và rổ hàng nội bộ','https://hoangbachdang.com/baogia-bpth','Có mật khẩu, chỉ dùng trong đội'],['Mặt bằng tầng','','Đọc la bàn trên mặt bằng, xác nhận hướng theo từng căn']]},
-
- {id:'quyet-dinh', k:'Quyết định', q:'Mua, chưa mua, hay mua chỗ khác?', s:'Chốt và giải quyết vấn đề',
-  goal:'Tóm lại toàn bộ quá trình tư vấn, trả lời rõ 4 câu hỏi tại sao, để khách tự ra quyết định phù hợp với gia đình.',
-  br:[['Mua, chốt deal','Tách rõ 3 mốc tiền: cọc đăng ký 30 triệu → Thỏa thuận đăng ký, đợt 1 = 5% đã gồm khoản cọc → HĐMB khi xong móng và có văn bản đủ điều kiện bán.'],
-      ['Không mua','Tìm điều khách còn cân nhắc, gửi văn bản để khách đọc kỹ, hẹn mốc trao đổi lại. Đưa vào danh sách chăm sóc.'],
-      ['Mua chỗ khác','Chúc mừng, hỏi điều khiến khách ưng nơi đó để hoàn thiện cách tư vấn, giữ quan hệ và xin giới thiệu.']],
-  gt:'Chốt sale và giải pháp',
-  gp:[['Chốt sale',['Chốt lại quá trình tư vấn: tiêu chí khách → căn đáp ứng → phương thức → bước tiền','Giúp khách quyết định sản phẩm: chuẩn bị 2–3 căn, căn phù hợp nhất trình bày sau cùng','Lựa chọn kép chỉ dùng khi cả hai lựa chọn đều có lợi cho khách']],
-      ['Giải pháp, giải quyết vấn đề',['Tại sao mua của chủ đầu tư này','Tại sao mua dự án này','Tại sao mua thời điểm này','Tại sao mua của người này','Câu trả lời đầy đủ ở mục Chốt và giải pháp']]],
-  exit:'Khách cọc đăng ký và hoàn tất Thỏa thuận đăng ký trong hạn.',
-  kpi:'Giao dịch mỗi tuần, mục tiêu 10 giao dịch trong 90 ngày',
-  map:'Ứng với bước 6 Cam kết và bước tiếp theo. Khách ở giai đoạn hành động: hỗ trợ thủ tục rõ ràng, minh bạch.',
-  sc:[['Chốt lại quá trình tư vấn','Dạ qua các lần trao đổi, anh/chị cần [tiêu chí 1], [tiêu chí 2] và [tiêu chí 3]\nCăn [mã căn] đáp ứng những điều đó, với phương thức [PTTT] đợt đầu là [số tiền]\nBước tiếp theo là cọc đăng ký 30 triệu, số tiền này được tính vào đợt 1\nAnh/chị muốn em chuẩn bị hồ sơ cho căn này luôn, hay xem thêm 1 căn dự phòng ạ?'],
-      ['Giúp khách chọn trong 2–3 căn','Em chuẩn bị 3 căn đúng tiêu chí của anh/chị\nMình xem lần lượt, căn hợp nhất em để sau cùng\nAnh/chị thấy căn nào gần với hình dung của nhà mình nhất ạ?']],
-  tl:[['Mục Chốt và giải pháp','#chot','4 câu hỏi tại sao, 3 mốc tiền, kịch bản từng nhánh'],['Văn bản pháp lý, mẫu Thỏa thuận đăng ký','','Lấy từ thư mục nội bộ, đối chiếu thông báo admin mới nhất']]},
-
- {id:'sau-mua', k:'Sau quyết định', q:'Mình đã chọn đúng chưa?', s:'Đồng hành và xin giới thiệu', add:1,
-  goal:'Khách yên tâm suốt thời gian chờ nhận nhà và sẵn lòng giới thiệu người thân. Đây là phần bổ sung, khép vòng quy trình.',
-  br:[['Đã mua','Nhắc lịch đóng tiền trước 7 ngày, cập nhật tiến độ thi công hằng tháng, báo mốc ký HĐMB khi chủ đầu tư thông báo.'],
-      ['Chưa mua lúc này','Cập nhật dự án mỗi tháng, mời sự kiện, hỏi thăm khi có chính sách mới.'],
-      ['Mua chỗ khác','Giữ quan hệ, chúc mừng dịp lễ, để mình là người khách nghĩ tới khi người quen cần tìm nhà.']],
-  gt:'Chăm sóc',
-  gp:[['Nhịp chăm sóc',['Hằng tháng: cập nhật tiến độ, ảnh công trường khi có','Trước mỗi đợt tiền 7 ngày: nhắc lịch và số tiền','Dịp lễ, sinh nhật: lời chúc ngắn, gọi đúng tên']],
-      ['Xin giới thiệu',['Xin sau một trải nghiệm tốt: ký xong thỏa thuận, nhận cập nhật tiến độ','Mạng lưới quen biết có tỷ lệ chuyển đổi cao nhất trong kế hoạch 90 ngày, khoảng 40%','Khách đã mua căn có thể quan tâm thêm shophouse cho con kinh doanh']]],
-  exit:'Khách giới thiệu người quen, hoặc quay lại với nhu cầu mới.',
-  kpi:'Số lời giới thiệu từ khách đã mua mỗi tháng',
-  map:'Khách ở giai đoạn duy trì. Khi khách đổi ý, tìm nhu cầu chưa được đáp ứng thay vì trách.',
-  sc:[['Cập nhật hằng tháng','Dạ em gửi anh/chị cập nhật tiến độ dự án tháng này\nMốc đóng tiền tiếp theo em sẽ nhắc trước 7 ngày\nAnh/chị cần em chuẩn bị thêm giấy tờ gì, cứ nhắn em ạ'],
-      ['Xin giới thiệu','Dạ em cảm ơn anh/chị đã tin tưởng em\nKhi người thân hay bạn bè của anh/chị cần tìm nhà ở Biên Hòa\nAnh/chị giới thiệu em nhé, em sẽ chăm sóc chu đáo như với nhà mình']],
-  tl:[['Danh sách khách chăm sóc','','Ghi ngày liên hệ gần nhất và mốc tiền kế tiếp của từng khách']]}
-];
-
-const U=[['Studio','37,6–40,5 m²','1,99–2,54','2,08–2,66','3 tháp'],['1PN-1WC','42,95 m²','2,17–2,70','2,27–2,82','Orchid, Bamboo'],['2PN-1WC','50,5–53,4 m²','2,78–3,42','2,91–3,57','Bamboo, Tamarind'],['2PN-2WC','53,5–73,2 m²','2,95–4,74','3,09–4,96','3 tháp'],['3PN-2WC góc','87,1–88,5 m²','5,07–5,87','5,30–6,13','3 tháp']];
-const NS={b1:[0,1],b2:[1,2,3],b3:[3],b4:[4],x:[0,1,2,3,4]};
-const TT={nhanh:['PTTT 1N, thanh toán nhanh','Chiết khấu 12,5%; 50% (đã gồm VAT) trả trong 20 ngày sau HĐMB. Giới hạn 200 căn đầu tiên chọn phương án này, số suất còn lại hỏi admin.'],
- deu:['PTTT 01, tự thanh toán','Chiết khấu 8,5%, 12 đợt dàn theo tiến độ, khoảng 70% giá trị trong 18 tháng sau HĐMB.'],
- 'vay-it':['PTTT 01 hoặc 1N, khách tự vay','Vay dưới 50% thì 01 hoặc 1N lợi hơn; khách tự làm việc với ngân hàng theo chính sách riêng của ngân hàng.'],
- vay50:['PTTT 03, 04 hoặc 05','03: trần lãi 6,9%, giá gốc. 04: vay 3 lần, trần lãi 6,9%, chiết khấu 2,45%. 05: hỗ trợ lãi và ân hạn gốc tối đa 24 tháng, chiết khấu 2,45%, sau đó lãi theo ngân hàng.'],
- x:['Hỏi cách thanh toán','Anh/chị dự định dùng vốn tự có, hay kết hợp vay ngân hàng, vay khoảng bao nhiêu phần trăm ạ?']};
-const HT={v:['Để em cho anh/chị xem mặt bằng, anh/chị sẽ thấy rõ hướng nắng','Gửi ảnh trước, chữ sau'],a:['Anh/chị nghe em trình bày xem có hợp lý không nhé','Gọi điện, gửi tin nhắn thoại, kể trải nghiệm của khách đã mua'],k:['Mời anh/chị đến nhà mẫu, tự bước vào và cảm nhận không gian','Ưu tiên hẹn nhà mẫu'],ad:['Em gửi anh/chị bảng so sánh và tiến độ thanh toán chi tiết để anh/chị cân nhắc','Gửi bảng số, văn bản, để khách tự đọc'],x:['Hỏi: khi chọn tài sản lớn, anh/chị muốn xem tận mắt, nghe người quen chia sẻ, hay đọc số liệu trước?','Dùng câu này để nhận ra cách khách quyết định']};
-const NEXT={'nhan-biet':'Giới thiệu 15 giây và xin kết bạn Zalo','quan-tam':'Phân loại tò mò, thu hút hay có nhu cầu; gửi đúng thông tin và hẹn 10 phút gọi điện','tim-hieu':'Hỏi đủ 4 yếu tố định vị và mục đích, mời tham quan nhà mẫu trong tuần','nhu-cau':'Gửi phiếu báo giá đúng mã căn, đặt 2 phương thức cạnh nhau, hẹn xem nhà mẫu cùng gia đình','quyet-dinh':'Chốt lại quá trình tư vấn, trả lời 4 câu hỏi tại sao, nêu rõ 3 mốc tiền','sau-mua':'Nhắc lịch đóng tiền, cập nhật tiến độ hằng tháng, xin giới thiệu'};
-const LBL={md:{o:'Để gia đình ở',dt:'Đầu tư, tích lũy',nt:'Cho người thân',x:'Chưa rõ'},vt:{bh:'Biên Hòa',dn:'Nơi khác trong Đồng Nai',hcm:'TP.HCM, Bình Dương',x:'Chưa rõ'},cv:{vp:'Văn phòng, khu công nghiệp',kd:'Kinh doanh',tc:'Kế toán, luật, ngân hàng',ht:'Nghỉ hưu',x:'Chưa rõ'},tuoi:{'25':'25–34','35':'35–55','55':'Trên 55',x:'Chưa rõ'},ht:{v:'Thị giác',a:'Thính giác',k:'Xúc giác',ad:'Nội tâm',x:'Chưa rõ'}};
-
-const WHY=[['Tại sao chủ đầu tư này',['Chủ đầu tư: Công ty CP Phát triển Đô thị Tam Hiệp, công ty con Tập đoàn Bcons','Tập đoàn Bcons có 23 dự án, 13 dự án bàn giao vượt tiến độ, 10 dự án đã giao sổ','Thiết kế, thi công, vận hành đều do các công ty trong hệ thống Bcons đảm nhận','MB Bank có văn bản cam kết phát hành thư bảo lãnh cho bên mua, với điều kiện chủ đầu tư đáp ứng điều kiện tín dụng'],'Dạ chủ đầu tư là công ty con của Tập đoàn Bcons\nTập đoàn có 23 dự án, 13 dự án bàn giao vượt tiến độ, 10 dự án đã giao sổ\nAnh/chị thường đánh giá chủ đầu tư dựa trên điều gì ạ?'],
- ['Tại sao dự án này',['236 Phan Trung: 2 phút Vincom, 7 phút Quốc lộ 1A theo brochure, chưa tính giờ cao điểm','Cây xanh 7.730 m², gần 29% khu đất, 60 tiện ích nội khu, cụm hồ bơi khoảng 315 m²','Bàn giao hoàn thiện cơ bản: khóa điện tử, bếp điện từ, tủ bếp đụng trần, sàn gỗ phòng ngủ','Từ studio 37,6 m² đến 3 phòng ngủ góc 88,5 m²'],'Dạ dự án ở 236 Phan Trung, 2 phút ra Vincom Biên Hòa theo brochure\nCây xanh gần 29% khu đất, có 60 tiện ích nội khu\nTrong những điều này, điều nào quan trọng nhất với nhà mình ạ?'],
- ['Tại sao thời điểm này',['Giai đoạn 1 đang mở 3 tháp Orchid, Bamboo, Tamarind','Đợt đầu 5%, phần còn lại đóng theo tiến độ xây dựng','Chính sách đang áp dụng đến khi có thông báo mới: PTTT 1N chiết khấu 12,5% (200 căn đầu tiên chọn), thuê lại 24 tháng hoặc thêm 4% (300 căn)','Dự kiến nhận nhà Quý II/2029: đặt cạnh kế hoạch của khách'],'Dạ giai đoạn 1 đang mở 3 tháp Orchid, Bamboo, Tamarind\nĐợt đầu anh/chị chuẩn bị 5%, phần còn lại đóng theo tiến độ xây dựng\nDự kiến nhận nhà Quý II/2029, thời điểm đó hợp với kế hoạch nhà mình chứ ạ?'],
- ['Tại sao mua của người này',['Nền tảng kỹ sư xây dựng: đọc kỹ kết cấu, vật tư, tiến độ thay khách','Rõ từng đồng trước khi ký: phiếu báo giá đúng mã căn, so sánh phương thức bằng phần chênh lệch','Văn bản liên quan gửi khách đọc trước','Đồng hành đến ngày nhận nhà. Mỗi tư vấn viên thay bằng điểm mạnh thật của mình'],'Dạ em xuất thân kỹ sư xây dựng, nên em đọc kỹ kết cấu, vật tư và tiến độ cùng anh/chị\nMỗi khoản tiền em ghi rõ trên phiếu báo giá đúng mã căn\nVăn bản nào liên quan, em gửi anh/chị đọc trước khi ký']];
-const BRANCH=[['Khách chốt','Dạ em chúc mừng anh/chị đã chọn được căn ưng ý\nBước đầu là cọc đăng ký 30 triệu, chuyển khoản theo thông tin em gửi qua Zalo\nTrong khoảng 7 ngày mình hoàn tất Thỏa thuận đăng ký, đợt 1 là 5% đã gồm khoản cọc\nEm gửi anh/chị văn bản để mình đọc trước nhé'],
- ['Khách chưa quyết lúc này','Dạ em trân trọng sự cân nhắc kỹ của anh/chị\nAnh/chị đang cân nhắc điều gì nhất ạ?\nEm gửi anh/chị văn bản liên quan để mình đọc kỹ\nMình hẹn trao đổi lại vào [ngày] nhé'],
- ['Khách mua chỗ khác','Dạ em chúc mừng anh/chị đã chọn được nơi ưng ý\nĐiều gì làm anh/chị ưng nhất ở lựa chọn đó ạ?\nKhi người thân hay bạn bè cần tìm nhà ở Biên Hòa, anh/chị giới thiệu em nhé']];
-const RULES=['Giá đợt sau, tiến độ hạ tầng, thời gian di chuyển, pháp lý và lợi nhuận: chỉ nói khi có văn bản, kèm nguồn','Số căn hay số suất còn lại: chỉ nói con số admin xác nhận trong ngày','Pháp lý: nêu đúng các văn bản đã có; HĐMB ký khi có văn bản đủ điều kiện bán','Lựa chọn kép chỉ dùng khi cả hai lựa chọn đều có lợi cho khách','Khách mua phù hợp với tài chính và kế hoạch gia đình mới là giao dịch bền: khi chưa phù hợp, nói thật','Nói với khách bằng câu khẳng định, hướng khách tới điều mình muốn khách nghĩ tới'];
-const KR=[['Nhận biết','Lượt tiếp cận mới',48],['Quan tâm','Khách có Zalo hoặc số điện thoại',null],['Tìm hiểu','Phiếu đăng ký tư vấn, lịch hẹn',7],['Nhu cầu','Lượt tham quan nhà mẫu',5],['Quyết định','Giao dịch',0.8]];
-const KSAMPLE=[42,16,6,4,1];
-
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS='bcp-quytrinh-v1';
-let store={};try{store=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){store={}}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
-let cur='nhan-biet';
-
-function scard(t,x){return `<div class="sc"><div class="sch"><b>${esc(t)}</b><button type="button" class="cp">Sao chép</button></div><pre>${esc(x)}</pre></div>`}
-
-function rail(){
-  $('#rail').innerHTML=S.map(s=>`<button type="button" class="stop${s.id===cur?' on':''}${s.add?' add':''}" data-id="${s.id}" aria-pressed="${s.id===cur}">
-   <span><span class="k">${s.add?'Bổ sung':'Khách'}</span><span class="n">${esc(s.k)}</span><span class="q">${esc(s.q)}</span></span>
-   <span class="dot"></span>
-   <span><span class="sk">Mình làm</span><span class="s">${esc(s.s)}</span></span></button>`).join('');
+const URL_ENC = "/qtbh/app.enc.json", KEY_STORE = "qtbh-key-v1";
+const $ = s => document.querySelector(s);
+const store = { get(k){ try { return localStorage.getItem(k); } catch(_) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(_) {} }, del(k){ try { localStorage.removeItem(k); } catch(_) {} } };
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+let ENC = null;
+async function loadEnc(){
+  if (ENC) return ENC;
+  const r = await fetch(URL_ENC, { cache:"no-store" });
+  if (!r.ok) throw new Error("no-data");
+  return ENC = await r.json();
 }
-
-function stage(){
-  const i=S.findIndex(s=>s.id===cur),s=S[i],p=S[i-1],n=S[i+1];
-  const tools=s.tl.map(([t,u,d])=>`<li>${u?`<a href="${esc(u)}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(t)}</a>`:`<b>${esc(t)}</b>`}<span>${esc(d)}</span></li>`).join('');
-  $('#stage').innerHTML=`<div class="sd"><div>
-    <h2>${esc(s.k)} → ${esc(s.s)}<span>Khách tự hỏi: ${esc(s.q)}</span></h2>
-    <p class="goal"><b>Mục tiêu của người tư vấn</b>${esc(s.goal)}</p>
-    <h3>Khách ở giai đoạn này có 3 dạng</h3>
-    <div class="br">${s.br.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>
-    <h3>${esc(s.gt)}</h3>
-    <div class="gp">${s.gp.map(([h,l])=>`<section><h4>${esc(h)}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
-    <p class="exit"><b>Chuyển sang giai đoạn kế tiếp khi</b>${esc(s.exit)}</p>
-  </div><div>
-    <h3 style="margin-top:0">Câu nói mẫu</h3>
-    ${s.sc.map(([t,x])=>scard(t,x)).join('')}
-    <h3>Công cụ</h3><ul class="tl">${tools}</ul>
-    <h3>Đo bằng</h3><p class="kpi">${esc(s.kpi)}</p>
-    <p class="map">${esc(s.map)}</p>
-  </div></div>
-  <div class="nav2">${p?`<a href="#${p.id}">← ${esc(p.k)}</a>`:'<span></span>'}${n?`<a href="#${n.id}">${esc(n.k)} →</a>`:''}</div>`;
+async function keyFromPw(pw, enc){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name:"PBKDF2", salt:b64(enc.salt), iterations:enc.iter, hash:"SHA-256" }, base, { name:"AES-GCM", length:256 }, true, ["decrypt"]);
 }
-
-const F=['ten','gd','md','vt','cv','tuoi','ht','ns','tt'];
-const DEF={ten:'Anh Minh',gd:'tim-hieu',md:'o',vt:'bh',cv:'vp',tuoi:'35',ht:'k',ns:'b2',tt:'vay-it'};
-function getP(){const o={};F.forEach(k=>o[k]=$('#f-'+k).value);return o}
-function photos(o){
-  if(o.md==='dt'&&o.cv==='kd')return ['ST34 → ST37 → ST12 → ST19 → ST32','Khối thương mại, shophouse. Nói rõ chưa cam kết doanh thu, giá thuê'];
-  if(o.md==='dt'||o.ht==='ad')return ['ST03 → ST29 → ST28 → ST06','Tổng thể trước, chi tiết sau. ST03 có tên tháp Palm, Lotus: nói kèm hai tháp này mở bán sau'];
-  if(o.md==='nt'||o.tuoi==='25')return ['ST01 → ST18 → ST22 → ST24 → ST33','Người trẻ, studio hoặc 1 phòng ngủ'];
-  return ['ST01 → ST25 → ST14 → ST10 → ST16','Gia đình có con nhỏ, mua để ở. Ảnh ban công: tầm nhìn tùy tầng và vị trí căn'];
+async function unlock(key, enc){
+  const pt = await crypto.subtle.decrypt({ name:"AES-GCM", iv:b64(enc.iv) }, key, b64(enc.ct));
+  return new TextDecoder().decode(pt);
 }
-function notes(o){
-  const r=[];
-  if(o.cv==='tc')r.push('Khách làm kế toán, luật, ngân hàng: chuẩn bị danh mục văn bản pháp lý và trạng thái từng văn bản; nói rõ HĐMB ký khi có văn bản đủ điều kiện bán. Câu hỏi về cơ sở khoản đợt 1: hẹn trả lời bằng văn bản của pháp chế.');
-  if(o.cv==='kd')r.push('Khách kinh doanh: giới thiệu thêm 113 căn thương mại dịch vụ ở khối đế (cọc đăng ký 50 triệu, chiết khấu thêm 4% theo thông báo chủ đầu tư; đối chiếu báo giá chính thức).');
-  if(o.cv==='ht'||o.tuoi==='55')r.push('Khách lớn tuổi: căn hộ dùng bếp điện từ, có báo cháy báo khói, nút báo động các tầng, máy phát dự phòng cho thang máy; 7 phút tới BV Đa khoa Đồng Nai và Quân y 7B theo brochure.');
-  if(o.md==='nt')r.push('Mua cho người thân: con ra riêng hợp studio hoặc 1 phòng ngủ, ông bà hợp 2 phòng ngủ. Hai người cùng quốc tịch Việt Nam có thể cùng đứng tên.');
-  if(o.md==='dt')r.push('Khách đầu tư: so hai cách trên cùng một căn, cam kết thuê lại 24 tháng hoặc chiết khấu thêm 4% (thông báo 12/11/2026, 300 căn, mọi phương thức). Tính kịch bản trên số liệu thật, để khách tự đánh giá lợi nhuận.');
-  if(o.vt==='bh')r.push('Người Biên Hòa: hỏi điều khách thích và điều còn muốn khác ở chỗ đang ở, đó là nhu cầu thật.');
-  if(o.vt==='dn'||o.vt==='hcm')r.push('Khách ở xa: tính lộ trình thật; số phút theo brochure luôn kèm "chưa tính giờ cao điểm".');
-  if(o.tuoi==='25')r.push('Gia đình trẻ: an cư và ngân sách là chính, hỏi số tiền để ra mỗi tháng.');
-  return r;
+function show(html){ document.open(); document.write(html); document.close(); }
+async function remembered(){
+  const saved = store.get(KEY_STORE); if (!saved) return false;
+  try {
+    const { salt, k } = JSON.parse(saved), enc = await loadEnc();
+    if (salt !== enc.salt) { store.del(KEY_STORE); return false; }   /* nội dung đã mã hóa lại */
+    const key = await crypto.subtle.importKey("raw", b64(k), "AES-GCM", true, ["decrypt"]);
+    show(await unlock(key, enc)); return true;
+  } catch(_) { store.del(KEY_STORE); return false; }
 }
-function profile(){
-  const o=getP(),st=S.find(s=>s.id===o.gd),units=NS[o.ns].map(i=>U[i]),tt=TT[o.tt],ht=HT[o.ht],ph=photos(o);
-  const part=o.md==='dt'?'Phần II (đầu tư)':'Phần I (mua để ở)';
-  const th=['nhan-biet','quan-tam'].includes(o.gd)?'Tình huống 1: chưa biết dự án':['tim-hieu','nhu-cau'].includes(o.gd)?'Tình huống 2: đã biết, chưa tham quan':'Tình huống 3: đã tham quan nhà mẫu';
-  const kb=o.md==='dt'?'Kịch bản 2, mua đầu tư':o.md==='nt'?'Kịch bản 3, mua cho người thân':'Kịch bản 1, mua để ở';
-  const nt=notes(o);
-  const name=o.ten.trim()||'Khách';
-  $('#res').innerHTML=`<h3>${esc(name)} đang ở giai đoạn ${esc(st.k.toLowerCase())}</h3>
-   <div class="now"><b>Việc làm ngay</b>${esc(NEXT[o.gd])}. <a href="#${st.id}" style="color:#c9a15a">Xem giai đoạn ${esc(st.k)}</a></div>
-   <h4>Loại căn trong ngân sách (tỷ đồng, đã gồm VAT)</h4>
-   <div class="scroll"><table><thead><tr><th>Loại căn</th><th>Diện tích</th><th>PTTT 1N</th><th>PTTT 01</th></tr></thead><tbody>${units.map(u=>`<tr><td>${u[0]}<br><span class="note">${u[4]}</span></td><td>${u[1]}</td><td>${u[2]}</td><td>${u[3]}</td></tr>`).join('')}</tbody></table></div>
-   <p class="note">Theo file check giá áp dụng từ 07/11/2026, chưa gồm phí bảo trì 2%. Giá từng căn tra trên phiếu báo giá.</p>
-   <h4>Phương thức thanh toán gợi ý</h4><p><b>${esc(tt[0])}</b>. ${esc(tt[1])}</p>
-   <h4>Nói theo ngôn ngữ của khách</h4><p>${esc(ht[0])}</p><p class="note">${esc(ht[1])}</p>
-   <h4>Bộ ảnh gửi Zalo, theo thứ tự</h4><p>${esc(ph[0])}</p><p class="note">${esc(ph[1])}</p>
-   <h4>Kịch bản nên dùng</h4><p>${esc(kb)} trong tài liệu telesale; video ${esc(part)}, ${esc(th)}.</p>
-   ${nt.length?`<h4>Lưu ý riêng</h4><ul class="lst">${nt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-   <div class="sc" style="margin-top:18px"><div class="sch"><b>Ghi chú khách để lưu</b><button type="button" class="cp">Sao chép</button></div><pre>${esc([
-     'Khách: '+name,
-     'Giai đoạn: '+st.k+' · việc tiếp theo: '+NEXT[o.gd],
-     'Mục đích: '+LBL.md[o.md]+' · Vị trí: '+LBL.vt[o.vt]+' · Công việc: '+LBL.cv[o.cv]+' · Tuổi: '+LBL.tuoi[o.tuoi]+' · Quyết định nhờ: '+LBL.ht[o.ht],
-     'Loại căn: '+units.map(u=>u[0]).join(', '),
-     'Phương thức: '+tt[0],
-     'Bộ ảnh: '+ph[0],
-     'Kịch bản: '+kb+' · video '+part+', '+th].join('\n'))}</pre></div>`;
-}
-
-function why(){
-  $('#why').innerHTML=WHY.map(([h,l,x])=>`<section><h3>${esc(h)}</h3><ul class="lst">${l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div style="margin-top:12px">${scard('Câu nói mẫu',x)}</div></section>`).join('');
-  $('#branch').innerHTML=BRANCH.map(([t,x])=>scard(t,x)).join('');
-  $('#rules').innerHTML=RULES.map(r=>`<li>${esc(r)}</li>`).join('');
-}
-
-function kForm(){
-  $('#kf').innerHTML=KR.map(([s,l,t],i)=>`<div class="row"><label for="k${i}">${esc(s)}<span>${esc(l)}${t!=null?` · mục tiêu ${String(t).replace('.',',')}/tuần`:''}</span></label><input id="k${i}" type="number" min="0" step="1" inputmode="numeric"><div class="bw"><div class="bar"><i id="kb${i}"></i></div><em id="ke${i}"></em></div></div><div class="cv" id="kc${i}"></div>`).join('');
-  const kv=store.k||KSAMPLE;
-  KR.forEach((r,i)=>$('#k'+i).value=kv[i]??'');
-  if(store.k)$('#keg').hidden=true;
-  kCalc();
-}
-function kCalc(){
-  const v=KR.map((r,i)=>parseFloat($('#k'+i).value)||0);
-  const mx=Math.max(...v,1);
-  KR.forEach(([s,l,t],i)=>{
-    const w=t?Math.min(100,v[i]/t*100):v[i]/mx*100;
-    $('#kb'+i).style.width=w+'%';
-    $('#ke'+i).textContent=t?Math.round(v[i]/t*100)+'% mục tiêu':v[i]+' khách';
-    $('#kc'+i).textContent=i&&v[i-1]?`Chuyển từ ${KR[i-1][0].toLowerCase()}: ${Math.round(v[i]/v[i-1]*100)}%`:'';
-  });
-}
-
-const VIEWS=['hanh-trinh','dinh-vi','chot','so-lieu'];
-function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
-  let v='hanh-trinh';
-  if(S.some(s=>s.id===h)){cur=h;store.cur=h;save()}
-  else if(VIEWS.includes(h))v=h;
-  if(v==='hanh-trinh'){rail();stage()}else rail();
-  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
-  document.querySelectorAll('#tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v==='hanh-trinh')a.href='#'+cur});
-  document.querySelectorAll('.stop').forEach(b=>b.classList.toggle('on',v==='hanh-trinh'&&b.dataset.id===cur));
-  const r=$('#rail'),a=r.querySelector('.stop.on');if(a&&r.scrollWidth>r.clientWidth)r.scrollLeft=Math.max(0,a.offsetLeft-r.offsetLeft-8);
-}
-
-document.addEventListener('click',e=>{
-  const st=e.target.closest('.stop');
-  if(st){location.hash=st.dataset.id;const r=$('#v-hanh-trinh');if(r.getBoundingClientRect().top>innerHeight*.8)r.scrollIntoView({behavior:'smooth'});return}
-  const cp=e.target.closest('.cp');
-  if(cp){
-    const pre=cp.closest('.sc').querySelector('pre'),txt=pre.textContent;
-    const done=()=>{cp.textContent='Đã chép';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Sao chép';cp.classList.remove('ok')},1600)};
-    const fb=()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Đã chọn, nhấn sao chép'};
-    try{navigator.clipboard.writeText(txt).then(done,fb)}catch(err){fb()}
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("#go"), err = $("#err");
+  btn.disabled = true; btn.textContent = "Đang mở…"; err.textContent = "";
+  try {
+    const enc = await loadEnc(), key = await keyFromPw($("#pw").value.trim(), enc), html = await unlock(key, enc);
+    if ($("#remember").checked) store.set(KEY_STORE, JSON.stringify({ salt:enc.salt, k:toB64(await crypto.subtle.exportKey("raw", key)) }));
+    show(html);
+  } catch(ex) {
+    err.textContent = ex && ex.message === "no-data" ? "Chưa tải được nội dung. Kiểm tra mạng rồi thử lại." : "Mật khẩu chưa đúng.";
+    btn.disabled = false; btn.textContent = "Mở quy trình";
   }
 });
-
-const pf=$('#pf');
-const pv=store.p||DEF;
-F.forEach(k=>{if(pv[k]!=null)$('#f-'+k).value=pv[k]});
-if(store.p)$('#eg').hidden=true;
-pf.addEventListener('input',()=>{store.p=getP();save();$('#eg').hidden=true;profile()});
-pf.addEventListener('change',()=>{store.p=getP();save();$('#eg').hidden=true;profile()});
-pf.addEventListener('submit',e=>e.preventDefault());
-$('#kf').addEventListener('input',()=>{store.k=KR.map((r,i)=>$('#k'+i).value);save();$('#keg').hidden=true;kCalc()});
-$('#kf').addEventListener('submit',e=>e.preventDefault());
-
-if(store.cur&&!location.hash)cur=store.cur;
-why();kForm();profile();route();
-addEventListener('hashchange',route);
-addEventListener('claude:export',e=>e.detail.setRows('#stage',S.map(s=>({'Giai đoạn của khách':s.k,'Khách tự hỏi':s.q,'Người tư vấn làm':s.s,'Mục tiêu':s.goal,'Ba dạng khách':s.br.map(b=>b[0]+': '+b[1]).join(' | '),[s.gt]:s.gp.map(g=>g[0]+': '+g[1].join('; ')).join(' | '),'Chuyển giai đoạn khi':s.exit,'Đo bằng':s.kpi,'Câu nói mẫu':s.sc.map(c=>c[0]+': '+c[1].replace(/\n/g,' / ')).join(' | ')}))));
+if (!window.crypto || !crypto.subtle) $("#err").textContent = "Trình duyệt này chưa hỗ trợ giải mã. Mở bằng Chrome hoặc Safari bản mới.";
+else remembered().then(ok => { if (!ok) $("#pw").focus(); });
 }
 </script>
 </body>
