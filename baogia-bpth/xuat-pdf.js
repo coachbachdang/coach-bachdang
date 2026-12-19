@@ -20,20 +20,22 @@ async function pdfInlineSvgImages(root){
   }
 }
 /* Mặt bằng (SVG chỉ có viewBox, bề rộng tự co): html2canvas dựng lại trang trong khung riêng và tính sai bề rộng,
-   hình bị cắt hoặc co thành một vạch. Đặt sẵn kích thước điểm ảnh theo tỷ lệ khung nhìn: ngang cao tối đa 300, dọc 420, rộng tối đa 700 */
+   hình bị cắt hoặc co thành một vạch. Đặt sẵn kích thước điểm ảnh theo tỷ lệ khung nhìn: ngang cao tối đa 300, dọc 420, rộng tối đa 700.
+   Mặt bằng căn (pl-unit, kể cả shophouse xoay 90°): cao tối đa 230, rộng tối đa 640 (cột trái của hàng mặt bằng) */
 function pdfSizeSvgs(root){
-  root.querySelectorAll("svg.pl-floor").forEach(s=>{
+  root.querySelectorAll("svg.pl-floor, svg.pl-unit").forEach(s=>{
     const vb = (s.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
     if (vb.length !== 4 || !(vb[2] > 0 && vb[3] > 0)) return;
-    const maxH = vb[3] > vb[2] ? 420 : 300, h = Math.min(maxH, 700 * vb[3] / vb[2]), w = h * vb[2] / vb[3];
+    const unit = s.classList.contains("pl-unit");
+    const maxH = unit ? 230 : vb[3] > vb[2] ? 420 : 300, h = Math.min(maxH, (unit ? 640 : 700) * vb[3] / vb[2]), w = h * vb[2] / vb[3];
     s.setAttribute("width", Math.round(w)); s.setAttribute("height", Math.round(h));
     s.style.cssText += `;width:${Math.round(w)}px;height:${Math.round(h)}px;max-width:none;max-height:none;margin:0 auto;display:block`;
   });
 }
-/* html2canvas vẽ các mặt bằng SVG lớn bị phóng lệch, chỉ còn một phần hình. Tự vẽ từng mặt bằng ra ảnh PNG (gấp đôi độ nét)
-   rồi thay vào chỗ SVG; trình duyệt nào không vẽ được thì giữ nguyên SVG */
+/* html2canvas vẽ các mặt bằng SVG lớn bị phóng lệch, chỉ còn một phần hình (trên iPhone mặt bằng shophouse mất một đoạn viền đỏ,
+   tràn đè chú thích). Tự vẽ từng mặt bằng ra ảnh PNG (gấp đôi độ nét) rồi thay vào chỗ SVG; trình duyệt nào không vẽ được thì giữ nguyên SVG */
 async function pdfRasterSvgs(root){
-  for (const s of root.querySelectorAll("svg.pl-floor")) {
+  for (const s of root.querySelectorAll("svg.pl-floor, svg.pl-unit")) {
     const w = +s.getAttribute("width"), h = +s.getAttribute("height"); if (!(w > 0 && h > 0)) continue;
     try {
       const c = s.cloneNode(true); c.removeAttribute("style"); c.querySelectorAll("animate").forEach(a=>a.remove());
