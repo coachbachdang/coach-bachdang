@@ -328,7 +328,7 @@ body.has-cmp #view{padding-bottom:76px}
 .cpdf th:first-child,.cpdf td:first-child{text-align:left;color:var(--muted);width:34%}
 .cpdf td small{display:block;color:var(--muted);font-size:10.5px}
 .cpdf td.best{color:var(--river);font-weight:800}
-.cpdf td.best::after{content:" ✓"}
+.cpdf td.best small{font-weight:400;color:var(--muted)}
 .cpdf tr.sec td{background:#f3f6f5;color:var(--ink);font-weight:700;text-align:left}
 .cpdf .cp-fine{margin-top:12px;font-size:10.5px;color:var(--muted)}
 .cpdf .cp-fine p{margin:0 0 4px}
@@ -1124,6 +1124,8 @@ function renderCompare(){
       return row(PLANS[c].short, u=>no(u) ? "—" : tyS(quoteOf(u,c,S.cs).T) + " tỷ", u=>no(u) ? Infinity : quoteOf(u,c,S.cs).T); }).join("")+
     sec(`Theo ${PLANS[S.pt].short}`)+
     row("Đơn giá / m² tim tường, chưa VAT", u=>`${(quoteOf(u).N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} triệu`, u=>quoteOf(u).N/u.dt)+
+    row("Cọc đăng ký", u=>`${Math.round(quoteOf(u).dep / 1e6)} triệu${isSh(u) ? "<br><small>không hoàn lại</small>" : ""}`)+
+    row("Hoàn tất đợt 1, đủ 5%<br><small>đóng thêm sau cọc</small>", u=>{ const q = quoteOf(u); return `${ty(q.rows[0].pay - q.dep)}<br><small>đủ 5%: ${ty(q.rows[0].pay)} · ${dot1When(u)}</small>`; }, u=>quoteOf(u).rows[0].pay)+
     row("① Tự có đến HĐMB", u=>ty(quoteOf(u).toHD), u=>quoteOf(u).toHD)+
     row(self ? "② Tự vay ngân hàng 50%" : "② Ngân hàng cho vay 50%", u=>ty(loanOf(u)))+
     row("③ Tự có trước bàn giao<br><small>gồm ①, không tính ②</small>", u=>ty(quoteOf(u).selfBefore + quoteOf(u).bank - loanOf(u)), u=>quoteOf(u).selfBefore + quoteOf(u).bank - loanOf(u))+
@@ -1139,6 +1141,9 @@ function renderCompare(){
     `<p class="small muted" style="margin:6px 2px 0">Dấu ✓: con số thấp nhất trong hàng. Đơn giá tính trên diện tích tim tường theo bảng giá, chưa VAT; sổ hồng ghi diện tích thông thủy. ③ là tổng tiền khách tự bỏ ra từ lúc ký đến trước bàn giao; ③ + ② + ④ + ⑤ = giá gồm VAT + phí bảo trì. Dòng lãi và dòng tốn hơn cùng tính đến tháng 48 sau ký HĐMB, cùng vay 50%, giả định lãi theo ô Kế hoạch vay trong chi tiết căn; tốn hơn = chênh giá và phí bảo trì + chênh lãi so với căn tiết kiệm nhất.</p>`+
     `<div class="cmp-acts" style="margin-top:10px"><button class="btn btn-primary" type="button" id="cmpPdf">Tải PDF so sánh cho khách</button><button class="btn btn-ghost" type="button" id="cmpZalo">Chép tin Zalo so sánh</button><button class="btn btn-ghost" type="button" id="cmpClear">Xóa hết</button></div>`;
 }
+/* Cọc đăng ký và đợt 1: căn hộ cọc 30 triệu, hoàn tất đủ 5% khi ký Thỏa thuận đăng ký; shophouse cọc 50 triệu (không hoàn lại),
+   trong 7 ngày kể từ ngày cọc hoàn tất đủ 5% (đã gồm 50 triệu) */
+const dot1When = u => isSh(u) ? "trong 7 ngày kể từ ngày cọc" : "khi ký Thỏa thuận đăng ký";
 /* PDF so sánh 1–3 căn cho khách: thẻ căn có mặt bằng, biểu đồ giá và tiền tự có, bảng dòng tiền theo PTTT đang chọn,
    bảng tổng giá theo từng phương thức (không có PTTT 02). Không trạng thái nội bộ */
 function cmpPdfSheet(){
@@ -1157,7 +1162,8 @@ function cmpPdfSheet(){
   const row = (lab, f, best) => {
     const txt = us.map(f); let b = us.map(()=>false);
     if (best && n > 1) { const v = vals(best), i0 = v.indexOf(Math.min(...v)); b = txt.map(t=>t === txt[i0]); if (b.every(Boolean)) b = b.map(()=>false); }
-    return `<tr><td>${lab}</td>${txt.map((t,i)=>`<td${b[i] ? ' class="best"' : ""}>${t}</td>`).join("")}</tr>`;
+    const ok = t => t.includes("<small>") ? t.replace("<small>", " ✓<small>") : t + " ✓";
+    return `<tr><td>${lab}</td>${txt.map((t,i)=>`<td${b[i] ? ' class="best"' : ""}>${b[i] ? ok(t) : t}</td>`).join("")}</tr>`;
   };
   const sec = lab => `<tr class="sec"><td colspan="${n + 1}">${lab}</td></tr>`;
   const bars = (title, f, fmt = ty) => { const v = vals(f), mx = Math.max(...v), mn = Math.min(...v);
@@ -1183,7 +1189,9 @@ function cmpPdfSheet(){
       row("Diện tích thông thủy<small>diện tích ghi trên sổ</small>", u=>`${u.tt.toLocaleString("vi-VN")} m²`)+
       row("Đơn giá / m² thông thủy<small>chưa VAT</small>", u=>`${(quoteOf(u).N / u.tt / 1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} triệu`, u=>quoteOf(u).N / u.tt)+
       row("Tổng giá gồm VAT", u=>`<b>${ty3(T(u))} tỷ</b>`, T)+
-      row("① Tự có đến ký HĐMB<small>cọc, đợt 1, đợt 2</small>", u=>ty(quoteOf(u).toHD), u=>quoteOf(u).toHD)+
+      row("Cọc đăng ký<small>khi chọn căn</small>", u=>`${Math.round(quoteOf(u).dep / 1e6)} triệu${isSh(u) ? "<small>không hoàn lại</small>" : ""}`)+
+      row("Hoàn tất đợt 1, đủ 5%<small>5% giá chưa VAT, đã gồm cọc; số đóng thêm sau cọc</small>", u=>{ const q = quoteOf(u); return `${ty(q.rows[0].pay - q.dep)}<small>đủ 5%: ${ty(q.rows[0].pay)} · ${dot1When(u)}</small>`; }, u=>quoteOf(u).rows[0].pay)+
+      row("① Tự có đến ký HĐMB<small>đợt 1 và đợt 2</small>", u=>ty(quoteOf(u).toHD), u=>quoteOf(u).toHD)+
       row(self || allSh ? "② Tự vay ngân hàng 50%<small>khách tự làm việc với ngân hàng</small>" : "② Ngân hàng cho vay 50%", u=>loanOf(u) ? ty(loanOf(u)) : "—")+
       row("③ Tự có trước bàn giao<small>gồm ①, không tính ②</small>", u=>ty(selfBefore(u)), selfBefore)+
       row("④ Đóng khi bàn giao<small>25% và phí bảo trì 2%</small>", u=>ty(quoteOf(u).atBG), u=>quoteOf(u).atBG)+
@@ -1223,6 +1231,7 @@ function cmpZaloText(){
     const self = S.pt === "1N" || S.pt === "01" || isSh(u), loan = self ? selfLoanMax(q) : q.bank;
     out.push(`Đơn giá ${(q.N/u.dt/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} triệu/m² tim tường, chưa VAT`);
     out.push(`Giá gồm VAT ${vnd(q.T)}`);
+    out.push(`Cọc đăng ký ${Math.round(q.dep / 1e6)} triệu${isSh(u) ? " (không hoàn lại)" : ""}, ${dot1When(u)} hoàn tất đợt 1 đủ 5%: ${vnd(q.rows[0].pay)} (đóng thêm ${vnd(q.rows[0].pay - q.dep)})`);
     out.push(`Tự có đến ký HĐMB ${vnd(q.toHD)}`);
     if (loan) out.push(`${self ? "Tự vay ngân hàng" : "Ngân hàng cho vay"} 50%: ${vnd(loan)}`);
     out.push(`Tổng tự có trước bàn giao ${vnd(q.selfBefore + q.bank - loan)}`);
