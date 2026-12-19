@@ -204,8 +204,22 @@ body.cust .cell.od{box-shadow:none}body.cust .cell.od::after{display:none}
 .row .price{font-weight:700;text-align:right}
 .row .price small{display:block;font-weight:500;font-size:.74rem;color:var(--muted)}
 /* Thẻ căn trong Danh sách: mã, trạng thái, giá; dòng dưới thông tin căn, thứ hạng giá trong nhóm và đơn giá/m² so với trung bình nhóm */
-.uc{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
-.uc:active{background:#f6f8f7}
+.uc{display:grid;grid-template-columns:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.uc.on{border-color:var(--river);box-shadow:0 0 0 1px var(--river) inset}
+.uc-main{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 14px 12px 10px;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.uc-main:active{background:#f6f8f7}
+.uc-cmp{display:grid;place-items:center;align-content:center;gap:2px;width:54px;background:none;border:0;border-right:1px solid var(--line);font:inherit;color:var(--river);cursor:pointer;padding:6px 0}
+.uc-cmp i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--river);font-style:normal;font-weight:800;font-size:1rem;line-height:1}
+.uc-cmp span{font-size:.62rem;font-weight:700;letter-spacing:.01em}
+.uc-cmp[aria-pressed="true"]{background:var(--river-soft)}
+.uc-cmp[aria-pressed="true"] i{background:var(--river);color:#fff}
+.cmp-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 16px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:94vw;font-size:.86rem}
+.cmp-bar b{font-weight:700}
+body.has-cmp #view{padding-bottom:76px}
+.cmp-bar .codes{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cmp-bar button{flex:none;border:0;border-radius:999px;font:inherit;font-weight:700;padding:7px 14px;cursor:pointer}
+.cmp-bar .go{background:#fff;color:var(--ink)}
+.cmp-bar .x{background:transparent;color:#cfe0db;padding:7px 8px}
 .uc-c{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
 .uc-c .code{font-weight:800;font-size:1.06rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .uc-p{font-weight:800;font-size:1.14rem;color:var(--brass);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -263,7 +277,7 @@ body.cust .cell.od{box-shadow:none}body.cust .cell.od::after{display:none}
 .note-box{border-left:3px solid var(--brass);background:#fcf8ef;padding:10px 12px;border-radius:0 10px 10px 0;font-size:.85rem}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .acts .wide{grid-column:1/-1}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:.88rem;z-index:80;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:.88rem;z-index:80;max-width:90vw;text-align:center}
 
 /* So sánh, tìm căn, biến động */
 .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
@@ -461,6 +475,7 @@ body.cust .cust-bar button{margin-left:auto}
 <div class="ov" id="ov" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" id="dlg"></div>
 </div>
+<div class="cmp-bar" id="cmpBar" hidden><span class="codes" id="cmpBarTxt"></span><button class="go" type="button" id="cmpBarGo">Xem so sánh</button><button class="x" type="button" id="cmpBarX" aria-label="Bỏ chọn so sánh">✕</button></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -708,7 +723,7 @@ function render(){
   $$(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
   $$("[data-panel]").forEach(p=>p.hidden = p.dataset.panel !== S.tab);
   const cc = $("#cmpCnt"); cc.hidden = !S.cmp.length; cc.textContent = S.cmp.length;
-  renderTowers(); renderSummary(); renderShc(); renderLegend(); paintToday();
+  renderTowers(); renderSummary(); renderShc(); renderLegend(); paintToday(); paintCmpBar();
   if (S.tab === "ro") (S.view === "grid" ? renderGrid : renderList)();
   if (S.tab === "ss") renderCompare();
   if (S.tab === "tim") renderFind();
@@ -801,6 +816,23 @@ function rowHtml(u, extra=""){
     `<div class="price num">${tyS(q.T)} tỷ<small>${plU(u, S.pt).short}</small></div></button>`;
 }
 const GRP_N = 12, GRP_MORE = {};
+/* Thanh so sánh nổi ở tab Rổ hàng: căn đã chọn bằng nút + trên thẻ, bấm Xem so sánh để mở tab So sánh căn */
+function paintCmpBar(){
+  const bar = $("#cmpBar"); bar.hidden = !(S.tab === "ro" && S.cmp.length);
+  document.body.classList.toggle("has-cmp", !bar.hidden);
+  if (bar.hidden) return;
+  $("#cmpBarTxt").innerHTML = `So sánh <b>${S.cmp.length}/3</b> · ${S.cmp.join(", ")}`;
+}
+function toggleCmp(code){
+  if (S.cmp.includes(code)) { S.cmp = S.cmp.filter(c=>c !== code); toast(`Đã bỏ ${code} khỏi so sánh`); }
+  else {
+    let out = "";
+    if (S.cmp.length >= 3) out = S.cmp.shift();
+    S.cmp.push(code);
+    toast(`Đã thêm ${code} (${S.cmp.length}/3)${out ? `, bỏ ${out} chọn trước nhất` : ""}`);
+  }
+  render();
+}
 const ty3 = v => (v/1e9).toLocaleString("vi-VN",{minimumFractionDigits:3,maximumFractionDigits:3});
 const pct1 = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toLocaleString("vi-VN",{minimumFractionDigits:1,maximumFractionDigits:1}) + "%";
 /* Nhóm theo tòa và loại căn (shophouse là một nhóm), giữ thứ tự đã sắp xếp; nhóm nào có căn đứng trước thì hiện trước */
@@ -813,11 +845,13 @@ function cardHtml(u, rank, n, avgDg){
   const meta = `${TYPES[u.type].name}${v && v.corner ? " góc" : ""} · ${u.dt.toLocaleString("vi-VN")} m² · tầng ${u.floor}` +
     (v ? ` · ${v.dirs.join(", ")} · ${v.kinds.map(k=>VIEW_KIND[k]).join(" + ")}` : "") +
     (S.sort === "toHD" ? ` · tự có đến HĐMB ${ty(q.toHD)}` : "");
-  return `<button class="uc" type="button" data-u="${u.code}">`+
+  const on = S.cmp.includes(u.code);
+  return `<div class="uc${on ? " on" : ""}"><button class="uc-cmp" type="button" data-cmpadd="${u.code}" aria-pressed="${on}" aria-label="${on ? "Bỏ" : "Thêm"} ${u.code} ${on ? "khỏi" : "vào"} so sánh"><i>${on ? "✓" : "+"}</i><span>So sánh</span></button>`+
+    `<button class="uc-main" type="button" data-u="${u.code}">`+
     `<div class="uc-c"><span class="code">${u.code}</span><span class="st ${st[2]} int">${st[0]}</span></div>`+
     `<div class="uc-p">${ty3(q.T)} tỷ</div>`+
     `<div class="uc-m">${meta}</div>`+
-    `<div class="uc-r" title="Thứ hạng giá trong nhóm; đơn giá/m² so với trung bình nhóm"><b>#${rank}</b>/${n}${n > 1 ? ` <span class="${d < -0.0005 ? "dn" : "up"}">${pct1(Math.abs(d) < 0.0005 ? 0 : d)}</span>` : ""}</div></button>`;
+    `<div class="uc-r" title="Thứ hạng giá trong nhóm; đơn giá/m² so với trung bình nhóm"><b>#${rank}</b>/${n}${n > 1 ? ` <span class="${d < -0.0005 ? "dn" : "up"}">${pct1(Math.abs(d) < 0.0005 ? 0 : d)}</span>` : ""}</div></button></div>`;
 }
 function groupHtml(us, title, shown = us.length){
   const avg = us.reduce((a,u)=>a + u.dg, 0) / us.length, min = Math.min(...us.map(u=>T(u)));
@@ -1468,6 +1502,9 @@ document.addEventListener("click", async e=>{
   if (el.dataset.rm) { S.cmp = S.cmp.filter(c=>c!==el.dataset.rm); render(); return; }
   if (el.id === "cmpZalo") { copy(cmpZaloText(), "Đã chép bảng so sánh. Dán vào Zalo."); return; }
   if (el.id === "cmpClear") { S.cmp = []; render(); return; }
+  if (el.dataset.cmpadd) { toggleCmp(el.dataset.cmpadd); return; }
+  if (el.id === "cmpBarGo") { S.tab = "ss"; render(); window.scrollTo({ top:0, behavior:"smooth" }); return; }
+  if (el.id === "cmpBarX") { S.cmp = []; render(); return; }
   if (el.id === "listZalo") { const r = listZaloText(); if (!r.n) { toast("Không có căn còn trống nào trong danh sách đang hiện"); return; } copy(r.text, `Đã chép ${r.n} căn${r.skipped ? `, bỏ ${r.skipped} căn đã cọc` : ""}${r.cut ? `, ${r.cut} căn sau không chép (tối đa ${LIST_MAX} căn mỗi tin)` : ""}. Dán vào Zalo.`); return; }
   if (el.id === "shcClr") { setShCoc(null); $("#fShCoc").value = ""; render(); return; }
   if (el.dataset.pt && el.closest("#dlg")) { S.dpt = el.dataset.pt; drawUnit(); return; }
