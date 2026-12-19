@@ -463,6 +463,9 @@ const TYPE_SHORT = { st:"Studio", "1pn":"1PN", "2pn1":"2PN 1WC", "2pn2":"2PN 2WC
    thuê lại 24 tháng (14 triệu/tháng thông thủy dưới 80 m², 15 triệu từ 80 m²) hoặc chiết khấu thêm 4%; mặc định chiết khấu 4% */
 const isSh = u => u.type === "sh";
 const csOf = u => isSh(u) ? S.csSh : S.cs;
+/* Đang xem riêng shophouse: ô "Chính sách 12/TB" hiện đúng lựa chọn của shophouse */
+const shView = () => S.tower === "SH" || (S.types.size === 1 && S.types.has("sh"));
+const shCmp = () => S.cmp.length > 0 && S.cmp.every(c=>BY.has(c) && isSh(BY.get(c)));
 const rentU = u => rentOf(TYPES[u.type], u.tt);
 const ptOf = (u, pt) => isSh(u) && !SH_ORDER.includes(pt) ? "01" : pt;
 const plU = (u, pt) => planOf(ptOf(u, pt), isSh(u));
@@ -616,7 +619,7 @@ function render(){
   $$(".seg button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.v === S.view)));
   $$("#presets .preset").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.p === S.preset)));
   $("#top5Btn").setAttribute("aria-pressed", String(S.sort === "top5" && S.view === "list"));
-  $("#fPt").value = S.pt; $("#fCs").value = S.cs; $("#cmpPt").value = S.pt; $("#cmpCs").value = S.cs; $("#fFrom").value = S.from; $("#fTo").value = S.to; $("#fSort").value = S.sort;
+  $("#fPt").value = S.pt; $("#fCs").value = shView() ? S.csSh : S.cs; $("#cmpPt").value = S.pt; $("#cmpCs").value = shCmp() ? S.csSh : S.cs; $("#fFrom").value = S.from; $("#fTo").value = S.to; $("#fSort").value = S.sort;
   document.body.classList.toggle("cust", S.cust); $("#custBtn").setAttribute("aria-pressed", String(S.cust));
   $$(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
   $$("[data-panel]").forEach(p=>p.hidden = p.dataset.panel !== S.tab);
@@ -654,9 +657,13 @@ function renderSummary(){
   if (S.dirs.size) parts.push(`hướng ${[...S.dirs].join(", ")}`);
   if (S.vw.size) parts.push([...S.vw].map(k=>({ noi:"view nội khu", ngoai:"view ngoại khu", goc:"căn góc" })[k]).join(", "));
   if (S.sort === "top5" && S.view === "list") parts.push("top 5 rẻ nhất mỗi loại");
-  const cs = (S.cs === "thue" ? " · chọn thuê lại" : S.cs === "ck4" ? (NO_CK4.includes(S.pt) ? " · CK 4% không áp dụng PTTT này" : " · đã trừ CK 4%") : "") +
-    (us.some(isSh) ? ` · shophouse theo ${SH_ORDER.includes(S.pt) ? PLANS[S.pt].short : "PTTT 01"}${S.csSh === "ck4" ? ", đã trừ CK 4%" : S.csSh === "thue" ? ", chọn thuê lại" : ""}` : "");
-  $("#summary").innerHTML = (HAS_ST ? `<b>${free}</b> căn trống` + (S.cust ? "" : ` / ${us.length} căn đang hiện`) : `<b>${us.length}</b> căn`) + ` · ${parts.join(" · ")} · giá theo <b>${PLANS[S.pt].short}</b>${cs}` +
+  /* Chỉ toàn shophouse thì ghi một lần, không lặp phần căn hộ */
+  const allSh = us.length > 0 && us.every(isSh), shPt = SH_ORDER.includes(S.pt) ? S.pt : "01";
+  const csShTxt = S.csSh === "ck4" ? "đã trừ CK 4%" : S.csSh === "thue" ? "chọn thuê lại 24 tháng" : "chưa trừ CK 4%";
+  const cs = allSh ? ` · ${csShTxt}` :
+    (S.cs === "thue" ? " · chọn thuê lại" : S.cs === "ck4" ? (NO_CK4.includes(S.pt) ? " · CK 4% không áp dụng PTTT này" : " · đã trừ CK 4%") : "") +
+    (us.some(isSh) ? ` · shophouse theo ${PLANS[shPt].short}, ${csShTxt}` : "");
+  $("#summary").innerHTML = (HAS_ST ? `<b>${free}</b> căn trống` + (S.cust ? "" : ` / ${us.length} căn đang hiện`) : `<b>${us.length}</b> căn`) + ` · ${parts.join(" · ")} · giá theo <b>${PLANS[allSh ? shPt : S.pt].short}</b>${cs}` +
     (HAS_ST ? (S.od ? `<div class="small int" style="margin-top:4px">Đang lọc: cọc quá hạn hoàn tất, có thể sắp bung. Bấm lại thanh "Hôm nay" để bỏ lọc.</div>` : "") : `<div class="small int" style="color:#8a4b12;margin-top:4px">${liveNote()}</div>`);
 }
 
@@ -1156,6 +1163,7 @@ function writeHash(){
   if (S.max) h.set("m", S.max);
   if (S.pt !== "1N") h.set("pt", S.pt);
   if (S.cs !== "0") h.set("cs", S.cs);
+  if (S.csSh !== "ck4") h.set("cssh", S.csSh);
   if (S.view !== "grid") h.set("v", S.view);
   if (S.stack) h.set("tr", S.stack);
   if (S.dirs.size) h.set("hg", [...S.dirs].map(d=>DIR_KEY[d]).join(""));
@@ -1174,6 +1182,7 @@ function readHash(){
   if (h.get("m") && MAXES.includes(+h.get("m"))) S.max = +h.get("m");
   if (PLANS[h.get("pt")]) S.pt = h.get("pt");
   if (["thue","ck4"].includes(h.get("cs"))) S.cs = h.get("cs");
+  if (["0","thue","ck4"].includes(h.get("cssh"))) S.csSh = h.get("cssh");
   if (h.get("v") === "list") S.view = "list";
   if (/^\d{1,2}$/.test(h.get("tr") || "")) S.stack = h.get("tr").padStart(2, "0");
   if (h.get("s") === "top5") S.sort = "top5";
@@ -1386,7 +1395,7 @@ document.addEventListener("keydown", e=>{
   if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); S.dpt = tr.dataset.pt; drawUnit(); $(`#dlg tr[data-pt="${S.dpt}"]`)?.focus(); }
 });
 $("#fPt").addEventListener("change", e=>{ S.pt = e.target.value; S.preset = ""; render(); });
-$("#fCs").addEventListener("change", e=>{ S.cs = e.target.value; S.preset = ""; render(); });
+$("#fCs").addEventListener("change", e=>{ S.cs = S.csSh = e.target.value; S.preset = ""; render(); });
 $("#fFrom").addEventListener("change", e=>{ S.from = +e.target.value; if (S.from > S.to) S.to = S.from; render(); });
 $("#fTo").addEventListener("change", e=>{ S.to = +e.target.value; if (S.to < S.from) S.from = S.to; render(); });
 $("#fSort").addEventListener("change", e=>{ S.sort = e.target.value; if (S.view !== "list") S.view = "list"; if (S.sort === "top5") onlyFreeIfAll(); render(); });
@@ -1401,7 +1410,7 @@ $("#top5Btn").addEventListener("click", ()=>{
 ["#vHD","#vSave","#vLoan"].forEach(s=>$(s).addEventListener("input", renderFindSoon));
 ["#vPt","#vType","#v1nLoan"].forEach(s=>$(s).addEventListener("change", renderFind));
 $("#cmpPt").addEventListener("change", e=>{ S.pt = e.target.value; S.preset = ""; render(); });
-$("#cmpCs").addEventListener("change", e=>{ S.cs = e.target.value; S.preset = ""; render(); });
+$("#cmpCs").addEventListener("change", e=>{ S.cs = S.csSh = e.target.value; S.preset = ""; render(); });
 $("#cmpForm").addEventListener("submit", e=>{
   e.preventDefault();
   const raws = $("#cmpQ").value.split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean);
