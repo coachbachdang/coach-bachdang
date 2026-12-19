@@ -854,7 +854,7 @@ function rowHtml(u, extra=""){
 const GRP_N = 12, GRP_MORE = {};
 /* Thanh so sánh nổi ở tab Rổ hàng: căn đã chọn bằng nút + trên thẻ, bấm Xem so sánh để mở tab So sánh căn */
 function paintCmpBar(){
-  const bar = $("#cmpBar"); bar.hidden = !(S.tab === "ro" && S.cmp.length);
+  const bar = $("#cmpBar"); bar.hidden = !(S.tab === "ro" && S.cmp.length && !S.open);   /* đang mở chi tiết căn thì ẩn, khỏi đè lên mặt bằng */
   document.body.classList.toggle("has-cmp", !bar.hidden);
   if (bar.hidden) return;
   $("#cmpBarTxt").innerHTML = `So sánh <b>${S.cmp.length}/3</b> · ${S.cmp.join(", ")}`;
@@ -958,10 +958,10 @@ function zaloText(u, pt, cs){
 function openUnit(code){
   const u = BY.get(code); if (!u) return;
   S.open = code; if (!S.dpt) S.dpt = S.pt;
-  drawUnit(); $("#ov").hidden = false; document.body.style.overflow = "hidden";
+  drawUnit(); $("#ov").hidden = false; document.body.style.overflow = "hidden"; paintCmpBar();
   setTimeout(()=>$("#dlg .x")?.focus(), 30);
 }
-function closeUnit(){ $("#ov").hidden = true; document.body.style.overflow = ""; const c = S.open; S.open = null; S.dpt = null; writeHash(); const el = document.querySelector(`[data-u="${c}"]`); el && el.focus(); }
+function closeUnit(){ $("#ov").hidden = true; document.body.style.overflow = ""; const c = S.open; S.open = null; S.dpt = null; writeHash(); paintCmpBar(); const el = document.querySelector(`[data-u="${c}"]`); el && el.focus(); }
 function drawUnit(){
   const u = BY.get(S.open); const st = stOf(u); const t = TYPES[u.type];
   const sh = isSh(u), pt = ptOf(u, S.dpt), q = quoteOf(u, pt, S.cs), pl = planOf(pt, sh);
