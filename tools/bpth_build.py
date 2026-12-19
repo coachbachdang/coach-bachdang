@@ -74,11 +74,12 @@ def main():
     pw = os.environ.get("BPTH_PASS")
     if not pw or len(pw) < 6: sys.exit("Thiếu BPTH_PASS (ít nhất 6 ký tự)")
     units = read_prices(a.checkgia)
-    prev = prev_at = old_xem = None
+    prev = prev_at = old_xem = old_shc = None
     if os.path.exists(a.out):
         try:
             old = decrypt(json.load(open(a.out)), pw)
             old_xem = old.get("xemKey")
+            old_shc = old.get("shCoc")
             if old.get("stockAt"):
                 prev = {u[0]: u[8] for u in old["units"]}; prev_at = old["stockAt"]
         except Exception:
@@ -95,6 +96,8 @@ def main():
     # Khóa đọc lượt xem ẩn danh (api/xem-can): giữ khóa cũ; đổi khóa thì sửa cả READ_HASH trong api/xem-can.js
     xem = os.environ.get("BPTH_XEM_KEY") or old_xem
     if xem: data["xemKey"] = xem
+    # Danh sách shophouse đã cọc nhập tay (tools/bpth_shcoc.py): giữ khi đóng gói lại
+    if old_shc: data["shCoc"] = old_shc
     if a.live_gviz:
         data["live"] = {"gviz": a.live_gviz, "sheet": a.live_sheet}
         if a.live_base: data["live"]["base"] = a.live_base
