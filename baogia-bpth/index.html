@@ -1155,7 +1155,7 @@ function cmpPdfSheet(){
   const csTxtS = S.csSh === "thue" ? "chọn Chủ đầu tư thuê lại 24 tháng" : S.csSh === "ck4" ? "đã trừ chiết khấu thêm 4% (Thông báo 12/TB-ĐTTH)" : "";
   const shPt = SH_ORDER.includes(S.pt) ? S.pt : "01";
   const sub = [`Giá theo ${PLANS[allSh ? shPt : S.pt].short} (${PLANS[allSh ? shPt : S.pt].title})`, allSh ? csTxtS : csTxtA, anySh && !allSh ? `shophouse theo ${PLANS[shPt].short}${csTxtS ? ", " + csTxtS : ""}` : "", "tổng gồm VAT 10% tạm tính"].filter(Boolean).join(" · ");
-  const img = u => { if (isSh(u)) return `/baogia-bpth/plan/sh-a1-${u.code.split("-")[1]}.webp`; const I = typeof planInfo === "function" ? planInfo(u.code) : null; return I && I.u && I.u.m ? `/baogia-bpth/plan/mau-${I.u.m}.webp` : ""; };
+  const img = u => { if (isSh(u)) return `/baogia-bpth/plan/sh-a1-${u.code.split("-")[1]}.webp?v=${typeof SH_IMG_V === "string" ? SH_IMG_V : 2}`; const I = typeof planInfo === "function" ? planInfo(u.code) : null; return I && I.u && I.u.m ? `/baogia-bpth/plan/mau-${I.u.m}.webp` : ""; };
   const T = u => quoteOf(u).T, minT = Math.min(...us.map(T));
   const vals = f => us.map(f);
   /* ✓ cho số thấp nhất; so theo chữ số đang hiện để hai số trông bằng nhau thì cùng ✓, cả hàng bằng nhau thì không ✓ */
