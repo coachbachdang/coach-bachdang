@@ -28,9 +28,16 @@ const PLAN_VIEW = {
           "13":"Bg", "14":"Bg", "15":"Bg", "16":"Bg", "17":"Bg,Dg", "18":"Nn,Dg", "19":"Nn", "20":"Nn", "21":"Nn" } }
 };
 const VIEW_KIND = { noi:"nội khu", ngoai:"ngoại khu" };
+/* Shophouse tầng 1 tháp Orchid: hướng theo mặt bằng tổng thể tầng 1 của Chủ đầu tư (mũi tên Bắc hướng lên; đường Phan Trung phía Nam)
+   và sơ đồ mã căn tầng 1: dãy A1-01 đến A1-06 và A1-21 mặt ngoài phía Đông; dãy A1-07 đến A1-20 mặt phía Tây, nhìn ra công viên nội khu.
+   Căn góc: A1-21 (Đông, Bắc), A1-20 (Tây, Bắc), A1-06 (Đông, Nam), A1-07 (Tây, Nam). Cùng hướng các căn tầng trên của tháp A */
+const SH_VIEW = { s:{ Dg:["Đông","ngoai",""], Tn:["Tây","noi","sân chơi nghệ thuật, công viên sự kiện"], Bg:["Bắc","ngoai",""], Ng:["Nam","ngoai",""] },
+  u:{ "01":"Dg","02":"Dg","03":"Dg","04":"Dg","05":"Dg","06":"Dg,Ng","07":"Tn,Ng","08":"Tn","09":"Tn","10":"Tn","11":"Tn","12":"Tn","13":"Tn","14":"Tn","15":"Tn","16":"Tn","17":"Tn","18":"Tn","19":"Tn","20":"Tn,Bg","21":"Dg,Bg" } };
 function unitView(code){
-  const m = /^([A-E])(\d{1,2})-(\d{2})$/.exec(String(code || "").toUpperCase()); if (!m || +m[2] < 3) return null;   /* tầng 1–2 là khối đế thương mại */
-  const V = PLAN_VIEW[m[1]]; const ks = V && V.u[m[3]]; if (!ks) return null;
+  const m = /^([A-E])(\d{1,2})-(\d{2})$/.exec(String(code || "").toUpperCase()); if (!m) return null;
+  const sh = m[1] === "A" && +m[2] === 1;
+  if (!sh && +m[2] < 3) return null;   /* tầng 1–2 là khối đế thương mại; riêng tầng 1 tháp A là shophouse */
+  const V = sh ? SH_VIEW : PLAN_VIEW[m[1]]; const ks = V && V.u[m[3]]; if (!ks) return null;
   const faces = ks.split(",").map(k=>{ const [dir, kind, text] = V.s[k]; return { dir, kind, text }; });
   return { faces, dirs:[...new Set(faces.map(f=>f.dir))], kinds:[...new Set(faces.filter(f=>f.kind).map(f=>f.kind))], corner: faces.length > 1 };
 }

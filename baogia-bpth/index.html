@@ -615,7 +615,7 @@ async function addShophouse(){
     const rows = Object.entries(g.u || {}).filter(([c, v])=>v[0] === "sh");
     if (!rows.length) return;
     D.towers.SH = { name: (D.towers.A && D.towers.A.name) || "Orchid", sh:true };
-    for (const [code, [type, dt, tt, dg]] of rows) U.push({ code, t:"SH", floor:1, stack:code.split("-")[1], type, dt, tt, net:Math.round(dg * tt), s:-1, dg, _v:null });
+    for (const [code, [type, dt, tt, dg]] of rows) U.push({ code, t:"SH", floor:1, stack:code.split("-")[1], type, dt, tt, net:Math.round(dg * tt), s:-1, dg });
   } catch(_) {}
 }
 async function start(data){
