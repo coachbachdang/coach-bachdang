@@ -130,7 +130,7 @@ async function sheetToPdf(el, name, meta = {}){
     const pageH1 = Math.floor((297 - M - FOOT) * pxPerMm), pageHn = Math.floor((297 - M - HEAD - FOOT) * pxPerMm);
 
     /* Khối không được cắt: dòng bảng, đoạn, hình, khung; tiêu đề mục phải đi cùng phần nội dung ngay sau */
-    const KEEP = "tr, p, li, figure, .pl-row, .pl-block > *, .next-box, .policy-box, .kpis, .unit, .sh-head, .sh-foot, .breakdown tr, .lp-t tr";
+    const KEEP = "tr, p, li, figure, .pl-row, .pl-block > *, .next-box, .policy-box, .kpis, .unit, .sh-head, .sh-foot, .breakdown tr, .lp-t tr, .cp-keep";
     const keeps = [...sheet.querySelectorAll(KEEP)].map(rect).filter(([a, b])=>b - a > 4 && b - a < pageHn * 0.85);
     sheet.querySelectorAll(".sh-title").forEach(n=>{ const [a, b] = rect(n); keeps.push([a, b + Math.round(110 * k)]); });
     const cands = [...new Set(keeps.flatMap(([a, b])=>[a, b]))].filter(c=>c > 0 && c < H).sort((x, y)=>x - y);
