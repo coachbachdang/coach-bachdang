@@ -298,6 +298,41 @@ body.has-cmp #view{padding-bottom:76px}
 }
 .cmp td.best::after{content:" ✓";font-size:.75em}
 .cmp-acts{display:flex;gap:8px;flex-wrap:wrap}
+/* Bảng so sánh xuất PDF cho khách: khổ 760px, không trạng thái nội bộ */
+.cpdf{background:#fff;color:var(--ink);padding:26px 26px 18px;width:760px;box-sizing:border-box;font-size:13px;line-height:1.45}
+.cpdf .cp-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid var(--river);padding-bottom:12px;margin-bottom:16px}
+.cpdf .cp-eye{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--river)}
+.cpdf h1{font-size:24px;margin:4px 0 4px;line-height:1.2}
+.cpdf .cp-sub{font-size:12px;color:var(--muted)}
+.cpdf .cp-by{text-align:right;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.cpdf .cp-by b{color:var(--ink);font-size:13px}
+.cpdf .cp-cols{display:grid;gap:12px;margin-bottom:16px}
+.cpdf .cp-card{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;align-content:start}
+.cpdf .cp-card.best{border:2px solid var(--river);padding:11px}
+.cpdf .cp-code{font-size:20px;font-weight:800;letter-spacing:.01em}
+.cpdf .cp-type{font-size:12px;color:var(--muted)}
+.cpdf .cp-img{height:170px;display:grid;place-items:center;background:#f6f8f7;border-radius:8px;overflow:hidden}
+.cpdf .cp-img img{max-width:100%;max-height:170px;object-fit:contain;display:block}
+.cpdf .cp-price{font-size:20px;font-weight:800;color:var(--brass)}
+.cpdf .cp-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--river-soft);color:var(--river)}
+.cpdf .cp-dir{font-size:11.5px;color:var(--muted)}
+.cpdf h2{font-size:15px;margin:16px 0 8px}
+.cpdf .cp-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-bottom:6px}
+.cpdf .cp-bar h3{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.cpdf .cp-b{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;margin:4px 0;font-size:12px}
+.cpdf .cp-b i{display:block;height:12px;border-radius:6px;background:#c9dbd6}
+.cpdf .cp-b i.min{background:var(--river)}
+.cpdf .cp-b b{font-weight:700;white-space:nowrap}
+.cpdf table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cpdf th,.cpdf td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top}
+.cpdf th{font-size:13px;background:#f3f6f5}
+.cpdf th:first-child,.cpdf td:first-child{text-align:left;color:var(--muted);width:34%}
+.cpdf td small{display:block;color:var(--muted);font-size:10.5px}
+.cpdf td.best{color:var(--river);font-weight:800}
+.cpdf td.best::after{content:" ✓"}
+.cpdf tr.sec td{background:#f3f6f5;color:var(--ink);font-weight:700;text-align:left}
+.cpdf .cp-fine{margin-top:12px;font-size:10.5px;color:var(--muted)}
+.cpdf .cp-fine p{margin:0 0 4px}
 .find{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .find label{display:grid;gap:4px;font-size:.78rem;font-weight:600;color:var(--muted)}
 @media (min-width:760px){.find{grid-template-columns:repeat(4,1fr)}}
@@ -486,6 +521,7 @@ body.cust .cust-bar button{margin-left:auto}
 <script src="/baogia-bpth/engine.js"></script>
 <script src="/baogia-bpth/plans.js"></script>
 <script src="/baogia-bpth/xuat-excel.js"></script>
+<script src="/baogia-bpth/xuat-pdf.js"></script>
 <script>
 "use strict";
 const DATA_URL = "/baogia-bpth/data.enc.json";
@@ -1102,7 +1138,79 @@ function renderCompare(){
     `</tbody></table></div>`+
     (us.some(isSh) ? `<p class="small muted" style="margin:6px 2px 0">Shophouse chỉ có PTTT 1N, 01${SH_ORDER.includes(S.pt) ? "" : `; phần theo ${PLANS[S.pt].short} của shophouse tính theo PTTT 01`}${S.csSh === "ck4" ? "; đã trừ chiết khấu thêm 4% (TB 12/TB-ĐTTH)" : S.csSh === "thue" ? "; chọn Chủ đầu tư thuê lại 24 tháng" : ""}; tự vay ngân hàng, không có hỗ trợ lãi của CĐT.</p>` : "")+
     `<p class="small muted" style="margin:6px 2px 0">Dấu ✓: con số thấp nhất trong hàng. Đơn giá tính trên diện tích tim tường theo bảng giá, chưa VAT; sổ hồng ghi diện tích thông thủy. ③ là tổng tiền khách tự bỏ ra từ lúc ký đến trước bàn giao; ③ + ② + ④ + ⑤ = giá gồm VAT + phí bảo trì. Dòng lãi và dòng tốn hơn cùng tính đến tháng 48 sau ký HĐMB, cùng vay 50%, giả định lãi theo ô Kế hoạch vay trong chi tiết căn; tốn hơn = chênh giá và phí bảo trì + chênh lãi so với căn tiết kiệm nhất.</p>`+
-    `<div class="cmp-acts" style="margin-top:10px"><button class="btn btn-primary" type="button" id="cmpZalo">Chép tin Zalo so sánh</button><button class="btn btn-ghost" type="button" id="cmpClear">Xóa hết</button></div>`;
+    `<div class="cmp-acts" style="margin-top:10px"><button class="btn btn-primary" type="button" id="cmpPdf">Tải PDF so sánh cho khách</button><button class="btn btn-ghost" type="button" id="cmpZalo">Chép tin Zalo so sánh</button><button class="btn btn-ghost" type="button" id="cmpClear">Xóa hết</button></div>`;
+}
+/* PDF so sánh 1–3 căn cho khách: thẻ căn có mặt bằng, biểu đồ giá và tiền tự có, bảng dòng tiền theo PTTT đang chọn,
+   bảng tổng giá theo từng phương thức (không có PTTT 02). Không trạng thái nội bộ */
+function cmpPdfSheet(){
+  const us = S.cmp.map(c=>BY.get(c)).filter(Boolean), n = us.length, pl = PLANS[S.pt];
+  const self = S.pt === "1N" || S.pt === "01";
+  const loanOf = u => self || isSh(u) ? selfLoanMax(quoteOf(u)) : quoteOf(u).bank;
+  const allSh = us.every(isSh), anySh = us.some(isSh);
+  const csTxtA = S.cs === "thue" ? "chọn Chủ đầu tư thuê lại 24 tháng" : S.cs === "ck4" && !NO_CK4.includes(S.pt) ? "đã trừ chiết khấu thêm 4% (Thông báo 12/TB-ĐTTH)" : "";
+  const csTxtS = S.csSh === "thue" ? "chọn Chủ đầu tư thuê lại 24 tháng" : S.csSh === "ck4" ? "đã trừ chiết khấu thêm 4% (Thông báo 12/TB-ĐTTH)" : "";
+  const shPt = SH_ORDER.includes(S.pt) ? S.pt : "01";
+  const sub = [`Giá theo ${PLANS[allSh ? shPt : S.pt].short} (${PLANS[allSh ? shPt : S.pt].title})`, allSh ? csTxtS : csTxtA, anySh && !allSh ? `shophouse theo ${PLANS[shPt].short}${csTxtS ? ", " + csTxtS : ""}` : "", "tổng gồm VAT 10% tạm tính"].filter(Boolean).join(" · ");
+  const img = u => { if (isSh(u)) return `/baogia-bpth/plan/sh-a1-${u.code.split("-")[1]}.webp`; const I = typeof planInfo === "function" ? planInfo(u.code) : null; return I && I.u && I.u.m ? `/baogia-bpth/plan/mau-${I.u.m}.webp` : ""; };
+  const T = u => quoteOf(u).T, minT = Math.min(...us.map(T));
+  const vals = f => us.map(f);
+  /* ✓ cho số thấp nhất; so theo chữ số đang hiện để hai số trông bằng nhau thì cùng ✓, cả hàng bằng nhau thì không ✓ */
+  const row = (lab, f, best) => {
+    const txt = us.map(f); let b = us.map(()=>false);
+    if (best && n > 1) { const v = vals(best), i0 = v.indexOf(Math.min(...v)); b = txt.map(t=>t === txt[i0]); if (b.every(Boolean)) b = b.map(()=>false); }
+    return `<tr><td>${lab}</td>${txt.map((t,i)=>`<td${b[i] ? ' class="best"' : ""}>${t}</td>`).join("")}</tr>`;
+  };
+  const sec = lab => `<tr class="sec"><td colspan="${n + 1}">${lab}</td></tr>`;
+  const bars = (title, f, fmt = ty) => { const v = vals(f), mx = Math.max(...v), mn = Math.min(...v);
+    return `<div class="cp-bar"><h3>${title}</h3>${us.map((u,i)=>`<div class="cp-b"><span>${u.code}</span><i class="${n > 1 && fmt(v[i]) === fmt(mn) ? "min" : ""}" style="width:${Math.max(6, Math.round(v[i] / mx * 100))}%"></i><b>${fmt(v[i])}</b></div>`).join("")}</div>`; };
+  const selfBefore = u => quoteOf(u).selfBefore + quoteOf(u).bank - loanOf(u);
+  const d = new Date(), date = d.toLocaleDateString("vi-VN");
+  const el = document.createElement("div"); el.className = "cpdf";
+  el.innerHTML =
+    `<div class="cp-head"><div><div class="cp-eye">Bcons Central Park · 236 Phan Trung, P. Tam Hiệp, TP. Đồng Nai</div><h1>So sánh ${n} căn: ${us.map(u=>u.code).join(", ")}</h1><div class="cp-sub">${sub}</div></div>`+
+    `<div class="cp-by">Lập ngày ${date}<br><b>${TV_NAME}</b><br>Chuyên viên tư vấn căn hộ<br>${TV_PHONE}</div></div>`+
+    `<div class="cp-cols cp-keep" style="grid-template-columns:repeat(${n},1fr)">${us.map(u=>{ const v = UV(u), src = img(u);
+      const low = n > 1 && ty3(T(u)) === ty3(minT) && !us.every(x=>ty3(T(x)) === ty3(minT));
+      return `<div class="cp-card${low ? " best" : ""}"><div class="cp-code">${u.code}</div>`+
+        `<div class="cp-type">${TYPES[u.type].name}${v && v.corner ? " góc" : ""} · tầng ${u.floor} · tháp ${D.towers[u.t] ? D.towers[u.t].name : ""}</div>`+
+        (src ? `<div class="cp-img"><img src="${src}" alt="Mặt bằng căn ${u.code}"></div>` : "")+
+        `<div class="cp-price">${ty3(T(u))} tỷ</div>`+
+        `<div class="cp-dir">${u.tt.toLocaleString("vi-VN")} m² thông thủy · ${u.dt.toLocaleString("vi-VN")} m² tim tường${v ? `<br>Hướng ${v.dirs.join(", ")} · ${v.kinds.map(k=>VIEW_KIND[k]).join(" + ")}` : ""}</div>`+
+        (low ? `<div><span class="cp-tag">Tổng giá thấp nhất</span></div>` : "")+`</div>`; }).join("")}</div>`+
+    (n > 1 ? `<div class="cp-bars cp-keep">${bars("Tổng giá gồm VAT", T, v=>ty3(v) + " tỷ")}${bars("Tự có đến ký hợp đồng mua bán", u=>quoteOf(u).toHD)}</div>` : "")+
+    `<h2>Dòng tiền theo ${PLANS[allSh ? shPt : S.pt].short}</h2>`+
+    `<table><thead><tr><th></th>${us.map(u=>`<th>${u.code}</th>`).join("")}</tr></thead><tbody>`+
+      row("Loại căn", u=>`${TYPES[u.type].name}${UV(u) && UV(u).corner ? " góc" : ""}`)+
+      row("Diện tích thông thủy<small>diện tích ghi trên sổ</small>", u=>`${u.tt.toLocaleString("vi-VN")} m²`)+
+      row("Đơn giá / m² thông thủy<small>chưa VAT</small>", u=>`${(quoteOf(u).N / u.tt / 1e6).toLocaleString("vi-VN",{maximumFractionDigits:1})} triệu`, u=>quoteOf(u).N / u.tt)+
+      row("Tổng giá gồm VAT", u=>`<b>${ty3(T(u))} tỷ</b>`, T)+
+      row("① Tự có đến ký HĐMB<small>cọc, đợt 1, đợt 2</small>", u=>ty(quoteOf(u).toHD), u=>quoteOf(u).toHD)+
+      row(self || allSh ? "② Tự vay ngân hàng 50%<small>khách tự làm việc với ngân hàng</small>" : "② Ngân hàng cho vay 50%", u=>loanOf(u) ? ty(loanOf(u)) : "—")+
+      row("③ Tự có trước bàn giao<small>gồm ①, không tính ②</small>", u=>ty(selfBefore(u)), selfBefore)+
+      row("④ Đóng khi bàn giao<small>25% và phí bảo trì 2%</small>", u=>ty(quoteOf(u).atBG), u=>quoteOf(u).atBG)+
+      row("⑤ Đóng khi nhận sổ 5%", u=>ty(quoteOf(u).atGCN))+
+      (us.some(u=>csOf(u) === "thue") ? row("Chủ đầu tư thuê lại 24 tháng", u=>csOf(u) === "thue" ? `${rentU(u)} triệu/tháng<small>${(rentU(u)*24).toLocaleString("vi-VN")} triệu cả 24 tháng</small>` : "—") : "")+
+      sec("Tổng giá gồm VAT theo từng phương thức thanh toán")+
+      PLAN_ORDER.filter(c=>c !== "02").map(c=>{ const no = u => isSh(u) && !SH_ORDER.includes(c);
+        return row(`${PLANS[c].short}<small>${PLANS[c].title}</small>`, u=>no(u) ? "—" : `${ty3(quoteOf(u, c).T)} tỷ`, u=>no(u) ? Infinity : quoteOf(u, c).T); }).join("")+
+    `</tbody></table>`+
+    `<div class="cp-fine">`+
+      `<p>Dấu ✓: con số thấp nhất trong hàng. ③ + ② + ④ + ⑤ = tổng giá gồm VAT và phí bảo trì 2%. Dự kiến bàn giao Quý II/2029; mốc ràng buộc theo hợp đồng mua bán.</p>`+
+      (anySh ? `<p>Shophouse áp dụng PTTT 1N, 01; khách tự vay ngân hàng theo chính sách riêng của ngân hàng.</p>` : "")+
+      `<p>Giá tham khảo theo bảng giá hiện hành, có thể điều chỉnh theo đợt mở bán. Giá trị ràng buộc theo báo giá mã căn do Chủ đầu tư phát hành và hợp đồng mua bán. Mặt bằng căn theo bản vẽ của Chủ đầu tư, nội thất chỉ để minh họa; hướng theo la bàn trên bản vẽ mặt bằng.</p>`+
+      `<p>Bảng so sánh do ${TV_NAME}, chuyên viên tư vấn căn hộ Bcons Central Park, lập để khách tham khảo, không phải văn bản của Chủ đầu tư.</p></div>`;
+  return { el, us, date };
+}
+async function cmpPdfGo(btn){
+  const { el, us } = cmpPdfSheet(); if (!us.length) { toast("Chưa có căn nào để so sánh"); return; }
+  const d = new Date(), name = `So-sanh-${us.map(u=>u.code).join("-")}-${String(d.getDate()).padStart(2,"0")}${String(d.getMonth()+1).padStart(2,"0")}${d.getFullYear()}.pdf`;
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "Đang tạo PDF…";
+  try {
+    const blob = await sheetToPdf(el, name, { head:`So sánh ${us.map(u=>u.code).join(", ")} · ${PLANS[S.pt].short}` });
+    const r = await deliverFile(blob, name);
+    if (r !== "cancel") toast(r === "shared" ? "Đã tạo file PDF so sánh" : "Đã tải file PDF so sánh");
+  } catch (_) { toast("Chưa tạo được PDF trên trình duyệt này"); }
+  finally { btn.disabled = false; btn.textContent = old; }
 }
 /* Tin Zalo so sánh 2–3 căn cho khách: không trạng thái nội bộ, không dấu chấm cuối câu */
 function cmpZaloText(){
@@ -1502,6 +1610,7 @@ document.addEventListener("click", async e=>{
   if (el.dataset.kxd) { S.kxDays = +el.dataset.kxd; drawViews(); return; }
   if (el.dataset.rm) { S.cmp = S.cmp.filter(c=>c!==el.dataset.rm); render(); return; }
   if (el.id === "cmpZalo") { copy(cmpZaloText(), "Đã chép bảng so sánh. Dán vào Zalo."); return; }
+  if (el.id === "cmpPdf") { cmpPdfGo(el); return; }
   if (el.id === "cmpClear") { S.cmp = []; render(); return; }
   if (el.dataset.cmpadd) { toggleCmp(el.dataset.cmpadd); return; }
   if (el.id === "cmpBarGo") { S.tab = "ss"; render(); window.scrollTo({ top:0, behavior:"smooth" }); return; }
