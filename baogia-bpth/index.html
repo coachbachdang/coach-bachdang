@@ -493,11 +493,19 @@ function parseShCoc(txt){
 const shcCodes = () => SHC ? [...SHC.set].sort().map(c=>c.split("-")[1]) : [];
 function applyShCoc(){ for (const u of U) if (isSh(u) && !u.live) { u.s = !SHC ? -1 : SHC.set.has(u.code) ? 1 : 0; u.od = false; } }
 function setShCoc(set, at){
-  if (set && set.size) { const now = new Date(); SHC = { set, at: at || `${now.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",hour12:false})} ${now.toLocaleDateString("vi-VN")}` }; store.set(SHC_STORE, JSON.stringify({ c:[...set], at:SHC.at })); }
-  else { SHC = null; store.del(SHC_STORE); }
+  const now = new Date();
+  if (set && set.size) { SHC = { set, at: at || `${now.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",hour12:false})} ${now.toLocaleDateString("vi-VN")}`, t: now.getTime(), src:"may" }; store.set(SHC_STORE, JSON.stringify({ c:[...set], at:SHC.at, t:SHC.t })); }
+  else { SHC = null; store.set(SHC_STORE, JSON.stringify({ c:[], t: now.getTime() })); }   /* xóa trên máy cũng ghi mốc thời gian, để không bị danh sách chung cũ hơn đè lại */
   applyShCoc();
 }
-function loadShCoc(){ try { const o = JSON.parse(store.get(SHC_STORE) || "null"); if (o && o.c && o.c.length) SHC = { set:new Set(o.c.filter(c=>BY.has(c))), at:o.at || "" }; } catch(_){} if (SHC && !SHC.set.size) SHC = null; }
+/* Bản dùng chung trong dữ liệu mã hóa (D.shCoc) và bản nhập trên máy: lấy bản mới hơn */
+function loadShCoc(){
+  let loc = null; try { loc = JSON.parse(store.get(SHC_STORE) || "null"); } catch(_){}
+  const shared = D.shCoc && D.shCoc.c ? D.shCoc : null;
+  const pick = loc && (!shared || (loc.t || 0) >= (shared.t || 0)) ? { ...loc, src:"may" } : shared ? { ...shared, src:"chung" } : null;
+  const set = pick && pick.c ? new Set(pick.c.filter(c=>BY.has(c) && isSh(BY.get(c)))) : new Set();
+  SHC = set.size ? { set, at: pick.at || "", t: pick.t || 0, src: pick.src } : null;
+}
 function renderShc(){
   const box = $("#shc"), us = U.filter(u=>isSh(u) && inTower(u) && (!S.types.size || S.types.has("sh")));
   const manual = us.filter(u=>!u.live);
@@ -505,7 +513,7 @@ function renderShc(){
   if (box.hidden) return;
   const inp = $("#fShCoc"); if (document.activeElement !== inp) inp.value = shcCodes().join(", ");
   const n = manual.filter(u=>u.s === 1).length;
-  $("#shcNote").textContent = SHC ? `Đã đánh dấu ${n} căn đã cọc${SHC.at ? ` (nhập lúc ${SHC.at})` : ""}; ${manual.length - n} căn shophouse còn lại tính là còn trống. Xác nhận lại với admin trước khi báo khách.` : `Chưa nhập: ${manual.length} căn shophouse đang hiện "Chưa có trong rổ hàng".`;
+  $("#shcNote").textContent = SHC ? `Đã đánh dấu ${n} căn đã cọc${SHC.at ? ` (${SHC.src === "chung" ? "danh sách chung cập nhật" : "nhập trên máy này"} lúc ${SHC.at})` : ""}; ${manual.length - n} căn shophouse còn lại tính là còn trống. Xác nhận lại với admin trước khi báo khách.` : `Chưa nhập: ${manual.length} căn shophouse đang hiện "Chưa có trong rổ hàng".`;
 }
 /* Tin Zalo danh sách căn đang hiện cho khách xem sơ bộ: bỏ căn đã cọc, hoàn tất cọc, lock; không kèm trạng thái nội bộ, không dấu chấm cuối câu */
 const LIST_MAX = 40;
