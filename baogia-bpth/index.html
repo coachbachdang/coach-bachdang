@@ -142,6 +142,11 @@ input:focus,select:focus{outline:none;border-color:var(--river);box-shadow:0 0 0
 
 .summary{font-size:.95rem}
 .summary b{font-weight:700}
+.list-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.shc{display:grid;gap:6px;padding:10px 12px}
+.shc label{font-size:.84rem}
+.shc-row{display:flex;gap:8px}
+.shc-row input{flex:1;min-width:0;font:inherit;padding:9px 11px;border:1px solid #d5ddd9;border-radius:10px;text-transform:uppercase}
 .legend{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .legend::-webkit-scrollbar{display:none}
 .lg{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-weight:600;font-size:.86rem}
@@ -389,6 +394,12 @@ body.cust .cust-bar button{margin-left:auto}
     </div>
 
     <div class="summary" id="summary"></div>
+    <div class="card shc int" id="shc" hidden>
+      <label for="fShCoc"><b>Shophouse đã cọc</b> · rổ hàng chung chưa có shophouse, nhập tay mã căn đã cọc, cách nhau dấu phẩy</label>
+      <div class="shc-row"><input type="text" id="fShCoc" placeholder="VD 03, 07, 09, 18" spellcheck="false" autocomplete="off" aria-label="Mã shophouse đã cọc"><button class="btn btn-ghost btn-sm" type="button" id="shcClr">Xóa</button></div>
+      <p class="small muted" id="shcNote" style="margin:0"></p>
+    </div>
+    <div class="list-acts" id="listActs"><button class="btn btn-primary btn-sm" type="button" id="listZalo">Chép danh sách gửi khách</button><span class="small muted">Chép các căn đang hiện, bỏ căn đã cọc, không kèm trạng thái nội bộ</span></div>
     <div class="legend int" id="legend" role="group" aria-label="Lọc theo trạng thái"></div>
     <div class="unk int" id="unk" hidden></div>
     <div id="view"></div>
@@ -466,6 +477,57 @@ const csOf = u => isSh(u) ? S.csSh : S.cs;
 /* Đang xem riêng shophouse: ô "Chính sách 12/TB" hiện đúng lựa chọn của shophouse */
 const shView = () => S.tower === "SH" || (S.types.size === 1 && S.types.has("sh"));
 const shCmp = () => S.cmp.length > 0 && S.cmp.every(c=>BY.has(c) && isSh(BY.get(c)));
+/* Shophouse chưa có trên rổ hàng chung: chuyên viên nhập tay căn đã cọc, lưu trên máy này và trên đường dẫn (shc).
+   Đã nhập danh sách thì căn trong danh sách là Đã cọc, các căn shophouse còn lại tính là Còn trống. Căn nào rổ hàng chung có thì theo rổ hàng */
+const SHC_STORE = "bpth-sh-coc-v1";
+let SHC = null;
+function parseShCoc(txt){
+  const out = new Set();
+  for (const tok of String(txt || "").split(/[\s,;]+/)) {
+    const m = tok.match(/(\d{1,2})$/); if (!m) continue;
+    const code = "A1-" + m[1].padStart(2, "0");
+    if (BY.has(code) && isSh(BY.get(code))) out.add(code);
+  }
+  return out;
+}
+const shcCodes = () => SHC ? [...SHC.set].sort().map(c=>c.split("-")[1]) : [];
+function applyShCoc(){ for (const u of U) if (isSh(u) && !u.live) { u.s = !SHC ? -1 : SHC.set.has(u.code) ? 1 : 0; u.od = false; } }
+function setShCoc(set, at){
+  if (set && set.size) { const now = new Date(); SHC = { set, at: at || `${now.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",hour12:false})} ${now.toLocaleDateString("vi-VN")}` }; store.set(SHC_STORE, JSON.stringify({ c:[...set], at:SHC.at })); }
+  else { SHC = null; store.del(SHC_STORE); }
+  applyShCoc();
+}
+function loadShCoc(){ try { const o = JSON.parse(store.get(SHC_STORE) || "null"); if (o && o.c && o.c.length) SHC = { set:new Set(o.c.filter(c=>BY.has(c))), at:o.at || "" }; } catch(_){} if (SHC && !SHC.set.size) SHC = null; }
+function renderShc(){
+  const box = $("#shc"), us = U.filter(u=>isSh(u) && inTower(u) && (!S.types.size || S.types.has("sh")));
+  const manual = us.filter(u=>!u.live);
+  box.hidden = !(HAS_ST && S.tab === "ro" && manual.length);
+  if (box.hidden) return;
+  const inp = $("#fShCoc"); if (document.activeElement !== inp) inp.value = shcCodes().join(", ");
+  const n = manual.filter(u=>u.s === 1).length;
+  $("#shcNote").textContent = SHC ? `Đã đánh dấu ${n} căn đã cọc${SHC.at ? ` (nhập lúc ${SHC.at})` : ""}; ${manual.length - n} căn shophouse còn lại tính là còn trống. Xác nhận lại với admin trước khi báo khách.` : `Chưa nhập: ${manual.length} căn shophouse đang hiện "Chưa có trong rổ hàng".`;
+}
+/* Tin Zalo danh sách căn đang hiện cho khách xem sơ bộ: bỏ căn đã cọc, hoàn tất cọc, lock; không kèm trạng thái nội bộ, không dấu chấm cuối câu */
+const LIST_MAX = 40;
+function listZaloText(){
+  const shown = sortUnits(U.filter(u=>inTower(u) && match(u)));
+  const busy = u => HAS_ST && [1,2,3].includes(u.s);
+  const free = shown.filter(u=>!busy(u)), us = free.slice(0, LIST_MAX);
+  const allSh = us.length > 0 && us.every(isSh), anySh = us.some(isSh), shPt = SH_ORDER.includes(S.pt) ? S.pt : "01";
+  const csSh = S.csSh === "ck4" ? ", đã trừ chiết khấu thêm 4% (Thông báo 12/TB-ĐTTH)" : S.csSh === "thue" ? ", chọn Chủ đầu tư thuê lại 24 tháng (Thông báo 12/TB-ĐTTH)" : "";
+  const csA = S.cs === "thue" ? ", chọn Chủ đầu tư thuê lại 24 tháng" : S.cs === "ck4" && !NO_CK4.includes(S.pt) ? ", đã trừ chiết khấu thêm 4%" : "";
+  const pl = PLANS[allSh ? shPt : S.pt];
+  const out = [allSh ? `Giá tham khảo shophouse tầng 1 tháp A ${(D.towers.A && D.towers.A.name) || "Orchid"} · Bcons Central Park` : `Giá tham khảo ${us.length} căn ${[S.tower !== "all" && D.towers[S.tower] && !D.towers[S.tower].sh ? `tòa ${S.tower} ${D.towers[S.tower].name}` : "", S.types.size ? [...S.types].map(k=>TYPE_SHORT[k]).join(", ") : ""].filter(Boolean).join(" · ")}${S.tower !== "all" || S.types.size ? " · " : ""}Bcons Central Park`];
+  out.push(`Giá theo ${pl.short} (${pl.title})${allSh ? csSh : csA}, tổng gồm VAT, chưa gồm phí bảo trì 2%`);
+  if (anySh && !allSh) out.push(`Shophouse giá theo ${PLANS[shPt].short}${csSh}`);
+  out.push("");
+  for (const u of us) {
+    const sh = isSh(u), cs = sh ? S.csSh : S.cs;
+    out.push(`${u.code} · ${sh ? (allSh ? "" : "Shophouse · ") : TYPE_SHORT[u.type] + " · tầng " + u.floor + " · "}${u.tt.toLocaleString("vi-VN")} m² thông thủy · ${tyS(quoteOf(u).T)} tỷ${cs === "thue" ? ` · thuê lại ${rentU(u)} triệu/tháng` : ""}`);
+  }
+  out.push("", "Diện tích thông thủy là diện tích ghi trên sổ. Giá tham khảo theo bảng giá hiện hành, có thể điều chỉnh theo đợt mở bán", "Anh chị quan tâm căn nào em gửi báo giá chính thức và xác nhận căn còn trống");
+  return { text: out.join("\n").replace(/\.(?=\n|$)/g, ""), n: us.length, skipped: shown.length - free.length, cut: free.length - us.length };
+}
 const rentU = u => rentOf(TYPES[u.type], u.tt);
 const ptOf = (u, pt) => isSh(u) && !SH_ORDER.includes(pt) ? "01" : pt;
 const plU = (u, pt) => planOf(ptOf(u, pt), isSh(u));
@@ -563,7 +625,9 @@ async function start(data){
   $("#fVw").innerHTML = `<button class="chip" type="button" data-vw="" aria-pressed="true">Tất cả</button>` + [["noi","Nội khu"],["ngoai","Ngoại khu"],["goc","Căn góc"]].map(([k,l])=>`<button class="chip" type="button" data-vw="${k}" aria-pressed="false">${l}</button>`).join("");
   $("#fMax").innerHTML = MAXES.map(m=>`<button class="chip" type="button" data-m="${m}" aria-pressed="${m===0}">${m ? "≤ " + m.toLocaleString("vi-VN") + " tỷ" : "Tất cả"}</button>`).join("");
   try { if (sessionStorage.getItem("bpth-banner") === "x") $("#banner").hidden = true; } catch(_){}
+  loadShCoc();
   readHash();
+  applyShCoc();
   render();
   startLive();
 }
@@ -624,7 +688,7 @@ function render(){
   $$(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
   $$("[data-panel]").forEach(p=>p.hidden = p.dataset.panel !== S.tab);
   const cc = $("#cmpCnt"); cc.hidden = !S.cmp.length; cc.textContent = S.cmp.length;
-  renderTowers(); renderSummary(); renderLegend(); paintToday();
+  renderTowers(); renderSummary(); renderShc(); renderLegend(); paintToday();
   if (S.tab === "ro") (S.view === "grid" ? renderGrid : renderList)();
   if (S.tab === "ss") renderCompare();
   if (S.tab === "tim") renderFind();
@@ -1164,6 +1228,7 @@ function writeHash(){
   if (S.pt !== "1N") h.set("pt", S.pt);
   if (S.cs !== "0") h.set("cs", S.cs);
   if (S.csSh !== "ck4") h.set("cssh", S.csSh);
+  if (SHC) h.set("shc", shcCodes().join("."));
   if (S.view !== "grid") h.set("v", S.view);
   if (S.stack) h.set("tr", S.stack);
   if (S.dirs.size) h.set("hg", [...S.dirs].map(d=>DIR_KEY[d]).join(""));
@@ -1183,6 +1248,7 @@ function readHash(){
   if (PLANS[h.get("pt")]) S.pt = h.get("pt");
   if (["thue","ck4"].includes(h.get("cs"))) S.cs = h.get("cs");
   if (["0","thue","ck4"].includes(h.get("cssh"))) S.csSh = h.get("cssh");
+  if (h.get("shc")) { const set = parseShCoc(h.get("shc").replace(/\./g, ",")); const same = SHC && SHC.set.size === set.size && [...set].every(c=>SHC.set.has(c)); if (set.size && !same) setShCoc(set); }
   if (h.get("v") === "list") S.view = "list";
   if (/^\d{1,2}$/.test(h.get("tr") || "")) S.stack = h.get("tr").padStart(2, "0");
   if (h.get("s") === "top5") S.sort = "top5";
@@ -1272,7 +1338,7 @@ async function readScript(fresh){
 function applyLive(j){
   const seen = new Set(); const unknown = {}; const today = new Date(); today.setHours(0,0,0,0);
   for (const row of j.rows) {
-    const [code, st, coc, dl, ht, qh, stSau] = row; const u = BY.get(code); if (!u) continue; seen.add(code);
+    const [code, st, coc, dl, ht, qh, stSau] = row; const u = BY.get(code); if (!u) continue; seen.add(code); u.live = true;
     const s2 = normTxt(stSau) ? normSt(stSau) : -9;
     u.s = s2 >= 0 ? s2 : normSt(st);
     if (u.s < 0) { const k = (st || "").trim() || "(trống)"; unknown[k] = (unknown[k] || 0) + 1; }
@@ -1280,7 +1346,8 @@ function applyLive(j){
     const d = parseVN(dl);
     u.od = u.s === 1 && (normTxt(qh).includes("QUA HAN") || (!!d && d < today));
   }
-  for (const u of U) if (!seen.has(u.code)) { u.s = -1; u.od = false; }
+  for (const u of U) if (!seen.has(u.code)) { u.s = -1; u.od = false; u.live = false; }
+  applyShCoc();
   LIVE.unknown = unknown;
   const now = new Date(); D.stockAt = `${hhmm(now)} ${now.toLocaleDateString("vi-VN")}`;
   /* Mốc so sánh cho tab Biến động: lần mở trước trên máy này */
@@ -1353,6 +1420,8 @@ document.addEventListener("click", async e=>{
   if (el.dataset.rm) { S.cmp = S.cmp.filter(c=>c!==el.dataset.rm); render(); return; }
   if (el.id === "cmpZalo") { copy(cmpZaloText(), "Đã chép bảng so sánh. Dán vào Zalo."); return; }
   if (el.id === "cmpClear") { S.cmp = []; render(); return; }
+  if (el.id === "listZalo") { const r = listZaloText(); if (!r.n) { toast("Không có căn còn trống nào trong danh sách đang hiện"); return; } copy(r.text, `Đã chép ${r.n} căn${r.skipped ? `, bỏ ${r.skipped} căn đã cọc` : ""}${r.cut ? `, ${r.cut} căn sau không chép (tối đa ${LIST_MAX} căn mỗi tin)` : ""}. Dán vào Zalo.`); return; }
+  if (el.id === "shcClr") { setShCoc(null); $("#fShCoc").value = ""; render(); return; }
   if (el.dataset.pt && el.closest("#dlg")) { S.dpt = el.dataset.pt; drawUnit(); return; }
   if (el.dataset.lm && el.closest("#dlg")) { LOAN.mt = el.dataset.lm; drawUnit(); return; }
   if (el.dataset.cs !== undefined && el.closest("#dlg")) { S.cs = el.dataset.cs; drawUnit(); render(); return; }
@@ -1396,6 +1465,8 @@ document.addEventListener("keydown", e=>{
 });
 $("#fPt").addEventListener("change", e=>{ S.pt = e.target.value; S.preset = ""; render(); });
 $("#fCs").addEventListener("change", e=>{ S.cs = S.csSh = e.target.value; S.preset = ""; render(); });
+$("#fShCoc").addEventListener("change", e=>{ const set = parseShCoc(e.target.value); setShCoc(set); e.target.value = shcCodes().join(", "); render(); toast(set.size ? `Đã đánh dấu ${set.size} shophouse đã cọc` : "Đã xóa danh sách shophouse đã cọc"); });
+$("#fShCoc").addEventListener("keydown", e=>{ if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 $("#fFrom").addEventListener("change", e=>{ S.from = +e.target.value; if (S.from > S.to) S.to = S.from; render(); });
 $("#fTo").addEventListener("change", e=>{ S.to = +e.target.value; if (S.to < S.from) S.from = S.to; render(); });
 $("#fSort").addEventListener("change", e=>{ S.sort = e.target.value; if (S.view !== "list") S.view = "list"; if (S.sort === "top5") onlyFreeIfAll(); render(); });
