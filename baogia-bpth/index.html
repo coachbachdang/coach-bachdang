@@ -1141,9 +1141,9 @@ function renderCompare(){
     `<p class="small muted" style="margin:6px 2px 0">Dấu ✓: con số thấp nhất trong hàng. Đơn giá tính trên diện tích tim tường theo bảng giá, chưa VAT; sổ hồng ghi diện tích thông thủy. ③ là tổng tiền khách tự bỏ ra từ lúc ký đến trước bàn giao; ③ + ② + ④ + ⑤ = giá gồm VAT + phí bảo trì. Dòng lãi và dòng tốn hơn cùng tính đến tháng 48 sau ký HĐMB, cùng vay 50%, giả định lãi theo ô Kế hoạch vay trong chi tiết căn; tốn hơn = chênh giá và phí bảo trì + chênh lãi so với căn tiết kiệm nhất.</p>`+
     `<div class="cmp-acts" style="margin-top:10px"><button class="btn btn-primary" type="button" id="cmpPdf">Tải PDF so sánh cho khách</button><button class="btn btn-ghost" type="button" id="cmpZalo">Chép tin Zalo so sánh</button><button class="btn btn-ghost" type="button" id="cmpClear">Xóa hết</button></div>`;
 }
-/* Cọc đăng ký và đợt 1: căn hộ cọc 30 triệu, hoàn tất đủ 5% khi ký Thỏa thuận đăng ký; shophouse cọc 50 triệu (không hoàn lại),
-   trong 7 ngày kể từ ngày cọc hoàn tất đủ 5% (đã gồm 50 triệu) */
-const dot1When = u => isSh(u) ? "trong 7 ngày kể từ ngày cọc" : "khi ký Thỏa thuận đăng ký";
+/* Cọc đăng ký và đợt 1 (anh Đằng xác nhận 19/12/2026): căn hộ cọc 30 triệu, shophouse cọc 50 triệu (không hoàn lại);
+   trong 7 ngày kể từ ngày cọc: ký Thỏa thuận đăng ký, hoàn tất đợt 1 đủ 5% (đã gồm tiền cọc) */
+const dot1When = u => "trong 7 ngày kể từ ngày cọc";
 /* PDF so sánh 1–3 căn cho khách: thẻ căn có mặt bằng, biểu đồ giá và tiền tự có, bảng dòng tiền theo PTTT đang chọn,
    bảng tổng giá theo từng phương thức (không có PTTT 02). Không trạng thái nội bộ */
 function cmpPdfSheet(){
