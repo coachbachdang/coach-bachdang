@@ -539,18 +539,50 @@ function xlOverviewBook(ctx){
   return { sheets:[xlSummarySheet(ctx, "ov"), sh, cs], name:`Tong-quan-bao-gia-${xlSafe(ctx.unit.code || ctx.unit.typeName)}.xlsx` };
 }
 
-/* Giao file: điện thoại mở bảng chia sẻ (lưu vào Tệp, gửi Zalo); máy tính tải về như bình thường */
-async function deliverFile(blob, name, toast){
-  try {
-    if (typeof File !== "undefined" && navigator.canShare && matchMedia("(pointer:coarse)").matches) {
-      const file = new File([blob], name, { type:blob.type });
-      if (navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], title:name }); return "shared"; }
-    }
-  } catch (e) { if (e && e.name === "AbortError") return "cancel"; }
+/* Giao file: điện thoại mở bảng chia sẻ (lưu vào Tệp, gửi Zalo); máy tính tải về như bình thường.
+   Tạo PDF mất vài giây nên iPhone thường hết "lượt chạm" và chặn bảng chia sẻ (NotAllowedError): khi đó hiện hộp
+   "File đã sẵn sàng" để bấm thêm một lần, mở đúng bảng chia sẻ của máy */
+function dlDownload(blob, name){
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a"); a.href = url; a.download = name; a.rel = "noopener";
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url), 30000);
+  setTimeout(()=>URL.revokeObjectURL(url), 60000);
+}
+function dlSharePrompt(file, blob, name){
+  return new Promise(done=>{
+    const ov = document.createElement("div");
+    ov.style.cssText = "position:fixed;inset:0;z-index:200;background:rgba(10,30,26,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px";
+    ov.innerHTML = `<div role="dialog" aria-modal="true" aria-label="File đã sẵn sàng" style="background:#fff;color:#12312c;border-radius:18px;padding:18px;width:100%;max-width:420px;display:grid;gap:10px;font:inherit;box-shadow:0 10px 30px rgba(0,0,0,.25)">`+
+      `<b style="font-size:1.05rem">File đã sẵn sàng</b><span style="font-size:.85rem;color:#566a64;word-break:break-all">${name}</span>`+
+      `<button type="button" data-dl="share" style="font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px;background:#1d6b63;color:#fff">Gửi Zalo hoặc lưu vào Tệp</button>`+
+      `<button type="button" data-dl="open" style="font:inherit;font-weight:600;border:1px solid #d6e0db;border-radius:12px;padding:12px;background:#fff;color:#12312c">Mở file</button>`+
+      `<button type="button" data-dl="x" style="font:inherit;border:0;background:none;color:#566a64;padding:6px">Đóng</button></div>`;
+    const end = r => { ov.remove(); done(r); };
+    ov.addEventListener("click", async e=>{
+      const k = e.target.closest("[data-dl]") ? e.target.closest("[data-dl]").dataset.dl : (e.target === ov ? "x" : "");
+      if (k === "share") {
+        try { await navigator.share({ files:[file], title:name }); end("shared"); }
+        catch (er) { if (er && er.name === "AbortError") return; dlDownload(blob, name); end("download"); }
+      }
+      if (k === "open") { dlDownload(blob, name); end("download"); }
+      if (k === "x") end("cancel");
+    });
+    document.body.appendChild(ov);
+  });
+}
+async function deliverFile(blob, name, toast){
+  let file = null;
+  try {
+    if (typeof File !== "undefined" && navigator.canShare && matchMedia("(pointer:coarse)").matches) {
+      file = new File([blob], name, { type:blob.type });
+      if (navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], title:name }); return "shared"; }
+      file = null;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return "cancel";
+    if (file) return dlSharePrompt(file, blob, name);
+  }
+  dlDownload(blob, name);
   if (toast) toast(`Đã tạo ${name}`);
   return "download";
 }
