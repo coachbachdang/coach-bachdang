@@ -830,7 +830,7 @@ if (typeof document !== "undefined") {
     $("#csNote").textContent = sh ? "Chọn 1 trong 2, xác nhận khi ký Thỏa thuận đăng ký. Phiếu shophouse mở sẵn Lựa chọn 2." : "Chọn 1 trong 2, xác nhận khi ký Thỏa thuận đăng ký, kể cả khách đã cọc căn. Hỏi Bạch Đằng để biết căn còn trong diện áp dụng.";
     /* Mục Lưu ý: cọc đăng ký theo loại sản phẩm */
     $("#lyDep").innerHTML = sh ? "<b>Cọc đăng ký shophouse 50 triệu, không hoàn lại</b>, với đơn vị phân phối. Khoản này được kết chuyển vào đợt 1." : "<b>Cọc đăng ký 30 triệu</b> với đơn vị phân phối. Khoản này được kết chuyển vào đợt 1.";
-    $("#lyTT").innerHTML = sh ? "<b>Ký Thỏa thuận đăng ký trong 7 ngày</b> kể từ ngày cọc, đóng đủ đợt 1 = 5% giá chưa VAT (đã gồm 50 triệu)." : "<b>Ký Thỏa thuận đăng ký</b>, đóng đủ đợt 1 = 5% giá chưa VAT (đã gồm 30 triệu).";
+    $("#lyTT").innerHTML = sh ? "<b>Ký Thỏa thuận đăng ký trong 7 ngày</b> kể từ ngày cọc, đóng đủ đợt 1 = 5% giá chưa VAT (đã gồm 50 triệu)." : "<b>Ký Thỏa thuận đăng ký trong 7 ngày</b> kể từ ngày cọc, đóng đủ đợt 1 = 5% giá chưa VAT (đã gồm 30 triệu).";
     $("#lyNote").textContent = sh ? "Cọc đăng ký shophouse không hoàn lại. Bạch Đằng gửi văn bản Thỏa thuận để anh chị đọc kỹ trước khi chuyển tiền." : "Điều kiện hoàn hoặc không hoàn từng khoản theo văn bản anh chị ký. Bạch Đằng gửi văn bản để đọc trước khi chuyển tiền.";
     document.querySelectorAll("input[name=pt]").forEach(r=>{ const l = r.closest("label"); if (l) l.hidden = sh && !SH_ORDER.includes(r.value); r.checked = r.value === state.pt; });
     document.querySelectorAll("input[name=cs]").forEach(r=>{ r.checked = r.value === state.cs; });

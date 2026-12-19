@@ -250,7 +250,7 @@ function xlNotes(ctx){
   const n = [];
   if (ctx.manual) n.push("Lưu ý: giá tính theo số nhập tay, chưa phải giá riêng của căn. Giá đúng căn theo báo giá mã căn.");
   n.push(`Tháng tính từ ngày ký HĐMB. Ngày ký HĐMB chưa có thông báo nên số tháng là giả định; bảng giả định bàn giao ở tháng ${M} sau ký HĐMB. Bàn giao dự kiến Quý II/2029, mốc ràng buộc theo HĐMB.`);
-  n.push(`Hiện ký Thỏa thuận đăng ký. HĐMB ký theo thông báo của Chủ đầu tư khi xong móng và có văn bản đủ điều kiện bán. ${ctx.sh ? "Khoản 50 triệu cọc đăng ký shophouse không hoàn lại, được kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc." : "Khoản 30 triệu cọc đăng ký được kết chuyển vào đợt 1."}`);
+  n.push(`Hiện ký Thỏa thuận đăng ký. HĐMB ký theo thông báo của Chủ đầu tư khi xong móng và có văn bản đủ điều kiện bán. ${ctx.sh ? "Khoản 50 triệu cọc đăng ký shophouse không hoàn lại, được kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc." : "Khoản 30 triệu cọc đăng ký được kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc."}`);
   n.push("Tỷ lệ từng đợt tính trên giá chưa VAT; VAT 10% tạm tính cộng theo đợt như báo giá chính thức. Phí bảo trì 2% đóng ở đợt bàn giao, không nằm trong khoản vay.");
   if (lp) {
     n.push("Lãi suất sau ưu đãi là giả định để minh họa, lãi thực tế theo ngân hàng tại thời điểm đó. Ân hạn gốc đến bàn giao " + (lp.code === "02" || lp.code === "05" ? "theo chính sách Chủ đầu tư." : "là giả định, theo ngân hàng duyệt.") + " Khách có thể trả bớt nợ trước hạn theo điều kiện của ngân hàng.");
@@ -351,7 +351,7 @@ function xlSummarySheet(ctx, where){
 
   sh.sec("5. ĐIỀU CẦN BIẾT TRƯỚC KHI XUỐNG TIỀN");
   [ "Hiện ký Thỏa thuận đăng ký. Hợp đồng mua bán ký theo thông báo của Chủ đầu tư khi xong móng và có văn bản đủ điều kiện bán; hiện chưa có văn bản này.",
-    ctx.sh ? "Cọc đăng ký shophouse 50 triệu không hoàn lại, kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc. " + TV_NAME + " gửi văn bản Thỏa thuận để đọc trước khi chuyển tiền." : "Cọc đăng ký 30 triệu kết chuyển vào đợt 1. Điều kiện hoàn hoặc không hoàn từng khoản theo văn bản anh chị ký; " + TV_NAME + " gửi văn bản để đọc trước khi chuyển tiền.",
+    ctx.sh ? "Cọc đăng ký shophouse 50 triệu không hoàn lại, kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc. " + TV_NAME + " gửi văn bản Thỏa thuận để đọc trước khi chuyển tiền." : "Cọc đăng ký 30 triệu kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc. Điều kiện hoàn hoặc không hoàn từng khoản theo văn bản anh chị ký; " + TV_NAME + " gửi văn bản để đọc trước khi chuyển tiền.",
     lp ? `Lãi sau ưu đãi theo ngân hàng tại thời điểm đó; bảng dùng ${xlPct(lp.r1)}/năm làm giả định. Ngày ký HĐMB chưa có thông báo nên tháng tính từ ký HĐMB, giả định bàn giao ở tháng ${M}; bàn giao dự kiến Quý II/2029.` : `Ngày ký HĐMB chưa có thông báo nên tháng tính từ ký HĐMB, giả định bàn giao ở tháng ${M}; bàn giao dự kiến Quý II/2029, mốc ràng buộc theo HĐMB.`,
     `Ngoài giá căn: phí quản lý${u.dt ? ` khoảng ${vnd(u.dt * MGMT_FEE)}/tháng chưa VAT` : " 11.000 đ/m²/tháng chưa VAT"}, lệ phí trước bạ và phí cấp sổ khi làm Giấy chứng nhận, bảo hiểm cháy nổ bắt buộc.`,
     "Giá trị ràng buộc theo báo giá mã căn của Chủ đầu tư và HĐMB. Bảng tham khảo do " + TV_NAME + ", chuyên viên tư vấn Bcons Central Park lập, liên hệ " + TV_PHONE + "."
