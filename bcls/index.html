@@ -141,7 +141,8 @@ th{font-size:14px;color:var(--mute);font-weight:600}
     <button data-v="0555 103 172">0555 103 172</button>
     <button data-v="51G-868.39">Biển 51G-868.39</button>
   </div>
-  <p class="note">Bốn dãy trên là số mẫu để học, dựng với đầu 0555. Chữ cái được đổi sang số theo bảng A=1 … Z=26 của sách.</p>
+  <div class="fld" style="margin-top:12px"><span class="lb" id="letL" style="font-weight:600">Chữ cái trong biển số</span><div class="seg" id="letters" role="group" aria-labelledby="letL" style="margin-top:6px"><button type="button" data-v="1">Đổi thành số · A=1 … Z=26 (theo sách)</button><button type="button" data-v="0">Bỏ qua chữ cái</button></div></div>
+  <p class="note" style="margin-top:8px">Bốn dãy trên là số mẫu để học, dựng với đầu 0555. Cách đọc chữ cái áp dụng cho mọi tab: luận số, chấn số, so sánh, báo cáo.</p>
   <div id="res"></div>
 </div></section>
 
@@ -459,12 +460,13 @@ const K=Object.keys(ST), LV=['Mạnh','Khá','Trung','Yếu'], MAP={}, D=[1,2,3,
 K.forEach(k=>ST[k].p.forEach((pr,i)=>pr.forEach(x=>{MAP[x]={k,l:i+1}})));
 const CHE={TM:['TY'],LS:['DN'],HH:['SK'],NQ:['SK','TY','DN','PV']};
 const flip=x=>+String(x).replace(/[79]/g,c=>c==='7'?'9':'7');
+let LETTERS=true;
 function toDigits(s){
   s=String(s||'');
   if(/^\s*\+84/.test(s))s='0'+s.replace(/^\s*\+84/,'');
   s=s.replace(/[đĐ]/g,'D').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
   let d='';const conv=[];
-  for(const ch of s){if(ch>='0'&&ch<='9')d+=ch;else if(ch>='A'&&ch<='Z'){const v=ch.charCodeAt(0)-64;conv.push([ch,v]);d+=v}}
+  for(const ch of s){if(ch>='0'&&ch<='9')d+=ch;else if(ch>='A'&&ch<='Z'){if(!LETTERS){conv.push([ch,'bỏ qua']);continue}const v=ch.charCodeAt(0)-64;conv.push([ch,v]);d+=v}}
   return {d,conv};
 }
 function analyze(d){
@@ -763,9 +765,9 @@ function designMany(pres,o){
 {
 const $=id=>document.getElementById(id);
 const TKDEF={have:[],conc:[],net:'viettel',pres:['032','033','034','035','036','037','038','039','086','095','096','097','098'],pre:'0912',len:10,goals:['TY'],hung:'cat',z:'0',tail:'',avoid:''};
-const state={num:'0555 868 139',kh:'',coach:'',goal:'',note:'',rec:'',cmp:'0555 868 139\n0555 153 694\n0555 103 172',mode:'sao',score:0,total:0,streak:0,q:null,sel:13,hl:'',chan:'24224',chMax:1,chGoal:'',chLock:0,tk:{...TKDEF},props:[]};
+const state={num:'0555 868 139',kh:'',coach:'',goal:'',note:'',rec:'',cmp:'0555 868 139\n0555 153 694\n0555 103 172',mode:'sao',score:0,total:0,streak:0,q:null,sel:13,hl:'',chan:'24224',chMax:1,chGoal:'',chLock:0,tk:{...TKDEF},props:[],letters:1};
 const hot=window.claude?.hot;
-const LS='bat-cuc-linh-so-v1',KEEP=['num','cmp','kh','coach','goal','note','rec','mode','score','total','streak','sel','hl','chan','chMax','chGoal','chLock','tk','props','prof'];
+const LS='bat-cuc-linh-so-v1',KEEP=['num','cmp','kh','coach','goal','note','rec','mode','score','total','streak','sel','hl','chan','chMax','chGoal','chLock','tk','props','prof','letters'];
 let lsT=0;
 const save=()=>{try{hot?.snapshot?.(()=>({...state,y:window.scrollY}))}catch(e){}clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,state[k]]))))}catch(e){}},400)};
 const bars=l=>`<svg class="bars" viewBox="0 0 20 16" aria-hidden="true">${[0,1,2,3].map(i=>`<rect x="${i*5.3}" y="${12-i*4}" width="3.6" height="${4+i*4}" rx="1" fill="currentColor" opacity="${i<5-l?1:.3}"/>`).join('')}</svg>`;
@@ -811,7 +813,7 @@ function result(){
   const {d,conv}=toDigits(state.num),r=analyze(d),out=$('res');
   if(!r.pairs.length){out.innerHTML='<p class="empty" style="margin-top:18px">Nhập dãy có ít nhất hai chữ số khác 0 và 5 để bắt đầu luận.</p>';out.dataset.text='';return}
   const {P,cnt,cat,order,max,C,F,chain}=stats(d,r),pos=posLines(d,r,P);
-  const seq=`<p class="seq">Dãy luận: <b>${r.lead?`<s>${r.lead}</s>`:''}${d.slice(r.lead.length,d.length-r.tail.length)}${r.tail?`<s>${r.tail}</s>`:''}</b>${conv.length?` · Chữ đổi số: ${conv.map(([c,v])=>c+'='+v).join(', ')}`:''}</p>`;
+  const seq=`<p class="seq">Dãy luận: <b>${r.lead?`<s>${r.lead}</s>`:''}${d.slice(r.lead.length,d.length-r.tail.length)}${r.tail?`<s>${r.tail}</s>`:''}</b>${conv.length?(LETTERS?` · Chữ đổi số: ${conv.map(([c,v])=>c+'='+v).join(', ')}`:` · Bỏ qua chữ cái: ${conv.map(([c])=>c).join(', ')}`):''}</p>`;
   const tally=`<div class="tally"><div><b>${P.length}</b>cặp số</div><div><b>${cat}</b>cát tinh</div><div class="h"><b>${P.length-cat}</b>hung tinh</div></div>`;
   const cards=`<div class="pairs">${P.map(p=>`<div class="pc" style="${sv(p.k)}"><span class="pn">${pnum(p)}</span><span class="ps">${nm(p.k)}</span><span class="pl">${bars(p.l)}${LV[p.l-1]} · ${ST[p.k].g?'Cát':'Hung'}</span>${p.mod?`<span class="mod">${MOD[p.mod]}</span>`:''}</div>`).join('')}</div>`;
   const fields=order.map(k=>`<div class="row" style="${sv(k)}"><span><span class="dot"></span><b>${nm(k)}</b> ×${cnt[k]}</span><div class="bar" style="width:${cnt[k]/max*100}%"></div><small>${ST[k].lv}</small></div>`).join('');
@@ -830,7 +832,7 @@ function result(){
   const t=new Date(),ds=`${String(t.getDate()).padStart(2,'0')}/${String(t.getMonth()+1).padStart(2,'0')}/${t.getFullYear()}`;
   out.dataset.text=[
     '# Báo cáo luận giải số theo Bát Cực Linh Số',`Số luận: ${state.num.trim()} · Ngày: ${ds}`,'',
-    '## 1. Cấu trúc dãy số',`Dãy luận: ${d} · Phần bỏ qua: ${[r.lead,r.tail].filter(Boolean).join(', ')||'không'} · Chữ đổi số: ${conv.length?conv.map(([c,v])=>c+'='+v).join(', '):'không'}`,`Số cặp: ${P.length} · Cát tinh: ${cat} · Hung tinh: ${P.length-cat}`,'',
+    '## 1. Cấu trúc dãy số',`Dãy luận: ${d} · Phần bỏ qua: ${[r.lead,r.tail].filter(Boolean).join(', ')||'không'} · ${LETTERS?`Chữ đổi số: ${conv.length?conv.map(([c,v])=>c+'='+v).join(', '):'không'}`:`Bỏ qua chữ cái: ${conv.length?conv.map(([c])=>c).join(', '):'không'}`}`,`Số cặp: ${P.length} · Cát tinh: ${cat} · Hung tinh: ${P.length-cat}`,'',
     '## 2. Từng cặp số','| Cặp | Sao | Mức | Ghi chú 0/5 |','| --- | --- | --- | --- |',...P.map(p=>`| ${ptxt(p)} | ${nm(p.k)} | ${LV[p.l-1]} | ${p.mod?MOD[p.mod]:''} |`),'',
     '## 3. Sao nổi bật và lĩnh vực (sách)',...order.map(k=>`- ${nm(k)} ×${cnt[k]}: ${ST[k].lv}`),'',
     '## 4. Khắc chế (sách, tr. 22–23)',...(C.length?C.map(c=>`- ${nm(c.h)} ×${c.n}: ${cheLine(c)}`):['- Toàn bộ các cặp là cát tinh.']),...F.map(f=>`- ${fLine(f)})`),'',
@@ -862,7 +864,7 @@ function reportHTML(){
   if(!r.pairs.length)return head+'<p>Dãy số chưa đủ chữ số để ghép cặp.</p>';
   const {P,cnt,cat,order,C,chain}=stats(d,r),hung=P.length-cat;
   const goal=state.goal?`<div class="keep"><h2>Mục tiêu của anh/chị</h2><p>${esc(state.goal)}</p></div>`:'';
-  const over=`<div class="keep"><h2>Tổng quan dãy số</h2><p>Dãy luận <b>${d}</b>${conv.length?` (chữ đổi số: ${conv.map(([c,v])=>c+'='+v).join(', ')})`:''} gồm <b>${P.length} cặp</b>: ${cat} cát tinh, ${hung} hung tinh.</p>
+  const over=`<div class="keep"><h2>Tổng quan dãy số</h2><p>Dãy luận <b>${d}</b>${conv.length?(LETTERS?` (chữ đổi số: ${conv.map(([c,v])=>c+'='+v).join(', ')})`:` (không tính chữ cái)`):''} gồm <b>${P.length} cặp</b>: ${cat} cát tinh, ${hung} hung tinh.</p>
   <div class="cmp"><i style="width:${cat/P.length*100}%"></i><b style="width:${hung/P.length*100}%"></b></div>
   <p>Sao nổi bật: ${order.slice(0,3).map(k=>`<b>${nm(k)}</b> ×${cnt[k]} (${CLV[k].toLowerCase()})`).join('; ')}.</p></div>`;
   const tb=`<table class="rt"><thead><tr><th>Cặp</th><th>Sao</th><th>Mức</th><th>Chủ đề</th></tr></thead><tbody>${P.map(p=>`<tr><td><b>${ptxt(p)}</b></td><td><i class="sw" style="background:${ST[p.k].c}"></i>${nm(p.k)}</td><td>${LV[p.l-1]}</td><td>${CLV[p.k]}</td></tr>`).join('')}</tbody></table>`;
@@ -1058,7 +1060,7 @@ const deb=(f,ms)=>{let t=0;return()=>{clearTimeout(t);t=setTimeout(f,ms)}};
 const chanR=deb(renderChan,180),tkR=deb(renderDesign,120);
 const tkSoon=()=>{profUI();presUI();segs();tkR()};
 
-function all(){$('num').value=state.num;$('cmp').value=state.cmp;['kh','coach','goal','note','rec'].forEach(i=>{$(i).value=state[i]||''});if(!Array.isArray(state.props))state.props=[];result();compare();propList();renderReport();chips();matrix();quiz();chanAll()}
+function all(){LETTERS=state.letters!==0;$('letters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(LETTERS?1:0)));$('num').value=state.num;$('cmp').value=state.cmp;['kh','coach','goal','note','rec'].forEach(i=>{$(i).value=state[i]||''});if(!Array.isArray(state.props))state.props=[];result();compare();propList();renderReport();chips();matrix();quiz();chanAll()}
 
 $('chnum').addEventListener('input',e=>{state.chan=e.target.value;chanR();save()});
 $('chFrom').addEventListener('click',()=>{state.chan=state.num;$('chnum').value=state.chan;renderChan();save()});
@@ -1082,6 +1084,7 @@ $('tkPres').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   b.textContent='Đã thêm vào So sánh';b.disabled=true;
 }));
 
+$('letters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.letters=+b.dataset.v;all();save()});
 $('num').addEventListener('input',e=>{state.num=e.target.value;result();renderReport();save()});
 ['kh','coach','goal','note','rec'].forEach(i=>$(i).addEventListener('input',e=>{state[i]=e.target.value;renderReport();save()}));
 $('bPdf').addEventListener('click',savePdf);$('bHtml').addEventListener('click',saveHtml);$('bCopy').addEventListener('click',copyReport);
