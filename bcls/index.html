@@ -992,14 +992,17 @@ function renderChan(){
   let SL=chanStrict(state.chan,o),auto=false;
   if(!SL.length&&state.chMax===1){SL=chanStrict(state.chan,{...o,max:2});auto=SL.length>0}
   const card=(x,badge)=>candCard(x,{badge,num:insHTML(x.s,x.ins),meta:x.added?insDesc(x):'Giữ nguyên',info:x.added?`Chấn từ số ${res.d}, thêm ${x.ins.map(i=>x.s[i]).join(', ')}`:`Số ${res.d} giữ nguyên`});
-  let html='';
+  let strictH='',looseH='';
   if(SL.length){
     const lv=[...new Set(SL.map(x=>x.added))].slice(0,2);
-    html+=`<h3 class="grp">Phương án đạt chuẩn</h3>${auto?'<p class="note">Chèn 1 chữ số mỗi khe chưa đủ để giãn các hung tinh, nên app mở rộng lên 2 chữ số ở những khe cần thiết.</p>':''}`
-      +lv.map((a,gi)=>{const items=SL.filter(x=>x.added===a).slice(0,gi?2:3);return `<p style="margin:14px 0 0;font-weight:600">${a?`Chèn ${a} chữ số`:'Giữ nguyên'}${gi?'':' · ít chèn nhất'}</p><div class="cands">${items.map((x,k)=>card(x,!gi&&!k?'Đề xuất':'')).join('')}</div>`}).join('');
+    strictH=`<h3 class="grp">${auto?'Phương án đạt chuẩn chặt · cần chèn thêm số':'Phương án đạt chuẩn'}</h3>${auto?'<p class="note">Mỗi hung tinh có sao chế đứng liền kề và các hung tinh đứng cách xa nhau; đổi lại phải chèn 2 chữ số ở một số khe.</p>':''}`
+      +lv.map((a,gi)=>{const items=SL.filter(x=>x.added===a).slice(0,gi?2:3);return `<p style="margin:14px 0 0;font-weight:600">${a?`Chèn ${a} chữ số`:'Giữ nguyên'}${gi?'':' · ít chèn nhất'}</p><div class="cands">${items.map((x,k)=>card(x,!gi&&!k&&!auto?'Đề xuất':'')).join('')}</div>`}).join('');
   }
-  const minS=SL.length?SL[0].added:Infinity,loose=res.ok.filter(x=>!x.R.strict&&x.added<minS&&ST[x.R.P[x.R.P.length-1].k].g).slice(0,2);
-  if(loose.length)html+=`<h3 class="grp">Chèn ít hơn, còn điểm cần lưu ý</h3><p class="note">Đủ sao chế theo sách, nhưng có hung tinh đứng gần nhau hoặc sao chế ở xa. Dùng khi khách cần giữ số chữ số chèn ở mức tối thiểu.</p><div class="cands">${loose.map(x=>card(x,'')).join('')}</div>`;
+  const minS=SL.length&&!auto?SL[0].added:Infinity,loose=res.ok.filter(x=>!x.R.strict&&x.added<minS&&ST[x.R.P[x.R.P.length-1].k].g).slice(0,3);
+  if(loose.length)looseH=auto
+    ?`<h3 class="grp">Mỗi khe 1 chữ số · ít chèn nhất</h3><p class="note">Đủ sao chế theo sách; còn hung tinh đứng gần nhau hoặc sao chế ở xa, ghi rõ ở từng phương án.</p><div class="cands">${loose.map((x,k)=>card(x,k?'':'Đề xuất')).join('')}</div>`
+    :`<h3 class="grp">Chèn ít hơn, còn điểm cần lưu ý</h3><p class="note">Đủ sao chế theo sách, nhưng có hung tinh đứng gần nhau hoặc sao chế ở xa.</p><div class="cands">${loose.map(x=>card(x,'')).join('')}</div>`;
+  let html=auto?looseH+strictH:strictH+looseH;
   if(!html)html=`<p class="empty">Thiết lập hiện tại chưa ra phương án đủ sao chế. Chọn chèn tối đa 2 chữ số mỗi khe${state.chLock?' hoặc giữ ít chữ số đầu hơn':''}.</p>`;
   out.innerHTML=diag+html;
 }
