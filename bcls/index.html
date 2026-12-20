@@ -208,7 +208,8 @@ th{font-size:14px;color:var(--mute);font-weight:600}
   <ul class="chk">
     <li>Tách cặp, sao và mức theo bảng tr. 22, 62; hung tinh nào cũng phải có sao chế trong dãy: Thiên Y chế Tuyệt Mệnh, Diên Niên chế Lục Sát, Sinh Khí chế Họa Hại, đủ bộ bốn cát tinh chế Ngũ Quỷ <span class="src s">Sách</span></li>
     <li>Số 0 và 5 xen giữa được nối cặp như phần Luận số <span class="src k">Tham khảo</span></li>
-    <li>Xếp hạng: ít chữ số chèn nhất trước; cùng số chữ số chèn thì ưu tiên cát tinh mức mạnh, hung tinh mức nhẹ có sao chế đứng liền kề, cặp cuối là cát tinh hoặc sao ưu tiên <span class="src a">Cách chấm của app</span></li>
+    <li>Phương án đạt chuẩn: hung tinh nào cũng có sao chế đứng liền kề, hai hung tinh cách nhau ít nhất hai cặp, cặp cuối là cát tinh, vắng Ngũ Quỷ. Phương án đạt chuẩn luôn xếp trước <span class="src a">Cách chấm của app</span></li>
+    <li>Xếp hạng trong mỗi nhóm: ít chữ số chèn nhất trước; cùng số chữ số chèn thì ưu tiên cát tinh mức mạnh, hung tinh mức nhẹ có sao chế đứng liền kề, cặp cuối là cát tinh hoặc sao ưu tiên <span class="src a">Cách chấm của app</span></li>
   </ul>
   <p class="note">Phương án là gợi ý theo quy tắc của hệ thống Bát Cực Linh Số, dùng để tham khảo khi tư vấn.</p>
 </div></section>
@@ -562,9 +563,20 @@ function beamScore(d,goals){
     s-=1.5*w;
     if(p.k==='NQ'){s-=4;return}
     if([P[i-1],P[i+1]].some(q=>q&&CHE[p.k].includes(q.k)))s+=2;else if(i<P.length-1)s-=3;
+    if([P[i-1],P[i-2]].some(q=>q&&!ST[q.k].g))s-=4;
   });
   goals.forEach(g=>{if(P.some(p=>p.k===g))s+=2});
   return s+cheBonus(P);
+}
+function strictInfo(P){
+  const iss=[],H=P.map((p,i)=>ST[p.k].g?-1:i).filter(i=>i>=0);
+  H.forEach(i=>{const p=P[i];
+    if(p.k==='NQ'){iss.push({t:'nq',i});return}
+    if(![P[i-1],P[i+1]].some(q=>q&&CHE[p.k].includes(q.k)))iss.push({t:'far',i});
+  });
+  H.forEach((i,a)=>{const j=H[a+1];if(j!==undefined&&j-i<=2)iss.push({t:'near',i,j})});
+  if(P.length&&!ST[P[P.length-1].k].g)iss.push({t:'last',i:P.length-1});
+  return {ok:!iss.length,iss};
 }
 function rate(d,goals=[]){
   const r=analyze(d),P=r.pairs;
@@ -573,11 +585,12 @@ function rate(d,goals=[]){
   P.forEach(p=>{const w=LW[p.l-1];s+=ST[p.k].g?w*(goals.includes(p.k)?2:1):-1.5*w});
   const C=che(P);
   C.forEach(c=>{if(!c.ok){s-=8*c.n;return}if(c.near)s+=1;if(c.h!=='NQ'&&c.cl>c.hl)s-=1});
+  const SI=strictInfo(P);SI.iss.forEach(x=>{if(x.t==='far')s-=3;if(x.t==='near')s-=4});
   const last=P[P.length-1];
   if(goals.includes(last.k))s+=4;
   if(!ST[last.k].g)s-=3;
   goals.forEach(g=>{if(P.some(p=>p.k===g))s+=2});
-  return {s,ok:C.every(c=>c.ok),P,r,C,cat:P.filter(p=>ST[p.k].g).length};
+  return {s,ok:C.every(c=>c.ok),strict:SI.ok,SI,P,r,C,cat:P.filter(p=>ST[p.k].g).length};
 }
 function hungNotes(P){
   return P.map((p,i)=>{
@@ -619,7 +632,8 @@ function chanSearch(raw,o={}){
     const R=rate(s,goals);all.push({s,ins:st.ins,added:st.ins.length,score:R.s-pen*st.ins.length,R});
   }));
   const ok=all.filter(x=>x.R.ok).sort((x,y)=>x.added-y.added||y.score-x.score);
-  return {d,orig:rate(d,goals),gaps,ok,best:[...all].sort((x,y)=>y.score-x.score)[0]};
+  const strict=ok.filter(x=>x.R.strict);
+  return {d,orig:rate(d,goals),gaps,ok,strict,best:[...all].sort((x,y)=>y.score-x.score)[0]};
 }
 const GOALS=[['TY','Tài chính, hôn nhân'],['SK','Quý nhân, các mối quan hệ'],['DN','Sự nghiệp, lãnh đạo'],['PV','Ổn định, tích lũy'],['HH','Ăn nói, bán hàng, giảng dạy'],['LS','Giao tiếp, dịch vụ, thẩm mỹ'],['NQ','Sáng tạo, ý tưởng, đổi mới'],['TM','Quyết đoán, dám đầu tư']];
 const HAVES=[['TY','Biết kiếm tiền, tài chính vững'],['SK','Quan hệ rộng, được quý mến'],['DN','Chuyên môn, trách nhiệm, quản lý'],['PV','Kiên nhẫn, cẩn thận'],['HH','Ăn nói lưu loát'],['LS','Tinh tế, giao tiếp khéo'],['NQ','Nhanh trí, nhiều ý tưởng'],['TM','Quyết đoán, dám làm']];
@@ -647,6 +661,44 @@ function profScore(P,F,n0){
   Dp.forEach((p,i)=>{const q=Dp[i+1];if(q&&p.k!==q.k&&ST[q.k].g&&F.have.includes(p.k)&&F.goals.includes(q.k))s+=3});
   return s;
 }
+function chanStrict(raw,o={}){
+  const {d}=toDigits(raw),r=analyze(d);if(!r.pairs.length)return [];
+  const max=o.max===2?2:1,goals=o.goal?[o.goal]:[],lock=Math.max(0,+o.lock||0),pen=2,KEEP=4,SLACK=4;
+  const core=[];for(let i=r.lead.length;i<d.length;i++)if(d[i]!=='0'&&d[i]!=='5')core.push(i);
+  const D1=D.map(String),opts=['',...D1,...(max===2?D1.flatMap(x=>D1.map(y=>x+y)):[])];
+  const pv=k=>k?0:0, val=(k,l)=>{const w=LW[l-1];return ST[k].g?w*(goals.includes(k)?2:1):-1.5*w};
+  const step=(st,k)=>{
+    const [p0,p1]=st;
+    if(p1&&!ST[p1].g&&!(p0&&CHE[p1].includes(p0))&&!CHE[p1].includes(k))return null;
+    if(!ST[k].g&&(k==='NQ'||(p1&&!ST[p1].g)||(p0&&!ST[p0].g)))return null;
+    return [p1,k];
+  };
+  let S=new Map([['||',[{st:[null,null],s:d.slice(0,core[0]+1),ins:[],v:0}]]]);
+  for(let j=0;j<core.length-1;j++){
+    const a=d[core[j]],b=d[core[j+1]],ex=d.slice(core[j]+1,core[j+1]),locked=core[j+1]<lock,N=new Map();
+    let minA=Infinity;
+    S.forEach(list=>list.forEach(x=>{
+      (locked?['']:opts).forEach(op=>{
+        const seq=[a,...op,b];let st=x.st,v=x.v;
+        for(let t=0;t<seq.length-1;t++){const m=MAP[+(seq[t]+seq[t+1])];st=step(st,m.k);if(!st)return;v+=val(m.k,m.l)}
+        const base=x.s+ex,ins=op?[...x.ins,...op.split('').map((_,i)=>base.length+i)]:x.ins,key=st.join('|')+'|'+ins.length;
+        const it={st,s:base+op+b,ins,v};
+        const L=N.get(key)||[];L.push(it);L.sort((p,q)=>q.v-p.v);if(L.length>KEEP)L.length=KEEP;N.set(key,L);
+        if(ins.length<minA)minA=ins.length;
+      });
+    }));
+    N.forEach((L,key)=>{if(+key.split('|')[2]>minA+SLACK)N.delete(key)});
+    S=N;
+  }
+  const out=[],seen=new Set();
+  S.forEach(list=>list.forEach(x=>{
+    const last=x.st[1];if(!last||!ST[last].g)return;
+    const s=x.s+r.tail;if(seen.has(s))return;seen.add(s);
+    const R=rate(s,goals);if(!R.strict||!R.ok)return;
+    out.push({s,ins:x.ins,added:x.ins.length,score:R.s-pen*x.ins.length,R});
+  }));
+  return out.sort((x,y)=>x.added-y.added||y.score-x.score);
+}
 function designSim(o){
   const pre=toDigits(o.pre||'').d,tl=toDigits(o.tail||'').d,L=+o.len||10,m=L-pre.length-tl.length;
   if(m<0)return {err:'len',pre,tl,m};
@@ -659,7 +711,7 @@ function designSim(o){
     for(let i=0;i<P.length;i++){
       const p=P[i];if(p.ib<n0||p.ib>=end||ST[p.k].g)continue;
       if(F.avoidS.has(p.k))return false;
-      const prev=P[i-1];if(prev&&prev.ib>=n0&&!ST[prev.k].g)return false;
+      if([P[i-1],P[i-2]].some(q=>q&&q.ib>=n0&&!ST[q.k].g))return false;
       if(F.talent.has(p.k)){if(p.l<(p.k==='NQ'?3:2)||(tc[p.k]=(tc[p.k]||0)+1)>2)return false;continue}
       if(strict||p.k==='NQ'||p.l<3)return false;
     }
@@ -763,7 +815,9 @@ function result(){
   const tally=`<div class="tally"><div><b>${P.length}</b>cặp số</div><div><b>${cat}</b>cát tinh</div><div class="h"><b>${P.length-cat}</b>hung tinh</div></div>`;
   const cards=`<div class="pairs">${P.map(p=>`<div class="pc" style="${sv(p.k)}"><span class="pn">${pnum(p)}</span><span class="ps">${nm(p.k)}</span><span class="pl">${bars(p.l)}${LV[p.l-1]} · ${ST[p.k].g?'Cát':'Hung'}</span>${p.mod?`<span class="mod">${MOD[p.mod]}</span>`:''}</div>`).join('')}</div>`;
   const fields=order.map(k=>`<div class="row" style="${sv(k)}"><span><span class="dot"></span><b>${nm(k)}</b> ×${cnt[k]}</span><div class="bar" style="width:${cnt[k]/max*100}%"></div><small>${ST[k].lv}</small></div>`).join('');
-  const checks=C.length?C.map(c=>`<li><b>${nm(c.h)}</b> ×${c.n} — <span class="${c.ok?'ok':'need'}">${cheLine(c)}</span>${cheLv(c)?`<br><small class="note">${cheLv(c)} ${srcl('K4')}</small>`:''}</li>`).join(''):'<li><span class="ok">Toàn bộ các cặp là cát tinh.</span></li>';
+  const SIn=strictInfo(P).iss.filter(x=>x.t==='near');
+  const checks=(C.length?C.map(c=>`<li><b>${nm(c.h)}</b> ×${c.n} — <span class="${c.ok?'ok':'need'}">${cheLine(c)}</span>${cheLv(c)?`<br><small class="note">${cheLv(c)} ${srcl('K4')}</small>`:''}</li>`).join(''):'<li><span class="ok">Toàn bộ các cặp là cát tinh.</span></li>')
+    +(SIn.length?`<li><b>Vị trí hung tinh</b> — <span class="need">${SIn.map(x=>`${ptxt(P[x.i])} ${nm(P[x.i].k)} và ${ptxt(P[x.j])} ${nm(P[x.j].k)} ${x.j-x.i===1?'đứng liền nhau':'chỉ cách một cặp'}`).join('; ')}</span><br><small class="note">Cách chấm của app: hung tinh đứng gần nhau dồn năng lượng hung; xem tab Chấn số để giãn ra.</small></li>`:'');
   const flips=F.length?F.map(f=>`<li>${fLine(f)}</li>`).join(''):'<li>Dãy không có chữ số 7 hoặc 9.</li>';
   const deep=`<h3>Diễn giải chuyên sâu ${tagK}</h3><p class="note">Viết lại từ các tài liệu năng lượng số; phần theo sách gốc nằm ở các khối gắn nhãn Sách. Bấm mã nguồn để xem danh sách.</p><div class="deep">${order.map(k=>{const o=DOM[k];return `<article class="dc" style="${sv(k)}"><h4><span class="dot"></span>${nm(k)} ×${cnt[k]} ${srcl(o.s)}</h4><dl>${o.d.filter(x=>x[1]).map(([l,t])=>`<dt>${l}</dt><dd>${t}</dd>`).join('')}${o.c?`<dt>Điểm cân bằng</dt><dd>${o.c}</dd>`:''}</dl></article>`}).join('')}</div>`;
   const ch=chain.length?`<h3>Chuỗi nhân quả ${tagK}</h3><p class="note">Đọc theo ${srcl('K4')}: cặp trước là nguyên nhân, cặp sau là kết quả; cặp cuối là điểm đến của dãy.</p><ol class="chain">${chain.map(x=>`<li><b>${ptxt(x.a)} → ${ptxt(x.b)}</b> <span class="dim">${nm(x.a.k)} → ${nm(x.b.k)}</span><br>${x.t} ${srcl(x.s)}</li>`).join('')}</ol>`:'';
@@ -917,7 +971,7 @@ function quiz(){
 }
 
 const pchips=P=>`<div class="pchips">${P.map(p=>`<span class="pchip" style="${sv(p.k)}"><b>${ptxt(p)}</b>${nm(p.k)} · ${LVW[p.l-1]}</span>`).join('')}</div>`;
-const hlines=P=>hungNotes(P).map(({p,q,adj})=>`<li>${ptxt(p)} ${nm(p.k)} mức ${LVW[p.l-1]}: ${p.k==='NQ'?'chế hóa bằng đủ bộ Sinh Khí, Thiên Y, Diên Niên, Phục Vị trong dãy':q?`${ptxt(q)} ${nm(q.k)} mức ${LVW[q.l-1]} ${adj?'đứng liền kề':'có trong dãy'} chế hóa`:`cần ${list(CHE[p.k])}`}</li>`).join('');
+const hlines=P=>{const SI=strictInfo(P);return hungNotes(P).map(({p,q,adj})=>{const i=P.indexOf(p),nr=SI.iss.filter(x=>x.t==='near'&&(x.i===i||x.j===i)).map(x=>P[x.i===i?x.j:x.i]);return `<li>${ptxt(p)} ${nm(p.k)} mức ${LVW[p.l-1]}: ${p.k==='NQ'?(CHE.NQ.every(k=>P.some(x=>x.k===k))?'chế hóa bằng đủ bộ Sinh Khí, Thiên Y, Diên Niên, Phục Vị trong dãy':`cần đủ bộ ${list(CHE.NQ)}`):q?`${ptxt(q)} ${nm(q.k)} mức ${LVW[q.l-1]} ${adj?'đứng liền kề':'có trong dãy nhưng ở xa'} chế hóa`:`cần ${list(CHE[p.k])}`}${nr.length?`<span class="need"> · đứng gần ${nr.map(x=>`${ptxt(x)} ${nm(x.k)}`).join(', ')}</span>`:''}</li>`}).join('')};
 const insHTML=(s,ins)=>{const I=new Set(ins);return [...s].map((c,i)=>I.has(i)?`<b>${c}</b>`:c).join('')};
 const insDesc=x=>{const g=[];x.ins.forEach(i=>{const t=g[g.length-1];if(t&&t.e===i-1)t.e=i;else g.push({b:i,e:i})});return 'Chèn '+g.map(t=>`${x.s.slice(t.b,t.e+1)} giữa ${x.s[t.b-1]} và ${x.s[t.e+1]}`).join(', ')};
 function candCard(x,o){
@@ -925,17 +979,27 @@ function candCard(x,o){
   return `<article class="cand">${o.badge?`<div><span class="badge">${o.badge}</span></div>`:''}<div class="cnum">${o.num}</div><div class="cm">${o.meta?o.meta+' · ':''}${cat} cát · ${h} hung · cặp cuối ${ptxt(last)} ${nm(last.k)}</div>${pchips(P)}${o.prof?`<ul class="prof">${o.prof}</ul>`:''}<ul>${h?hlines(P):'<li>Toàn bộ các cặp là cát tinh.</li>'}</ul><div class="acts"><button type="button" class="pri" data-act="luan" data-v="${x.s}">Luận số này</button><button type="button" data-act="cmp" data-v="${x.s}">Thêm vào So sánh</button><button type="button" data-act="rep" data-v="${x.s}" data-i="${esc(o.info||'')}" ${(state.props||[]).some(y=>y.s===x.s)?'disabled':''}>${(state.props||[]).some(y=>y.s===x.s)?'Đã có trong báo cáo':'Đưa vào báo cáo'}</button></div></article>`;
 }
 function renderChan(){
-  const out=$('chres'),res=chanSearch(state.chan,{max:state.chMax,goal:state.chGoal,lock:state.chLock});
+  const out=$('chres'),o={max:state.chMax,goal:state.chGoal,lock:state.chLock},res=chanSearch(state.chan,o);
   if(!res){out.innerHTML='<p class="empty">Nhập dãy có ít nhất hai chữ số khác 0 và 5 để tìm phương án.</p>';return}
   const O=res.orig,P=O.P,cat=O.cat,h=P.length-cat,miss=O.C.filter(c=>!c.ok);
   const verdict=!h?'<p class="ok">Toàn bộ các cặp là cát tinh: giữ nguyên số này.</p>'
-    :!miss.length?'<p class="ok">Mọi hung tinh đã có sao chế theo sách: có thể giữ nguyên. Các phương án bên dưới dành cho khi muốn tăng thêm cát tinh.</p>'
+    :!miss.length&&O.strict?'<p class="ok">Số đã đạt chuẩn: hung tinh nào cũng có sao chế đứng liền kề và đứng cách xa nhau. Có thể giữ nguyên; các phương án bên dưới dành cho khi muốn tăng thêm cát tinh.</p>'
+    :!miss.length?'<p class="need">Đủ sao chế theo sách, còn hung tinh có sao chế ở xa hoặc đứng gần nhau. Nên chấn để đạt chuẩn.</p>'
     :`<p class="need">Cần chấn: ${miss.map(c=>`${nm(c.h)} ×${c.n} ${cheLine(c)}`).join('; ')}.</p>`;
-  const diag=`<div class="diag"><p><b>Số gốc ${res.d}</b> · ${P.length} cặp · ${cat} cát · ${h} hung</p>${pchips(P)}<div style="margin-top:10px">${verdict}</div></div>`;
-  const L=res.ok;
-  if(!L.length){out.innerHTML=diag+`<p class="empty">Thiết lập hiện tại chưa ra phương án đủ sao chế. Chọn chèn tối đa 2 chữ số mỗi khe${state.chLock?' hoặc giữ ít chữ số đầu hơn':''}.</p>`;return}
-  const lv=[...new Set(L.map(x=>x.added))].slice(0,3);
-  out.innerHTML=diag+lv.map((a,gi)=>{const items=L.filter(x=>x.added===a).slice(0,gi?2:3);return `<h3 class="grp">${a?`Chèn ${a} chữ số`:'Giữ nguyên'}${gi?'':' · ít chèn nhất'}</h3><div class="cands">${items.map((x,i)=>candCard(x,{badge:!gi&&!i?'Đề xuất':'',num:insHTML(x.s,x.ins),meta:a?insDesc(x):'Giữ nguyên',info:a?`Chấn từ số ${res.d}, thêm ${x.ins.map(i=>x.s[i]).join(', ')}`:`Số ${res.d} giữ nguyên`})).join('')}</div>`}).join('');
+  const diag=`<div class="diag"><p><b>Số gốc ${res.d}</b> · ${P.length} cặp · ${cat} cát · ${h} hung</p>${pchips(P)}${h?`<ul style="margin:10px 0 0;padding-left:18px;font-size:14px">${hlines(P)}</ul>`:''}<div style="margin-top:10px">${verdict}</div></div>`;
+  let SL=chanStrict(state.chan,o),auto=false;
+  if(!SL.length&&state.chMax===1){SL=chanStrict(state.chan,{...o,max:2});auto=SL.length>0}
+  const card=(x,badge)=>candCard(x,{badge,num:insHTML(x.s,x.ins),meta:x.added?insDesc(x):'Giữ nguyên',info:x.added?`Chấn từ số ${res.d}, thêm ${x.ins.map(i=>x.s[i]).join(', ')}`:`Số ${res.d} giữ nguyên`});
+  let html='';
+  if(SL.length){
+    const lv=[...new Set(SL.map(x=>x.added))].slice(0,2);
+    html+=`<h3 class="grp">Phương án đạt chuẩn</h3>${auto?'<p class="note">Chèn 1 chữ số mỗi khe chưa đủ để giãn các hung tinh, nên app mở rộng lên 2 chữ số ở những khe cần thiết.</p>':''}`
+      +lv.map((a,gi)=>{const items=SL.filter(x=>x.added===a).slice(0,gi?2:3);return `<p style="margin:14px 0 0;font-weight:600">${a?`Chèn ${a} chữ số`:'Giữ nguyên'}${gi?'':' · ít chèn nhất'}</p><div class="cands">${items.map((x,k)=>card(x,!gi&&!k?'Đề xuất':'')).join('')}</div>`}).join('');
+  }
+  const minS=SL.length?SL[0].added:Infinity,loose=res.ok.filter(x=>!x.R.strict&&x.added<minS&&ST[x.R.P[x.R.P.length-1].k].g).slice(0,2);
+  if(loose.length)html+=`<h3 class="grp">Chèn ít hơn, còn điểm cần lưu ý</h3><p class="note">Đủ sao chế theo sách, nhưng có hung tinh đứng gần nhau hoặc sao chế ở xa. Dùng khi khách cần giữ số chữ số chèn ở mức tối thiểu.</p><div class="cands">${loose.map(x=>card(x,'')).join('')}</div>`;
+  if(!html)html=`<p class="empty">Thiết lập hiện tại chưa ra phương án đủ sao chế. Chọn chèn tối đa 2 chữ số mỗi khe${state.chLock?' hoặc giữ ít chữ số đầu hơn':''}.</p>`;
+  out.innerHTML=diag+html;
 }
 function profUI(){
   const t=state.tk,b=(id,arr,sel,sub)=>{$(id).innerHTML=arr.map(([v,txt,k])=>`<button type="button" data-v="${v}" aria-pressed="${sel.includes(v)}" style="${sv(k||v)}">${txt}<small><i></i>${sub(k||v)}</small></button>`).join('')};
