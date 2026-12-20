@@ -173,12 +173,25 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .badge{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--seal);color:#fff;margin-right:6px;vertical-align:2px}
 .src.a{background:var(--panel);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
 #thietke{background:var(--panel)}
-.qs{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;counter-reset:q}
+.qwrap{counter-reset:q}.qwrap h3{margin:26px 0 0}
+.qs{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px}
+.og button{min-height:54px;padding:6px 10px;text-align:start;font-size:14.5px;line-height:1.25;background:var(--panel);border-color:transparent;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.og button small{font-size:12px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:5px}
+.og button small i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.og button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}.og button[aria-pressed=true] small{color:inherit;opacity:.85}
+.cand .prof li{color:var(--ink)}.cand .prof{margin-bottom:2px}
 .qs>li{background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 12px;align-content:start}
 .qs>li::before{counter-increment:q;content:counter(q);grid-row:1/span 3;width:32px;height:32px;border-radius:50%;background:var(--seal);color:#fff;font-weight:800;display:grid;place-items:center}
 .qs .qt{font-weight:800}.qs .why{font-size:14px;color:var(--mute)}
 .qs .ctl{margin-top:6px}
 .opt{font-size:12.5px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:2px}
+.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:10px}
+.pres button{min-height:52px;padding:4px 6px;font-weight:800;font-size:16px;background:var(--panel);border-color:transparent;display:grid;place-content:center;gap:0;line-height:1.15}
+.pres button small{font-size:12px;font-weight:600;color:var(--mute)}
+.pres button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.pres button[aria-pressed=true] small{color:inherit;opacity:.8}
+.pres .all{grid-column:1/-1;min-height:40px;font-size:14px;font-weight:600}
+#tkPre{margin-top:10px}
 .req{font-size:12.5px;font-weight:700;color:var(--seal);margin-left:6px;vertical-align:1px}
 </style>
 <section class="band panel" id="chanso"><div class="wrap">
@@ -202,16 +215,24 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 
 <section class="band panel" id="thietke"><div class="wrap">
   <h2>Thiết kế sim số</h2>
-  <p class="lead">Bảy câu hỏi đủ để dựng một dãy số: năm câu bắt buộc xác định khung số và mục tiêu, hai câu tùy chọn cho mong muốn riêng. App dựng dãy theo bảng sao và quy luật khắc chế của sách, xếp theo mục tiêu anh chọn.</p>
+  <p class="lead">Chín câu hỏi đủ để dựng một dãy số: ba câu về hồ sơ khách (lĩnh vực cần kích phát, năng lực đang có, vấn đề quan tâm) và sáu câu về khung số. App dựng dãy theo bảng sao và quy luật khắc chế của sách, xếp theo hồ sơ khách.</p>
+  <div class="qwrap">
+  <h3>Hồ sơ khách</h3>
   <ol class="qs">
-    <li><span class="qt">Đầu số bắt buộc giữ<span class="req">Cần</span></span><span class="why">Đầu số nhà mạng cấp tạo ra cặp nối đầu tiên với phần thiết kế.</span><div class="ctl"><input id="tkPre" class="fin" inputmode="numeric" autocomplete="off" placeholder="VD: 09, 0912, 0555"></div></li>
+    <li><span class="qt">Lĩnh vực khách cần kích phát, chọn 1–2<span class="req">Cần</span></span><span class="why">Sao của lĩnh vực này được đặt nhiều và ưu tiên ở cặp cuối. Bốn lựa chọn đặc thù dùng hung tinh theo từ khóa tr. 23, luôn đi kèm sao chế liền kề. <span class="src s">Sách</span></span><div class="ctl og" id="tkGoals"></div></li>
+    <li><span class="qt">Năng lực khách đang có<span class="opt">tùy chọn, tối đa 3</span></span><span class="why">App đặt năng lực đứng ngay trước lĩnh vực cần kích phát, để chuỗi đọc thành “năng lực → kết quả”. <span class="src k">Tham khảo</span></span><div class="ctl og" id="tkHave"></div></li>
+    <li><span class="qt">Vấn đề khách đang quan tâm<span class="opt">tùy chọn, tối đa 3</span></span><span class="why">App bổ sung sao chế tương ứng và để phần thiết kế vắng hung tinh gắn với vấn đề đó (lĩnh vực tr. 22, khắc chế tr. 22–23). <span class="src s">Sách</span></span><div class="ctl og" id="tkConc"></div></li>
+  </ol>
+  <h3>Khung số</h3>
+  <ol class="qs">
+    <li><span class="qt">Nhà mạng và đầu số<span class="req">Cần</span></span><span class="why">Đầu số tạo ra cặp nối đầu tiên với phần thiết kế. Chọn một hoặc nhiều đầu số; app so tất cả và đưa đầu số thuận nhất lên trước.</span><div class="ctl"><div class="seg" id="tkNet"><button type="button" data-v="viettel">Viettel</button><button type="button" data-v="vina">Vinaphone</button><button type="button" data-v="mobi">Mobifone</button><button type="button" data-v="khac">Đầu số khác</button></div><div id="tkPres" class="pres"></div><input id="tkPre" class="fin" inputmode="numeric" autocomplete="off" placeholder="VD: 0912, 0555, 0868"></div></li>
     <li><span class="qt">Tổng số chữ số của sim<span class="req">Cần</span></span><span class="why">Trừ đầu số và đuôi số sẽ ra số chữ số app cần thiết kế.</span><div class="ctl"><input id="tkLen" class="fin" type="number" min="4" max="15" inputmode="numeric"></div></li>
-    <li><span class="qt">Lĩnh vực ưu tiên, chọn 1–2<span class="req">Cần</span></span><span class="why">Quyết định sao chủ đạo của dãy và sao ở cặp cuối.</span><div class="ctl seg" id="tkGoals"><button type="button" data-v="TY">Thiên Y · tài chính, hôn nhân</button><button type="button" data-v="SK">Sinh Khí · quý nhân, quan hệ</button><button type="button" data-v="DN">Diên Niên · sự nghiệp, lãnh đạo</button><button type="button" data-v="PV">Phục Vị · ổn định, tích lũy</button></div></li>
-    <li><span class="qt">Mức chấp nhận hung tinh<span class="req">Cần</span></span><span class="why">Chỉ cát tinh cho dãy thuần cát; mức nới cho phép hung tinh mức trung hoặc yếu khi có sao chế đứng liền kề, nhiều lựa chọn hơn.</span><div class="ctl seg" id="tkHung"><button type="button" data-v="cat">Chỉ cát tinh</button><button type="button" data-v="che">Hung tinh nhẹ có sao chế liền kề</button></div></li>
+    <li><span class="qt">Mức chấp nhận hung tinh<span class="req">Cần</span></span><span class="why">Áp dụng cho các hung tinh ngoài lựa chọn đặc thù ở câu 1–2. Mức nới cho phép hung tinh mức trung hoặc yếu khi có sao chế đứng liền kề.</span><div class="ctl seg" id="tkHung"><button type="button" data-v="cat">Chỉ cát tinh</button><button type="button" data-v="che">Hung tinh nhẹ có sao chế liền kề</button></div></li>
     <li><span class="qt">Dùng số 0 và 5 trong phần thiết kế<span class="req">Cần</span></span><span class="why">Các trường phái đọc 0 và 5 khác nhau, nên mặc định để riêng. <span class="src k">Tham khảo</span></span><div class="ctl seg" id="tkZ"><button type="button" data-v="0">Chỉ dùng 1 2 3 4 6 7 8 9</button><button type="button" data-v="1">Cho phép 0 và 5</button></div></li>
     <li><span class="qt">Đuôi số muốn giữ<span class="opt">tùy chọn</span></span><span class="why">Ngày sinh, năm sinh, số kỷ niệm. App thiết kế phần giữa nối vào đuôi này.</span><div class="ctl"><input id="tkTail" class="fin" inputmode="numeric" autocomplete="off" placeholder="VD: 1986"></div></li>
     <li><span class="qt">Chữ số muốn tránh<span class="opt">tùy chọn</span></span><span class="why">Theo thói quen hoặc quan niệm riêng của khách.</span><div class="ctl"><input id="tkAvoid" class="fin" inputmode="numeric" autocomplete="off" placeholder="VD: 4"></div></li>
   </ol>
+</div>
   <div id="tkres"></div>
   <p class="note" style="margin-top:18px">Dãy số do app dựng theo quy tắc; trước khi chốt với khách, kiểm tra số còn trong kho số của nhà mạng. Xếp hạng theo cát tinh mức mạnh, sao ưu tiên và cặp cuối là <span class="src a">Cách chấm của app</span>; bảng sao và khắc chế theo <span class="src s">Sách</span>.</p>
 </div></section>
@@ -598,51 +619,96 @@ function chanSearch(raw,o={}){
   const ok=all.filter(x=>x.R.ok).sort((x,y)=>x.added-y.added||y.score-x.score);
   return {d,orig:rate(d,goals),gaps,ok,best:[...all].sort((x,y)=>y.score-x.score)[0]};
 }
+const GOALS=[['TY','Tài chính, hôn nhân'],['SK','Quý nhân, các mối quan hệ'],['DN','Sự nghiệp, lãnh đạo'],['PV','Ổn định, tích lũy'],['HH','Ăn nói, bán hàng, giảng dạy'],['LS','Giao tiếp, dịch vụ, thẩm mỹ'],['NQ','Sáng tạo, ý tưởng, đổi mới'],['TM','Quyết đoán, dám đầu tư']];
+const HAVES=[['TY','Biết kiếm tiền, tài chính vững'],['SK','Quan hệ rộng, được quý mến'],['DN','Chuyên môn, trách nhiệm, quản lý'],['PV','Kiên nhẫn, cẩn thận'],['HH','Ăn nói lưu loát'],['LS','Tinh tế, giao tiếp khéo'],['NQ','Nhanh trí, nhiều ý tưởng'],['TM','Quyết đoán, dám làm']];
+const CONC=[
+  {id:'giutien',t:'Tiền vào rồi ra, khó giữ tiền',a:'TM',b:'TY'},
+  {id:'thiphi',t:'Thị phi, mâu thuẫn, lời ra tiếng vào',a:'HH',b:'SK'},
+  {id:'bienDong',t:'Hay thay đổi, thiếu ổn định',a:'NQ',b:'PV'},
+  {id:'camxuc',t:'Cảm xúc thất thường, tình cảm vướng mắc',a:'LS',b:'DN'},
+  {id:'quynhan',t:'Ít quý nhân, thiếu người nâng đỡ',a:'',b:'SK'},
+  {id:'congviec',t:'Công việc chững lại, chưa có vị trí',a:'',b:'DN'},
+  {id:'thunhap',t:'Thu nhập bấp bênh',a:'',b:'TY'},
+  {id:'tichluy',t:'Thiếu kiên trì, khó tích lũy',a:'',b:'PV'}];
+function profileOf(o){
+  const goals=(o.goals||[]).slice(0,2),have=(o.have||[]).slice(0,3),cs=CONC.filter(c=>(o.conc||[]).includes(c.id));
+  const avoidS=new Set(cs.map(c=>c.a).filter(Boolean)),boost=[...new Set(cs.map(c=>c.b))];
+  const talent=new Set([...goals,...have].filter(k=>!ST[k].g&&!avoidS.has(k)));
+  const clash=[...goals,...have].filter(k=>avoidS.has(k));
+  return {goals,have,cs,avoidS,boost,talent,clash,catGoals:goals.filter(k=>ST[k].g)};
+}
+function profScore(P,F,n0){
+  let s=0;const Dp=P.filter(p=>p.ib>=n0);
+  F.talent.forEach(k=>{if(Dp.some(p=>p.k===k))s+=F.goals.includes(k)?12:4});
+  F.boost.forEach(k=>{if(P.some(p=>p.k===k))s+=3});
+  F.have.forEach(k=>{if(Dp.some(p=>p.k===k))s+=2});
+  Dp.forEach((p,i)=>{const q=Dp[i+1];if(q&&p.k!==q.k&&ST[q.k].g&&F.have.includes(p.k)&&F.goals.includes(q.k))s+=3});
+  return s;
+}
 function designSim(o){
   const pre=toDigits(o.pre||'').d,tl=toDigits(o.tail||'').d,L=+o.len||10,m=L-pre.length-tl.length;
   if(m<0)return {err:'len',pre,tl,m};
   const av=new Set(String(o.avoid||'').replace(/\D/g,'').split(''));
   const digs=[...D.map(String),...(o.z05?['0','5']:[])].filter(x=>!av.has(x));
-  const goals=(o.goals||[]).slice(0,2),strict=o.hung!=='che',B=o.B||600,n0=pre.length;
+  const F=profileOf(o),strict=o.hung!=='che',B=o.B||600,n0=pre.length,G=F.catGoals;
   const fits=(s,end)=>{
     if(/[05]{2}$/.test(s))return false;
-    const P=analyze(s).pairs;
+    const P=analyze(s).pairs,tc={};
     for(let i=0;i<P.length;i++){
       const p=P[i];if(p.ib<n0||p.ib>=end||ST[p.k].g)continue;
-      if(strict||p.k==='NQ'||p.l<3)return false;
+      if(F.avoidS.has(p.k))return false;
       const prev=P[i-1];if(prev&&prev.ib>=n0&&!ST[prev.k].g)return false;
+      if(F.talent.has(p.k)){if(p.l<(p.k==='NQ'?3:2)||(tc[p.k]=(tc[p.k]||0)+1)>2)return false;continue}
+      if(strict||p.k==='NQ'||p.l<3)return false;
     }
     return true;
   };
+  const val=(s,fin)=>{const P=analyze(s).pairs;return (fin?rate(s,G).s:beamScore(s,G))+profScore(P,F,n0)};
   let beam=[pre];
   for(let i=0;i<m;i++){
     const last=i===m-1,nx=[];
     beam.forEach(s=>digs.forEach(c=>{
       const ns=s+c;if(last&&/[05]$/.test(ns)&&!tl)return;
       const full=last?ns+tl:ns;if(!fits(full,n0+m+(last?1:0)))return;
-      nx.push({s:ns,v:last?rate(full,goals).s:beamScore(ns,goals)});
+      nx.push({s:ns,v:val(full,last)});
     }));
     nx.sort((a,b)=>b.v-a.v);beam=nx.slice(0,B).map(x=>x.s);
     if(!beam.length)break;
   }
   const out=[];
   beam.map(s=>s+tl).forEach(s=>{
-    const R=rate(s,goals);if(!R.ok||!R.P.length)return;
-    const bad=R.P.some((p,i)=>p.ib>=n0&&p.ib<=n0+m&&!ST[p.k].g&&!(p.k!=='NQ'&&[R.P[i-1],R.P[i+1]].some(q=>q&&CHE[p.k].includes(q.k))));
+    const R=rate(s,G);if(!R.ok||!R.P.length)return;
+    const bad=R.P.some((p,i)=>p.ib>=n0&&p.ib<=n0+m&&!ST[p.k].g&&!(p.k==='NQ'?F.talent.has('NQ'):[R.P[i-1],R.P[i+1]].some(q=>q&&CHE[p.k].includes(q.k))));
     if(bad)return;
-    out.push({s,R,score:R.s});
+    out.push({s,R,score:R.s+profScore(R.P,F,n0)});
   });
   out.sort((a,b)=>b.score-a.score);
+  const hasAll=out.filter(x=>F.goals.every(k=>x.R.P.some(p=>p.k===k)));
+  const pool=hasAll.length?hasAll:out;
   const dist=(a,b)=>{let n=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])n++;return n};
-  const pick=[];for(const x of out){if(pick.every(y=>dist(y.s,x.s)>=Math.min(3,Math.max(1,m))))pick.push(x);if(pick.length>=8)break}
-  return {pre,tl,m,list:pick,prefix:analyze(pre).pairs};
+  const pick=[];for(const x of pool){if(pick.every(y=>dist(y.s,x.s)>=Math.min(3,Math.max(1,m))))pick.push(x);if(pick.length>=8)break}
+  return {pre,tl,m,list:pick,prefix:analyze(pre).pairs,F,full:hasAll.length>0};
+}
+const NETS={
+  viettel:{n:'Viettel',p:['032','033','034','035','036','037','038','039','086','095','096','097','098'],moi:['095']},
+  vina:{n:'Vinaphone',p:['081','082','083','084','085','088','091','094'],moi:[]},
+  mobi:{n:'Mobifone',p:['070','076','077','078','079','089','090','093'],moi:[]}
+};
+function designMany(pres,o){
+  const all=[],per={};let err=null;
+  pres.forEach(pre=>{const r=designSim({...o,pre,B:pres.length>1?250:600});if(r.err){err=r;return}per[r.pre]=r;r.list.forEach(x=>all.push({...x,pre:r.pre,tl:r.tl,m:r.m}))});
+  all.sort((a,b)=>(per[b.pre].full&&b.full!==false?1:0)-(per[a.pre].full&&a.full!==false?1:0)||b.score-a.score);
+  const dist=(a,b)=>{if(a.length!==b.length)return 99;let n=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])n++;return n};
+  const cnt={},pick=[];
+  for(const x of all){if(pres.length>1&&(cnt[x.pre]||0)>=2)continue;if(pick.some(y=>dist(y.s,x.s)<3))continue;pick.push(x);cnt[x.pre]=(cnt[x.pre]||0)+1;if(pick.length>=8)break}
+  return {list:pick,per,err};
 }
 </script>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const TKDEF={pre:'09',len:10,goals:['TY'],hung:'cat',z:'0',tail:'',avoid:''};
+const TKDEF={have:[],conc:[],net:'viettel',pres:['032','033','034','035','036','037','038','039','086','095','096','097','098'],pre:'0912',len:10,goals:['TY'],hung:'cat',z:'0',tail:'',avoid:''};
 const state={num:'0555 868 139',kh:'',coach:'',goal:'',note:'',rec:'',cmp:'0555 868 139\n0555 153 694\n0555 103 172',mode:'sao',score:0,total:0,streak:0,q:null,sel:13,hl:'',chan:'24224',chMax:1,chGoal:'',chLock:0,tk:{...TKDEF}};
 const hot=window.claude?.hot;
 const LS='bat-cuc-linh-so-v1',KEEP=['num','cmp','kh','coach','goal','note','rec','mode','score','total','streak','sel','hl','chan','chMax','chGoal','chLock','tk'];
@@ -840,7 +906,7 @@ const insHTML=(s,ins)=>{const I=new Set(ins);return [...s].map((c,i)=>I.has(i)?`
 const insDesc=x=>{const g=[];x.ins.forEach(i=>{const t=g[g.length-1];if(t&&t.e===i-1)t.e=i;else g.push({b:i,e:i})});return 'Chèn '+g.map(t=>`${x.s.slice(t.b,t.e+1)} giữa ${x.s[t.b-1]} và ${x.s[t.e+1]}`).join(', ')};
 function candCard(x,o){
   const P=x.R.P,last=P[P.length-1],cat=x.R.cat,h=P.length-cat;
-  return `<article class="cand">${o.badge?`<div><span class="badge">${o.badge}</span></div>`:''}<div class="cnum">${o.num}</div><div class="cm">${o.meta?o.meta+' · ':''}${cat} cát · ${h} hung · cặp cuối ${ptxt(last)} ${nm(last.k)}</div>${pchips(P)}<ul>${h?hlines(P):'<li>Toàn bộ các cặp là cát tinh.</li>'}</ul><div class="acts"><button type="button" class="pri" data-act="luan" data-v="${x.s}">Luận số này</button><button type="button" data-act="cmp" data-v="${x.s}">Thêm vào So sánh</button></div></article>`;
+  return `<article class="cand">${o.badge?`<div><span class="badge">${o.badge}</span></div>`:''}<div class="cnum">${o.num}</div><div class="cm">${o.meta?o.meta+' · ':''}${cat} cát · ${h} hung · cặp cuối ${ptxt(last)} ${nm(last.k)}</div>${pchips(P)}${o.prof?`<ul class="prof">${o.prof}</ul>`:''}<ul>${h?hlines(P):'<li>Toàn bộ các cặp là cát tinh.</li>'}</ul><div class="acts"><button type="button" class="pri" data-act="luan" data-v="${x.s}">Luận số này</button><button type="button" data-act="cmp" data-v="${x.s}">Thêm vào So sánh</button></div></article>`;
 }
 function renderChan(){
   const out=$('chres'),res=chanSearch(state.chan,{max:state.chMax,goal:state.chGoal,lock:state.chLock});
@@ -855,31 +921,62 @@ function renderChan(){
   const lv=[...new Set(L.map(x=>x.added))].slice(0,3);
   out.innerHTML=diag+lv.map((a,gi)=>{const items=L.filter(x=>x.added===a).slice(0,gi?2:3);return `<h3 class="grp">${a?`Chèn ${a} chữ số`:'Giữ nguyên'}${gi?'':' · ít chèn nhất'}</h3><div class="cands">${items.map((x,i)=>candCard(x,{badge:!gi&&!i?'Đề xuất':'',num:insHTML(x.s,x.ins),meta:a?insDesc(x):'Giữ nguyên'})).join('')}</div>`}).join('');
 }
+function profUI(){
+  const t=state.tk,b=(id,arr,sel,sub)=>{$(id).innerHTML=arr.map(([v,txt,k])=>`<button type="button" data-v="${v}" aria-pressed="${sel.includes(v)}" style="${sv(k||v)}">${txt}<small><i></i>${sub(k||v)}</small></button>`).join('')};
+  b('tkGoals',GOALS,t.goals,k=>ST[k].g?nm(k):nm(k)+' · đặc thù');
+  b('tkHave',HAVES,t.have,k=>nm(k));
+  b('tkConc',CONC.map(c=>[c.id,c.t,c.b]),t.conc,k=>'bổ trợ '+nm(k));
+}
+function profLines(x,F,n0){
+  const P=x.R.P,Dp=P.filter(p=>p.ib>=n0),L=[];
+  F.goals.forEach(k=>{const n=P.filter(p=>p.k===k).length;if(n)L.push(`<b>Kích phát ${nm(k)}</b> ×${n}${P[P.length-1].k===k?', ở cặp cuối':''}`)});
+  const i=Dp.findIndex((p,j)=>Dp[j+1]&&p.k!==Dp[j+1].k&&ST[Dp[j+1].k].g&&F.have.includes(p.k)&&F.goals.includes(Dp[j+1].k));
+  if(i>=0){const a=Dp[i],c=Dp[i+1],cb=combo(a.k,c.k);L.push(`<b>Năng lực → kích phát:</b> ${ptxt(a)} ${nm(a.k)} → ${ptxt(c)} ${nm(c.k)}${cb.t?'. '+cb.t:''}`)}
+  F.cs.forEach(c=>{const n=P.filter(p=>p.k===c.b).length;if(n)L.push(`<b>${c.t}:</b> bổ trợ bằng ${nm(c.b)} ×${n}`)});
+  return L.map(t=>`<li>${t}</li>`).join('');
+}
+function presUI(){
+  const t=state.tk,N=NETS[t.net],box=$('tkPres');
+  $('tkPre').hidden=t.net!=='khac';box.hidden=t.net==='khac';
+  if(!N)return;
+  const star=x=>{const P=analyze(x).pairs;return P.length?nm(P[P.length-1].k):'nối qua '+x.slice(-1)};
+  box.innerHTML=N.p.map(x=>`<button type="button" data-v="${x}" aria-pressed="${t.pres.includes(x)}">${x}<small>${star(x)}${N.moi.includes(x)?' · mới':''}</small></button>`).join('')+`<button type="button" class="all" data-all="1">${N.p.every(x=>t.pres.includes(x))?'Bỏ chọn tất cả':'Chọn tất cả đầu số '+N.n}</button>`;
+}
 function renderDesign(){
-  const t=state.tk,out=$('tkres');
+  const t=state.tk,out=$('tkres'),N=NETS[t.net];
+  profUI();presUI();
+  const pres=N?t.pres.filter(x=>N.p.includes(x)):[t.pre];
+  if(!pres.length||!toDigits(pres[0]).d){out.innerHTML='<p class="empty" style="margin-top:18px">Chọn ít nhất một đầu số ở câu 1.</p>';return}
   if(!t.goals.length){out.innerHTML='<p class="empty" style="margin-top:18px">Chọn ít nhất một lĩnh vực ưu tiên ở câu 3.</p>';return}
-  const r=designSim({pre:t.pre,len:t.len,goals:t.goals,hung:t.hung,z05:t.z==='1',tail:t.tail,avoid:t.avoid});
-  if(r.err){out.innerHTML=`<p class="empty" style="margin-top:18px">Đầu số và đuôi số đã dài ${r.pre.length+r.tl.length} chữ số, vượt tổng ${t.len} chữ số ở câu 2.</p>`;return}
-  const pf=r.prefix.length?`Đầu số ${r.pre} có sẵn ${r.prefix.map(p=>`${ptxt(p)} ${nm(p.k)}`).join(', ')}${r.prefix.some(p=>!ST[p.k].g)?'; app bổ sung sao chế cho hung tinh của đầu số':''}.`:'';
-  const head=`<div class="diag" style="background:var(--bg);margin-top:18px"><p><b>Khung số:</b> ${r.pre||'không đầu số'} + ${r.m} chữ số thiết kế${r.tl?` + đuôi ${r.tl}`:''} = ${r.pre.length+r.m+r.tl.length} chữ số · ưu tiên ${t.goals.map(nm).join(', ')}</p>${pf?`<p class="note">${pf}</p>`:''}</div>`;
-  if(!r.list.length){out.innerHTML=head+'<p class="empty">Các lựa chọn hiện tại chưa dựng được dãy phù hợp. Thử mức "Hung tinh nhẹ có sao chế liền kề" ở câu 4, bớt chữ số cần tránh hoặc đổi đuôi số.</p>';return}
-  const numH=s=>`${r.pre?`<s>${r.pre}</s>`:''}${s.slice(r.pre.length,s.length-r.tl.length)}${r.tl?`<s>${r.tl}</s>`:''}`;
-  out.innerHTML=head+`<div class="cands">${r.list.map((x,i)=>candCard(x,{badge:i?'':'Điểm cao nhất',num:numH(x.s),meta:''})).join('')}</div>`;
+  const o={len:t.len,goals:t.goals,have:t.have,conc:t.conc,hung:t.hung,z05:t.z==='1',tail:t.tail,avoid:t.avoid},F=profileOf(o);
+  const R=designMany(pres,o);
+  if(R.err){out.innerHTML=`<p class="empty" style="margin-top:18px">Đầu số và đuôi số đã dài ${R.err.pre.length+R.err.tl.length} chữ số, vượt tổng ${t.len} chữ số ở câu 2.</p>`;return}
+  const any=Object.values(R.per)[0],tl=any?any.tl:'',m=any?any.m:0;
+  const netTxt=N?`${N.n}, ${pres.length===N.p.length?'tất cả':pres.length} đầu số${pres.length<=4?' ('+pres.join(', ')+')':''}`:`đầu số ${toDigits(t.pre).d}`;
+  const hp=pres.map(x=>({x,P:analyze(toDigits(x).d).pairs})).filter(o=>o.P.some(p=>!ST[p.k].g));
+  const pf=!N&&any&&any.prefix.length?`Đầu số ${any.pre} có sẵn ${any.prefix.map(p=>`${ptxt(p)} ${nm(p.k)}`).join(', ')}${hp.length?'; app bổ sung sao chế cho hung tinh của đầu số':''}.`:N&&hp.length?`${hp.length} đầu số có cặp hung tinh sẵn (${hp.map(o=>o.x).join(', ')}); app bổ sung sao chế cho các đầu số này và xếp đầu số thuận hơn lên trước.`:'';
+  const moi=N&&N.moi.some(x=>pres.includes(x))?`<p class="note">095 là đầu số Viettel mới nhận qua đấu giá (7/2026); kiểm tra đầu số này đã mở bán trước khi tư vấn.</p>`:'';
+  const prof=`<p><b>Hồ sơ khách:</b> kích phát ${F.goals.map(nm).join(', ')}${F.have.length?` · năng lực ${F.have.map(nm).join(', ')}`:''}${F.cs.length?` · quan tâm: ${F.cs.map(c=>c.t.toLowerCase()).join('; ')}`:''}</p>${F.clash.length?`<p class="note">${[...new Set(F.clash)].map(nm).join(', ')} trùng với vấn đề quan tâm; app dành ưu tiên cho vấn đề quan tâm.</p>`:''}`;
+  const head=`<div class="diag" style="background:var(--bg);margin-top:18px">${prof}<p><b>Khung số:</b> ${netTxt} + ${m} chữ số thiết kế${tl?` + đuôi ${tl}`:''} = ${t.len} chữ số</p>${pf?`<p class="note">${pf}</p>`:''}${moi}</div>`;
+  if(!R.list.length){out.innerHTML=head+'<p class="empty">Các lựa chọn hiện tại chưa dựng được dãy phù hợp. Thử mức "Hung tinh nhẹ có sao chế liền kề" ở câu 4, thêm đầu số, bớt chữ số cần tránh hoặc đổi đuôi số.</p>';return}
+  const numH=x=>`<s>${x.pre}</s>${x.s.slice(x.pre.length,x.s.length-x.tl.length)}${x.tl?`<s>${x.tl}</s>`:''}`;
+  out.innerHTML=head+`<div class="cands">${R.list.map((x,i)=>candCard(x,{badge:i?'':'Điểm cao nhất',num:numH(x),meta:N?`${N.n} · đầu ${x.pre}`:'',prof:profLines(x,F,x.pre.length)})).join('')}</div>`;
 }
 function segs(){
   const set=(id,f)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',f(b.dataset.v)));
   set('chMax',v=>+v===state.chMax);set('chGoal',v=>v===state.chGoal);
-  set('tkGoals',v=>state.tk.goals.includes(v));set('tkHung',v=>v===state.tk.hung);set('tkZ',v=>v===state.tk.z);
+  set('tkGoals',v=>state.tk.goals.includes(v));set('tkNet',v=>v===state.tk.net);set('tkHung',v=>v===state.tk.hung);set('tkZ',v=>v===state.tk.z);
 }
 function chanAll(){
-  state.tk={...TKDEF,...(state.tk||{})};if(!Array.isArray(state.tk.goals))state.tk.goals=[...TKDEF.goals];
+  state.tk={...TKDEF,...(state.tk||{})};if(!Array.isArray(state.tk.goals))state.tk.goals=[...TKDEF.goals];if(!state.tk.net||!(state.tk.net in NETS||state.tk.net==='khac')){state.tk.net='viettel'}if(!Array.isArray(state.tk.pres))state.tk.pres=[...TKDEF.pres];['have','conc'].forEach(k=>{if(!Array.isArray(state.tk[k]))state.tk[k]=[]});if(state.tk.pre==='09')state.tk.pre=TKDEF.pre;
   state.chMax=state.chMax===2?2:1;state.chLock=Math.max(0,+state.chLock||0);
   $('chnum').value=state.chan;$('chLock').value=state.chLock;
   [['tkPre','pre'],['tkLen','len'],['tkTail','tail'],['tkAvoid','avoid']].forEach(([i,k])=>{$(i).value=state.tk[k]});
   segs();renderChan();renderDesign();
 }
 const deb=(f,ms)=>{let t=0;return()=>{clearTimeout(t);t=setTimeout(f,ms)}};
-const chanR=deb(renderChan,180),tkR=deb(renderDesign,180);
+const chanR=deb(renderChan,180),tkR=deb(renderDesign,120);
+const tkSoon=()=>{profUI();presUI();segs();tkR()};
 
 function all(){$('num').value=state.num;$('cmp').value=state.cmp;['kh','coach','goal','note','rec'].forEach(i=>{$(i).value=state[i]||''});result();compare();renderReport();chips();matrix();quiz();chanAll()}
 
@@ -889,8 +986,13 @@ $('chLock').addEventListener('input',e=>{state.chLock=Math.max(0,Math.min(15,+e.
 $('chMax').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.chMax=+b.dataset.v;segs();renderChan();save()});
 $('chGoal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.chGoal=b.dataset.v;segs();renderChan();save()});
 [['tkPre','pre'],['tkLen','len'],['tkTail','tail'],['tkAvoid','avoid']].forEach(([i,k])=>$(i).addEventListener('input',e=>{state.tk[k]=k==='len'?(+e.target.value||0):e.target.value;tkR();save()}));
-$('tkGoals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=state.tk.goals,v=b.dataset.v,i=g.indexOf(v);if(i>=0)g.splice(i,1);else{g.push(v);if(g.length>2)g.shift()}segs();renderDesign();save()});
-[['tkHung','hung'],['tkZ','z']].forEach(([i,k])=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.tk[k]=b.dataset.v;segs();renderDesign();save()}));
+$('tkGoals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=state.tk.goals,v=b.dataset.v,i=g.indexOf(v);if(i>=0)g.splice(i,1);else{g.push(v);if(g.length>2)g.shift()}segs();tkSoon();save()});
+[['tkHave','have',3],['tkConc','conc',3]].forEach(([id,k,mx])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=state.tk[k],v=b.dataset.v,i=g.indexOf(v);if(i>=0)g.splice(i,1);else{g.push(v);if(g.length>mx)g.shift()}tkSoon();save()}));
+$('tkNet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===state.tk.net)return;state.tk.net=b.dataset.v;if(NETS[b.dataset.v])state.tk.pres=[...NETS[b.dataset.v].p];segs();tkSoon();save()});
+$('tkPres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const N=NETS[state.tk.net];if(!N)return;let P=state.tk.pres.filter(x=>N.p.includes(x));
+  if(b.dataset.all)P=N.p.every(x=>P.includes(x))?[]:[...N.p];else{const v=b.dataset.v;P=P.includes(v)?P.filter(x=>x!==v):[...P,v]}
+  state.tk.pres=N.p.filter(x=>P.includes(x));tkSoon();save()});
+[['tkHung','hung'],['tkZ','z']].forEach(([i,k])=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.tk[k]=b.dataset.v;segs();tkSoon();save()}));
 ['chres','tkres'].forEach(id=>$(id).addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;const v=b.dataset.v;
   if(b.dataset.act==='luan'){state.num=v;$('num').value=v;result();renderReport();save();location.hash='#luan';return}
