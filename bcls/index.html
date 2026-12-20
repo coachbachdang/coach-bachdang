@@ -410,6 +410,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 <style id="sheetcss"></style>
 <style>
 #baocao{background:var(--panel)}
+#propBox{margin:16px 0 4px}#propBox .pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}#propBox .pl span{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 12px;font-weight:600}#propBox .pl button{min-height:34px;width:34px;padding:0;border-radius:50%;border:0;background:var(--panel)}
 .rf2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0}
 .rf2 label{display:block;font-weight:600;margin-bottom:4px;font-size:15px}
 .rf2 input,.rf2 textarea{width:100%;font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -430,6 +431,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
     <div class="wide"><label for="note">Nhận định của coach</label><textarea id="note" rows="3" placeholder="2–3 câu khẳng định, gắn sao nổi bật với mục tiêu của khách"></textarea></div>
     <div class="wide"><label for="rec">Khuyến nghị, mỗi dòng một ý</label><textarea id="rec" rows="3" placeholder="Ví dụ: Giữ số hiện tại và đặt mục tiêu tích lũy hằng tháng"></textarea></div>
   </div>
+  <div id="propBox"></div>
   <div class="ract"><button id="bPdf" class="pri" hidden>Tải PDF</button><button id="bHtml" hidden>Tải bản HTML để in</button><button id="bPrint" hidden>In báo cáo</button><button id="bCopy">Sao chép nội dung</button><button id="bClear">Xóa thông tin khách</button><span class="note" id="repMsg"></span></div>
   <div id="pv"><div id="scaler"><div class="sheet" id="sheet"></div></div></div>
 </div></section>
@@ -622,14 +624,14 @@ function chanSearch(raw,o={}){
 const GOALS=[['TY','Tài chính, hôn nhân'],['SK','Quý nhân, các mối quan hệ'],['DN','Sự nghiệp, lãnh đạo'],['PV','Ổn định, tích lũy'],['HH','Ăn nói, bán hàng, giảng dạy'],['LS','Giao tiếp, dịch vụ, thẩm mỹ'],['NQ','Sáng tạo, ý tưởng, đổi mới'],['TM','Quyết đoán, dám đầu tư']];
 const HAVES=[['TY','Biết kiếm tiền, tài chính vững'],['SK','Quan hệ rộng, được quý mến'],['DN','Chuyên môn, trách nhiệm, quản lý'],['PV','Kiên nhẫn, cẩn thận'],['HH','Ăn nói lưu loát'],['LS','Tinh tế, giao tiếp khéo'],['NQ','Nhanh trí, nhiều ý tưởng'],['TM','Quyết đoán, dám làm']];
 const CONC=[
-  {id:'giutien',t:'Tiền vào rồi ra, khó giữ tiền',a:'TM',b:'TY'},
-  {id:'thiphi',t:'Thị phi, mâu thuẫn, lời ra tiếng vào',a:'HH',b:'SK'},
-  {id:'bienDong',t:'Hay thay đổi, thiếu ổn định',a:'NQ',b:'PV'},
-  {id:'camxuc',t:'Cảm xúc thất thường, tình cảm vướng mắc',a:'LS',b:'DN'},
-  {id:'quynhan',t:'Ít quý nhân, thiếu người nâng đỡ',a:'',b:'SK'},
-  {id:'congviec',t:'Công việc chững lại, chưa có vị trí',a:'',b:'DN'},
-  {id:'thunhap',t:'Thu nhập bấp bênh',a:'',b:'TY'},
-  {id:'tichluy',t:'Thiếu kiên trì, khó tích lũy',a:'',b:'PV'}];
+  {id:'giutien',pos:'Giữ tiền và tích lũy vững',t:'Tiền vào rồi ra, khó giữ tiền',a:'TM',b:'TY'},
+  {id:'thiphi',pos:'Giao tiếp hài hòa, được thấu hiểu',t:'Thị phi, mâu thuẫn, lời ra tiếng vào',a:'HH',b:'SK'},
+  {id:'bienDong',pos:'Nhịp sống ổn định',t:'Hay thay đổi, thiếu ổn định',a:'NQ',b:'PV'},
+  {id:'camxuc',pos:'Cảm xúc an yên, tình cảm rõ ràng',t:'Cảm xúc thất thường, tình cảm vướng mắc',a:'LS',b:'DN'},
+  {id:'quynhan',pos:'Có thêm quý nhân nâng đỡ',t:'Ít quý nhân, thiếu người nâng đỡ',a:'',b:'SK'},
+  {id:'congviec',pos:'Sự nghiệp có vị trí xứng đáng',t:'Công việc chững lại, chưa có vị trí',a:'',b:'DN'},
+  {id:'thunhap',pos:'Thu nhập đều và tăng',t:'Thu nhập bấp bênh',a:'',b:'TY'},
+  {id:'tichluy',pos:'Kiên trì, tích lũy bền',t:'Thiếu kiên trì, khó tích lũy',a:'',b:'PV'}];
 function profileOf(o){
   const goals=(o.goals||[]).slice(0,2),have=(o.have||[]).slice(0,3),cs=CONC.filter(c=>(o.conc||[]).includes(c.id));
   const avoidS=new Set(cs.map(c=>c.a).filter(Boolean)),boost=[...new Set(cs.map(c=>c.b))];
@@ -709,9 +711,9 @@ function designMany(pres,o){
 {
 const $=id=>document.getElementById(id);
 const TKDEF={have:[],conc:[],net:'viettel',pres:['032','033','034','035','036','037','038','039','086','095','096','097','098'],pre:'0912',len:10,goals:['TY'],hung:'cat',z:'0',tail:'',avoid:''};
-const state={num:'0555 868 139',kh:'',coach:'',goal:'',note:'',rec:'',cmp:'0555 868 139\n0555 153 694\n0555 103 172',mode:'sao',score:0,total:0,streak:0,q:null,sel:13,hl:'',chan:'24224',chMax:1,chGoal:'',chLock:0,tk:{...TKDEF}};
+const state={num:'0555 868 139',kh:'',coach:'',goal:'',note:'',rec:'',cmp:'0555 868 139\n0555 153 694\n0555 103 172',mode:'sao',score:0,total:0,streak:0,q:null,sel:13,hl:'',chan:'24224',chMax:1,chGoal:'',chLock:0,tk:{...TKDEF},props:[]};
 const hot=window.claude?.hot;
-const LS='bat-cuc-linh-so-v1',KEEP=['num','cmp','kh','coach','goal','note','rec','mode','score','total','streak','sel','hl','chan','chMax','chGoal','chLock','tk'];
+const LS='bat-cuc-linh-so-v1',KEEP=['num','cmp','kh','coach','goal','note','rec','mode','score','total','streak','sel','hl','chan','chMax','chGoal','chLock','tk','props','prof'];
 let lsT=0;
 const save=()=>{try{hot?.snapshot?.(()=>({...state,y:window.scrollY}))}catch(e){}clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,state[k]]))))}catch(e){}},400)};
 const bars=l=>`<svg class="bars" viewBox="0 0 20 16" aria-hidden="true">${[0,1,2,3].map(i=>`<rect x="${i*5.3}" y="${12-i*4}" width="3.6" height="${4+i*4}" rx="1" fill="currentColor" opacity="${i<5-l?1:.3}"/>`).join('')}</svg>`;
@@ -820,8 +822,22 @@ function reportHTML(){
   const recs=String(state.rec||'').split('\n').map(s=>s.trim()).filter(Boolean);
   const rec=recs.length?`<div class="keep"><h2>Khuyến nghị</h2><ol>${recs.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:'';
   const foot=`<div class="rf">Diễn giải dựa trên sách <i>Luận Giải Số Điện Thoại theo phương pháp Bát Cực Linh Số</i> (Thẩm Lập Minh, Xích Long Tử biên dịch) và các tài liệu tham khảo về năng lượng số. Báo cáo là một góc nhìn tham khảo theo truyền thống phương Đông; mọi quyết định thuộc về anh/chị.</div>`;
-  const tail=[ch,balh,note,rec].filter(Boolean),lastSec=tail.pop()||'';
+  const tail=[ch,balh,propsHTML(),note,rec].filter(Boolean),lastSec=tail.pop()||'';
   return head+goal+over+tb+str+tail.join('')+`<div class="keep">${lastSec}${foot}</div>`;
+}
+function propsHTML(){
+  const L=(state.props||[]).filter(x=>analyze(toDigits(x.s).d).pairs.length);
+  if(!L.length)return '';
+  const pf=state.prof&&L.some(x=>x.src==='tk')?state.prof:null;
+  const prof=pf?`<p><b>Hồ sơ của anh/chị:</b> lĩnh vực cần kích phát ${pf.goals.map(k=>(GOALS.find(g=>g[0]===k)||[k,nm(k)])[1].toLowerCase()).join('; ')}${pf.have.length?` · năng lực sẵn có: ${pf.have.map(k=>(HAVES.find(g=>g[0]===k)||[k,nm(k)])[1].toLowerCase()).join('; ')}`:''}${pf.conc.length?` · hướng đến: ${CONC.filter(c=>pf.conc.includes(c.id)).map(c=>c.pos.toLowerCase()).join('; ')}`:''}.</p>`:'';
+  const rows=L.map(x=>{const d=toDigits(x.s).d,P=analyze(d).pairs,cnt={};P.forEach(p=>{cnt[p.k]=(cnt[p.k]||0)+1});
+    const cat=P.filter(p=>ST[p.k].g).length,top=K.filter(k=>cnt[k]&&ST[k].g).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2),last=P[P.length-1];
+    return `<tr><td><b>${esc(x.s)}</b>${x.i?`<br><span class="rs">${esc(x.i)}</span>`:''}</td><td>${cat}/${P.length} cặp cát tinh</td><td style="white-space:nowrap">${top.map(k=>`<i class="sw" style="background:${ST[k].c}"></i>${nm(k)} ×${cnt[k]}`).join('<br>')}</td><td>${ptxt(last)} ${nm(last.k)}: ${CLV[last.k].toLowerCase()}</td></tr>`}).join('');
+  return `<div class="keep"><h2>Phương án số đề xuất</h2>${prof}<table class="rt"><thead><tr><th>Số</th><th>Cát tinh</th><th>Sao chủ đạo</th><th>Cặp cuối</th></tr></thead><tbody>${rows}</tbody></table><p class="rs" style="margin-top:6px">Các phương án đều có đủ sao đồng hành cân bằng theo quy luật khắc chế của sách.</p></div>`;
+}
+function propList(){
+  const L=state.props||[],box=$('propBox');if(!box)return;
+  box.innerHTML=L.length?`<b>Phương án số đưa vào báo cáo</b><div class="pl">${L.map((x,i)=>`<span>${esc(x.s)}<button type="button" data-i="${i}" aria-label="Bỏ ${esc(x.s)} khỏi báo cáo">×</button></span>`).join('')}</div>`:'<p class="note" style="margin:0">Bấm “Đưa vào báo cáo” ở tab Chấn số hoặc Thiết kế sim để thêm phương án số vào báo cáo.</p>';
 }
 function renderReport(){
   const h=reportHTML();$('sheet').innerHTML=h;fitSheet();
@@ -906,7 +922,7 @@ const insHTML=(s,ins)=>{const I=new Set(ins);return [...s].map((c,i)=>I.has(i)?`
 const insDesc=x=>{const g=[];x.ins.forEach(i=>{const t=g[g.length-1];if(t&&t.e===i-1)t.e=i;else g.push({b:i,e:i})});return 'Chèn '+g.map(t=>`${x.s.slice(t.b,t.e+1)} giữa ${x.s[t.b-1]} và ${x.s[t.e+1]}`).join(', ')};
 function candCard(x,o){
   const P=x.R.P,last=P[P.length-1],cat=x.R.cat,h=P.length-cat;
-  return `<article class="cand">${o.badge?`<div><span class="badge">${o.badge}</span></div>`:''}<div class="cnum">${o.num}</div><div class="cm">${o.meta?o.meta+' · ':''}${cat} cát · ${h} hung · cặp cuối ${ptxt(last)} ${nm(last.k)}</div>${pchips(P)}${o.prof?`<ul class="prof">${o.prof}</ul>`:''}<ul>${h?hlines(P):'<li>Toàn bộ các cặp là cát tinh.</li>'}</ul><div class="acts"><button type="button" class="pri" data-act="luan" data-v="${x.s}">Luận số này</button><button type="button" data-act="cmp" data-v="${x.s}">Thêm vào So sánh</button></div></article>`;
+  return `<article class="cand">${o.badge?`<div><span class="badge">${o.badge}</span></div>`:''}<div class="cnum">${o.num}</div><div class="cm">${o.meta?o.meta+' · ':''}${cat} cát · ${h} hung · cặp cuối ${ptxt(last)} ${nm(last.k)}</div>${pchips(P)}${o.prof?`<ul class="prof">${o.prof}</ul>`:''}<ul>${h?hlines(P):'<li>Toàn bộ các cặp là cát tinh.</li>'}</ul><div class="acts"><button type="button" class="pri" data-act="luan" data-v="${x.s}">Luận số này</button><button type="button" data-act="cmp" data-v="${x.s}">Thêm vào So sánh</button><button type="button" data-act="rep" data-v="${x.s}" data-i="${esc(o.info||'')}" ${(state.props||[]).some(y=>y.s===x.s)?'disabled':''}>${(state.props||[]).some(y=>y.s===x.s)?'Đã có trong báo cáo':'Đưa vào báo cáo'}</button></div></article>`;
 }
 function renderChan(){
   const out=$('chres'),res=chanSearch(state.chan,{max:state.chMax,goal:state.chGoal,lock:state.chLock});
@@ -919,7 +935,7 @@ function renderChan(){
   const L=res.ok;
   if(!L.length){out.innerHTML=diag+`<p class="empty">Thiết lập hiện tại chưa ra phương án đủ sao chế. Chọn chèn tối đa 2 chữ số mỗi khe${state.chLock?' hoặc giữ ít chữ số đầu hơn':''}.</p>`;return}
   const lv=[...new Set(L.map(x=>x.added))].slice(0,3);
-  out.innerHTML=diag+lv.map((a,gi)=>{const items=L.filter(x=>x.added===a).slice(0,gi?2:3);return `<h3 class="grp">${a?`Chèn ${a} chữ số`:'Giữ nguyên'}${gi?'':' · ít chèn nhất'}</h3><div class="cands">${items.map((x,i)=>candCard(x,{badge:!gi&&!i?'Đề xuất':'',num:insHTML(x.s,x.ins),meta:a?insDesc(x):'Giữ nguyên'})).join('')}</div>`}).join('');
+  out.innerHTML=diag+lv.map((a,gi)=>{const items=L.filter(x=>x.added===a).slice(0,gi?2:3);return `<h3 class="grp">${a?`Chèn ${a} chữ số`:'Giữ nguyên'}${gi?'':' · ít chèn nhất'}</h3><div class="cands">${items.map((x,i)=>candCard(x,{badge:!gi&&!i?'Đề xuất':'',num:insHTML(x.s,x.ins),meta:a?insDesc(x):'Giữ nguyên',info:a?`Chấn từ số ${res.d}, thêm ${x.ins.map(i=>x.s[i]).join(', ')}`:`Số ${res.d} giữ nguyên`})).join('')}</div>`}).join('');
 }
 function profUI(){
   const t=state.tk,b=(id,arr,sel,sub)=>{$(id).innerHTML=arr.map(([v,txt,k])=>`<button type="button" data-v="${v}" aria-pressed="${sel.includes(v)}" style="${sv(k||v)}">${txt}<small><i></i>${sub(k||v)}</small></button>`).join('')};
@@ -960,7 +976,7 @@ function renderDesign(){
   const head=`<div class="diag" style="background:var(--bg);margin-top:18px">${prof}<p><b>Khung số:</b> ${netTxt} + ${m} chữ số thiết kế${tl?` + đuôi ${tl}`:''} = ${t.len} chữ số</p>${pf?`<p class="note">${pf}</p>`:''}${moi}</div>`;
   if(!R.list.length){out.innerHTML=head+'<p class="empty">Các lựa chọn hiện tại chưa dựng được dãy phù hợp. Thử mức "Hung tinh nhẹ có sao chế liền kề" ở câu 4, thêm đầu số, bớt chữ số cần tránh hoặc đổi đuôi số.</p>';return}
   const numH=x=>`<s>${x.pre}</s>${x.s.slice(x.pre.length,x.s.length-x.tl.length)}${x.tl?`<s>${x.tl}</s>`:''}`;
-  out.innerHTML=head+`<div class="cands">${R.list.map((x,i)=>candCard(x,{badge:i?'':'Điểm cao nhất',num:numH(x),meta:N?`${N.n} · đầu ${x.pre}`:'',prof:profLines(x,F,x.pre.length)})).join('')}</div>`;
+  out.innerHTML=head+`<div class="cands">${R.list.map((x,i)=>candCard(x,{badge:i?'':'Điểm cao nhất',num:numH(x),meta:N?`${N.n} · đầu ${x.pre}`:'',prof:profLines(x,F,x.pre.length),info:`Thiết kế theo hồ sơ${N?' · '+N.n:''}`,src:'tk'})).join('')}</div>`;
 }
 function segs(){
   const set=(id,f)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',f(b.dataset.v)));
@@ -978,7 +994,7 @@ const deb=(f,ms)=>{let t=0;return()=>{clearTimeout(t);t=setTimeout(f,ms)}};
 const chanR=deb(renderChan,180),tkR=deb(renderDesign,120);
 const tkSoon=()=>{profUI();presUI();segs();tkR()};
 
-function all(){$('num').value=state.num;$('cmp').value=state.cmp;['kh','coach','goal','note','rec'].forEach(i=>{$(i).value=state[i]||''});result();compare();renderReport();chips();matrix();quiz();chanAll()}
+function all(){$('num').value=state.num;$('cmp').value=state.cmp;['kh','coach','goal','note','rec'].forEach(i=>{$(i).value=state[i]||''});if(!Array.isArray(state.props))state.props=[];result();compare();propList();renderReport();chips();matrix();quiz();chanAll()}
 
 $('chnum').addEventListener('input',e=>{state.chan=e.target.value;chanR();save()});
 $('chFrom').addEventListener('click',()=>{state.chan=state.num;$('chnum').value=state.chan;renderChan();save()});
@@ -996,6 +1012,7 @@ $('tkPres').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 ['chres','tkres'].forEach(id=>$(id).addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;const v=b.dataset.v;
   if(b.dataset.act==='luan'){state.num=v;$('num').value=v;result();renderReport();save();location.hash='#luan';return}
+  if(b.dataset.act==='rep'){state.props=(state.props||[]).filter(y=>y.s!==v);state.props.push({s:v,i:b.dataset.i,src:id==='tkres'?'tk':'chan'});state.props=state.props.slice(-5);if(id==='tkres')state.prof={goals:[...state.tk.goals],have:[...state.tk.have],conc:[...state.tk.conc]};propList();renderReport();save();b.textContent='Đã có trong báo cáo';b.disabled=true;return}
   const L=String(state.cmp||'').split('\n').map(x=>x.trim()).filter(Boolean);
   if(!L.includes(v))L.push(v);state.cmp=L.slice(-6).join('\n');$('cmp').value=state.cmp;compare();save();
   b.textContent='Đã thêm vào So sánh';b.disabled=true;
@@ -1007,7 +1024,8 @@ $('bPdf').addEventListener('click',savePdf);$('bHtml').addEventListener('click',
 $('sheetcss').textContent=SHEETCSS;
 $('srcList').innerHTML=Object.entries(SRC).map(([k,[n,u]])=>`<li><b>${k}</b>${u?`<a href="${u}" target="_blank" rel="noopener">${n}</a>`:n}</li>`).join('');
 let pvW=0;const roPv=new ResizeObserver(()=>{const w=$('pv').clientWidth;if(w!==pvW){pvW=w;fitSheet()}});roPv.observe($('pv'));
-$('bClear').addEventListener('click',()=>{['kh','goal','note','rec'].forEach(i=>{state[i]='';$(i).value=''});renderReport();save();$('repMsg').textContent='Đã xóa thông tin khách trên máy này.'});
+$('propBox').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;state.props.splice(+b.dataset.i,1);propList();renderReport();renderChan();renderDesign();save()});
+$('bClear').addEventListener('click',()=>{['kh','goal','note','rec'].forEach(i=>{state[i]='';$(i).value=''});state.props=[];state.prof=null;propList();renderChan();renderDesign();renderReport();save();$('repMsg').textContent='Đã xóa thông tin khách trên máy này.'});
 const nativeSave=({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:filename.endsWith('.html')?'text/html;charset=utf-8':'application/octet-stream'});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return Promise.resolve({status:'saved'})};
 DL={save:nativeSave};$('bPdf').hidden=$('bHtml').hidden=$('bPrint').hidden=false;
 $('bPrint').addEventListener('click',()=>window.print());
