@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bát Cực Linh Số · Khu vực riêng</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4efe4;color:#1d1b16;font:16px/1.5 'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif}
+.box{width:100%;max-width:400px;background:#fffdf8;border-radius:20px;padding:28px 24px;box-shadow:0 10px 40px rgba(60,40,10,.12)}
+.mk{font:600 13px/1 serif;letter-spacing:.3em;color:#b3261e}
+h1{margin:10px 0 2px;font-size:26px}
+.sub{margin:0 0 20px;color:#6b6457;font-size:14.5px}
+label{display:block;font-weight:600;font-size:14.5px;margin:12px 0 6px}
+input[type=password],input[type=text]{width:100%;font-family:inherit;font-weight:600;font-size:17px;line-height:1.3;padding:12px 14px;border:2px solid #1d1b16;border-radius:12px;background:#fff;color:inherit;min-height:50px}
+input:focus{outline:3px solid rgba(179,38,30,.35);outline-offset:1px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin-top:14px}
+.chk input{width:20px;height:20px;accent-color:#b3261e}
+button{width:100%;margin-top:18px;min-height:50px;border:0;border-radius:12px;background:#b3261e;color:#fff;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+button[disabled]{opacity:.6}
+#msg{min-height:22px;margin:14px 0 0;font-size:14.5px;color:#b3261e}
+.note{font-size:13.5px;color:#6b6457;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="mk">八极灵数</div>
+  <h1>Bát Cực Linh Số</h1>
+  <p class="sub">Khu vực riêng · Coach Bạch Đằng</p>
+  <form id="f" novalidate hidden>
+    <div id="setupRow" hidden>
+      <label for="code">Mã khởi tạo (dùng một lần)</label>
+      <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+    </div>
+    <label for="pin" id="pinL">Mã truy cập</label>
+    <input id="pin" type="password" autocomplete="current-password" required>
+    <div id="pin2Row" hidden>
+      <label for="pin2">Nhập lại mã truy cập</label>
+      <input id="pin2" type="password" autocomplete="new-password">
+    </div>
+    <label class="chk"><input id="remember" type="checkbox" checked> Ghi nhớ trên thiết bị này</label>
+    <button id="go" type="submit">Mở app</button>
+    <p class="note" id="hint"></p>
+  </form>
+  <p id="msg" role="alert">Đang kiểm tra…</p>
+</main>
+<script>
+const API='/api/bcls',TK='bcls.tok',$=id=>document.getElementById(id);
+const getTok=()=>{try{return localStorage.getItem(TK)||sessionStorage.getItem(TK)}catch(e){return null}};
+const setTok=(t,keep)=>{try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);if(t)(keep?localStorage:sessionStorage).setItem(TK,t)}catch(e){}};
+async function call(b){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json()}
+function openApp(html){document.open();document.write(html);document.close()}
+let SETUP=false;
+function mode(setup){
+  SETUP=setup;$('f').hidden=false;$('setupRow').hidden=!setup;$('pin2Row').hidden=!setup;
+  $('pinL').textContent=setup?'Mã truy cập mới (tối thiểu 6 ký tự)':'Mã truy cập';
+  $('pin').autocomplete=setup?'new-password':'current-password';
+  $('go').textContent=setup?'Tạo mã và mở app':'Mở app';
+  $('hint').textContent=setup?'Lần đầu sử dụng: nhập mã khởi tạo rồi tự đặt mã truy cập riêng. Mã khởi tạo hết hiệu lực ngay sau bước này.':'';
+  $('msg').textContent='';(setup?$('code'):$('pin')).focus();
+}
+async function init(){
+  const t=getTok();
+  if(t){try{const j=await call({fn:'open',token:t});if(j.ok){openApp(j.data.html);return}}catch(e){}setTok(null)}
+  try{const s=await (await fetch(API,{cache:'no-store'})).json();
+    if(!s.db){$('msg').textContent='Website chưa kết nối kho dữ liệu, tạm thời chưa mở được app.';return}
+    mode(!s.setup);
+  }catch(e){$('msg').textContent='Chưa kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.'}
+}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();const msg=$('msg'),btn=$('go'),pin=$('pin').value;msg.textContent='';
+  if(SETUP&&pin!==$('pin2').value){msg.textContent='Hai lần nhập mã truy cập chưa khớp.';return}
+  btn.disabled=true;
+  try{
+    const j=await call(SETUP?{fn:'setup',code:$('code').value,pin}:{fn:'login',pin});
+    if(!j.ok){msg.textContent=j.error||'Chưa mở được app.';if(j.code==='exists')mode(false);return}
+    setTok(j.data.token,$('remember').checked);openApp(j.data.html);
+  }catch(err){msg.textContent='Chưa kết nối được máy chủ. Thử lại sau.'}
+  finally{btn.disabled=false}
+});
+init();
+</script>
+</body>
+</html>
