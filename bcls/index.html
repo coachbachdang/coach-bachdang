@@ -78,7 +78,7 @@ header svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(40p
   </svg>
 </header>
 <nav class="tabs" id="tabs" aria-label="Các phần của app"><div class="scroll" id="tabbar">
-  <a href="#luan" data-t="luan">Luận số</a><a href="#chanso" data-t="chanso">Chấn số</a><a href="#thietke" data-t="thietke">Thiết kế sim</a><a href="#laban" data-t="laban">La bàn</a><a href="#sosanh" data-t="sosanh">So sánh</a><a href="#baocao" data-t="baocao">Báo cáo in</a><span class="sep"></span><a href="#matran" data-t="matran">Ma trận 64 cặp</a><a href="#sao" data-t="sao">8 sao</a><a href="#khac" data-t="khac">Khắc chế</a><a href="#luyen" data-t="luyen">Luyện tập</a><a href="#tomtat" data-t="tomtat">Tóm tắt sách</a><a href="#nguon" data-t="nguon">Nguồn</a>
+  <a href="#luan" data-t="luan">Luận số</a><a href="#chanso" data-t="chanso">Chấn số</a><a href="#thietke" data-t="thietke">Thiết kế sim</a><a href="#khoso" data-t="khoso">Lọc kho số</a><a href="#laban" data-t="laban">La bàn</a><a href="#sosanh" data-t="sosanh">So sánh</a><a href="#baocao" data-t="baocao">Báo cáo in</a><span class="sep"></span><a href="#matran" data-t="matran">Ma trận 64 cặp</a><a href="#sao" data-t="sao">8 sao</a><a href="#khac" data-t="khac">Khắc chế</a><a href="#luyen" data-t="luyen">Luyện tập</a><a href="#tomtat" data-t="tomtat">Tóm tắt sách</a><a href="#nguon" data-t="nguon">Nguồn</a>
 </div></nav>
 
 <style>
@@ -239,6 +239,37 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 </div>
   <div id="tkres"></div>
   <p class="note" style="margin-top:18px">Dãy số do app dựng theo quy tắc; trước khi chốt với khách, kiểm tra số còn trong kho số của nhà mạng. Xếp hạng theo cát tinh mức mạnh, sao ưu tiên và cặp cuối là <span class="src a">Cách chấm của app</span>; bảng sao và khắc chế theo <span class="src s">Sách</span>.</p>
+</div></section>
+
+<style>
+#khoso textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+#khoso .kact{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#khoso .kact .pri{background:var(--seal);border-color:var(--seal);color:#fff;font-weight:600}
+.pricetag{display:inline-block;font-weight:700;font-size:14px;padding:2px 9px;border-radius:99px;background:var(--panel);margin-left:6px;vertical-align:4px}
+.grpTag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px;vertical-align:2px}
+.grpTag.g0{background:#1f7a4d;color:#fff}.grpTag.g1{background:#c9a227;color:#1b1b1b}.grpTag.g2{background:var(--panel);color:var(--mute)}
+#khoMore{margin-top:14px}
+</style>
+<section class="band panel" id="khoso"><div class="wrap">
+  <h2>Lọc kho số</h2>
+  <p class="lead">Dán danh sách số đang bán của đại lý (kèm giá nếu có). App luận từng số, lọc theo ngân sách và nhà mạng, rồi xếp hạng theo hồ sơ khách ở tab Thiết kế sim: lĩnh vực cần kích phát, năng lực, vấn đề quan tâm, năm sinh.</p>
+  <div class="fld"><label for="khoTxt">Danh sách số</label><textarea id="khoTxt" spellcheck="false" placeholder="Mỗi dòng một số, giá đặt sau số. VD:&#10;0912 345 678   1.500.000&#10;0868.139.139 - 2tr5&#10;+84 34 913 1414  850k&#10;Dán thẳng từ Excel hoặc Zalo đều đọc được."></textarea></div>
+  <div class="kact"><label class="btnlike"><input type="file" id="khoFile" accept=".csv,.txt,text/csv,text/plain" hidden><span role="button" tabindex="0" id="khoFileBtn" class="pri" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px">Mở file CSV / TXT</span></label><button type="button" id="khoDemo">Dán danh sách mẫu</button><button type="button" id="khoClr">Xóa danh sách</button></div>
+  <p class="note" style="margin-top:6px">File Excel: chọn cột số và cột giá, sao chép rồi dán vào ô trên; hoặc lưu file dạng CSV.</p>
+  <div class="frm">
+    <div class="fld"><label for="khoBudget">Ngân sách tối đa (đồng)</label><input id="khoBudget" class="fin" inputmode="numeric" placeholder="VD: 3.000.000 hoặc 3tr"></div>
+    <div class="fld"><label for="khoTail">Đuôi số mong muốn</label><input id="khoTail" class="fin" inputmode="numeric" placeholder="VD: 39, 1986"></div>
+    <div class="fld"><span class="lb" id="khoNetL">Nhà mạng</span><div class="seg" id="khoNet" role="group" aria-labelledby="khoNetL"><button type="button" data-v="viettel">Viettel</button><button type="button" data-v="vina">Vinaphone</button><button type="button" data-v="mobi">Mobifone</button><button type="button" data-v="khac">Khác</button></div></div>
+    <div class="fld"><span class="lb" id="khoOnlyL">Hiển thị</span><div class="seg" id="khoOnly" role="group" aria-labelledby="khoOnlyL"><button type="button" data-v="all">Tất cả</button><button type="button" data-v="ok">Đủ sao chế trở lên</button><button type="button" data-v="strict">Chỉ số đạt chuẩn</button></div></div>
+    <div class="fld"><span class="lb" id="khoSortL">Xếp theo</span><div class="seg" id="khoSort" role="group" aria-labelledby="khoSortL"><button type="button" data-v="fit">Phù hợp nhất</button><button type="button" data-v="price">Giá thấp trước</button></div></div>
+  </div>
+  <div id="khoRes"></div>
+  <h3>Cách app xếp hạng</h3>
+  <ul class="chk">
+    <li>Chia ba nhóm: <b>Đạt chuẩn</b> (hung tinh nào cũng có sao chế liền kề, hung tinh cách xa nhau, cặp cuối cát tinh) → <b>Đủ sao chế</b> theo sách → <b>Thiếu sao chế</b>. Nhóm trên luôn xếp trước <span class="src s">Sách</span> <span class="src a">Cách chấm của app</span></li>
+    <li>Trong mỗi nhóm: ưu tiên cát tinh mức mạnh, sao của lĩnh vực cần kích phát, chuỗi năng lực → kích phát, sao bổ trợ vấn đề quan tâm, chữ số hợp mệnh <span class="src a">Cách chấm của app</span></li>
+    <li>Số chưa có giá vẫn giữ lại khi lọc ngân sách, kèm nhãn “chưa có giá”.</li>
+  </ul>
 </div></section>
 
 <style>
@@ -762,6 +793,31 @@ function chanStrict(raw,o={}){
   }));
   return out.sort((x,y)=>x.added-y.added||y.score-x.score);
 }
+function parsePrice(t){
+  t=String(t||'').toLowerCase().replace(/vn[dđ]|đồng/g,' ').replace(/(\d)\s*đ/g,'$1 ');
+  const m=t.match(/(\d+(?:[.,]\d+)*)\s*(triệu|trieu|tr|k|nghìn|ngàn|ngan)?\s*(\d+)?/);
+  if(!m)return null;
+  const num=m[1],unit=m[2],tail=m[3];
+  if(unit&&unit.startsWith('tr')){let v=parseFloat(num.replace(',','.'));if(isNaN(v))return null;if(tail&&!/[.,]/.test(num))v+=parseFloat('0.'+tail);return Math.round(v*1e6)}
+  if(unit){const v=parseFloat(num.replace(',','.'));return isNaN(v)?null:Math.round(v*1e3)}
+  if(num.replace(/[.,]/g,'').length<3)return null;
+  let v=+num.replace(/[.,]/g,'');if(!v)return null;if(v<100000)v*=1000;return v;
+}
+function parseKho(text){
+  const out=[],seen=new Set();let bad=0;
+  String(text||'').split(/\r?\n/).forEach(line=>{
+    const re=/(?:\+84[ .\-]?|(?<!\d)84|(?<!\d)0)(\d(?:[ .\-]?\d){8})(?!\d)/g,ms=[];let m;
+    while((m=re.exec(line)))ms.push({i:m.index,e:m.index+m[0].length,d:'0'+m[1].replace(/\D/g,'')});
+    if(!ms.length){if(/\d{6,}/.test(line.replace(/[ .\-]/g,'')))bad++;return}
+    ms.forEach((x,j)=>{if(seen.has(x.d))return;seen.add(x.d);out.push({d:x.d,price:parsePrice(line.slice(x.e,j+1<ms.length?ms[j+1].i:undefined))})});
+  });
+  return {list:out,bad};
+}
+function netOf(d){for(const k in NETS)if(NETS[k].p.includes(d.slice(0,3)))return k;return 'khac'}
+function rankKho(list,o){
+  const F=profileOf(o),G=F.catGoals;
+  return list.map(x=>{const R=rate(x.d,G),grp=R.ok&&R.strict?0:R.ok?1:2;return {...x,s:x.d,R,net:netOf(x.d),grp,score:R.s+profScore(R.P,F,0)}});
+}
 function designSim(o){
   const pre=toDigits(o.pre||'').d,tl=toDigits(o.tail||'').d,L=+o.len||10,m=L-pre.length-tl.length;
   if(m<0)return {err:'len',pre,tl,m};
@@ -826,9 +882,9 @@ function designMany(pres,o){
 {
 const $=id=>document.getElementById(id);
 const TKDEF={have:[],conc:[],net:'viettel',pres:['032','033','034','035','036','037','038','039','086','095','096','097','098'],pre:'0912',len:10,goals:['TY'],hung:'cat',z:'0',tail:'',avoid:''};
-const state={num:'0555 868 139',kh:'',coach:'',goal:'',note:'',rec:'',cmp:'0555 868 139\n0555 153 694\n0555 103 172',mode:'sao',score:0,total:0,streak:0,q:null,sel:13,hl:'',chan:'24224',chMax:1,chGoal:'',chLock:0,tk:{...TKDEF},props:[],letters:1,by:'',sx:'nam'};
+const state={num:'0555 868 139',kh:'',coach:'',goal:'',note:'',rec:'',cmp:'0555 868 139\n0555 153 694\n0555 103 172',mode:'sao',score:0,total:0,streak:0,q:null,sel:13,hl:'',chan:'24224',chMax:1,chGoal:'',chLock:0,tk:{...TKDEF},props:[],letters:1,by:'',sx:'nam',kho:'',khoO:{budget:'',tail:'',nets:['viettel','vina','mobi','khac'],only:'all',sort:'fit'}};
 const hot=window.claude?.hot;
-const LS='bat-cuc-linh-so-v1',KEEP=['num','cmp','kh','coach','goal','note','rec','mode','score','total','streak','sel','hl','chan','chMax','chGoal','chLock','tk','props','prof','letters','by','sx'];
+const LS='bat-cuc-linh-so-v1',KEEP=['num','cmp','kh','coach','goal','note','rec','mode','score','total','streak','sel','hl','chan','chMax','chGoal','chLock','tk','props','prof','letters','by','sx','kho','khoO'];
 let lsT=0;
 const save=()=>{try{hot?.snapshot?.(()=>({...state,y:window.scrollY}))}catch(e){}clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,state[k]]))))}catch(e){}},400)};
 const bars=l=>`<svg class="bars" viewBox="0 0 20 16" aria-hidden="true">${[0,1,2,3].map(i=>`<rect x="${i*5.3}" y="${12-i*4}" width="3.6" height="${4+i*4}" rx="1" fill="currentColor" opacity="${i<5-l?1:.3}"/>`).join('')}</svg>`;
@@ -1070,6 +1126,65 @@ function renderChan(){
   out.innerHTML=diag+html;
 }
 const CM=()=>cungMenh(state.by,state.sx);
+const fmtVND=v=>v==null?'chưa có giá':v.toLocaleString('vi-VN')+'đ';
+const fmtNum=d=>d.length===10?`${d.slice(0,4)} ${d.slice(4,7)} ${d.slice(7)}`:d;
+const KHO={shown:12,ranked:[]};
+const KHO_DEMO=`# Danh sách mẫu để thử app, chưa phải kho số thật
+0913 131 314   2.500.000
+0349 141 913   1tr2
+0868 139 139   15tr
+0914 192 291   850k
+0335 668 247   650.000
+0396 141 919   3.200.000
+0824 928 294   900k
+0913 491 314   4tr5
+0788 686 868   9.000.000
+0379 413 914   1.100.000
+0912 345 678   2.000.000
+0943 131 419   1tr8
+0386 147 362   500k
+0919 141 391   6.500.000
+0703 913 139   1.300.000
+0961 494 113   2tr`;
+function khoUI(){
+  const o=state.khoO;
+  $('khoNet').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',o.nets.includes(b.dataset.v)));
+  $('khoOnly').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o.only));
+  $('khoSort').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o.sort));
+}
+function renderKho(reset){
+  const out=$('khoRes'),o=state.khoO,t=state.tk;
+  if(reset!==false)KHO.shown=12;
+  const P=parseKho(state.kho);
+  if(!P.list.length){out.innerHTML=`<p class="empty" style="margin-top:16px">${state.kho.trim()?'Chưa đọc được số điện thoại nào trong danh sách. Mỗi số cần đủ 10 chữ số, bắt đầu bằng 0 hoặc +84.':'Dán danh sách số hoặc bấm “Dán danh sách mẫu” để thử.'}</p>`;return}
+  const cm=CM(),opt={goals:t.goals,have:t.have,conc:t.conc,cm},F=profileOf(opt);
+  const all=rankKho(P.list,opt),budget=parsePrice(o.budget),tail=String(o.tail||'').replace(/\D/g,'');
+  const cnt={viettel:0,vina:0,mobi:0,khac:0};all.forEach(x=>cnt[x.net]++);
+  let over=0,offNet=0,offTail=0;
+  let L=all.filter(x=>{if(!o.nets.includes(x.net)){offNet++;return false}if(tail&&!x.d.endsWith(tail)){offTail++;return false}if(budget&&x.price!=null&&x.price>budget){over++;return false}return true});
+  const g=[0,0,0];L.forEach(x=>g[x.grp]++);
+  if(o.only==='ok')L=L.filter(x=>x.grp<2);else if(o.only==='strict')L=L.filter(x=>x.grp===0);
+  L.sort(o.sort==='price'?(a,b)=>(a.price??Infinity)-(b.price??Infinity)||a.grp-b.grp||b.score-a.score:(a,b)=>a.grp-b.grp||b.score-a.score);
+  KHO.ranked=L;
+  const prof=`kích phát ${F.goals.length?F.goals.map(nm).join(', '):'chưa chọn'}${F.have.length?` · năng lực ${F.have.map(nm).join(', ')}`:''}${F.cs.length?` · quan tâm: ${F.cs.map(c=>c.t.toLowerCase()).join('; ')}`:''}${cm?` · cung ${cm.ten}, ${cm.nhom}`:''}`;
+  const head=`<div class="diag"><p><b>Đã đọc ${P.list.length} số</b> · Viettel ${cnt.viettel} · Vinaphone ${cnt.vina} · Mobifone ${cnt.mobi} · khác ${cnt.khac} · ${P.list.filter(x=>x.price!=null).length} số có giá${P.bad?` · ${P.bad} dòng chưa đọc được`:''}</p>
+  <p><b>Sau lọc: ${g[0]+g[1]+g[2]} số</b> · <span class="grpTag g0">Đạt chuẩn ${g[0]}</span><span class="grpTag g1">Đủ sao chế ${g[1]}</span><span class="grpTag g2">Thiếu sao chế ${g[2]}</span>${over?` · ${over} số vượt ngân sách`:''}${offNet?` · ${offNet} số khác nhà mạng đã chọn`:''}${offTail?` · ${offTail} số khác đuôi`:''}</p>
+  <p class="note">Hồ sơ đang dùng: ${prof}. <a href="#thietke">Sửa hồ sơ ở tab Thiết kế sim</a>.</p></div>`;
+  if(!L.length){out.innerHTML=head+'<p class="empty">Chưa có số nào khớp bộ lọc. Nới ngân sách, thêm nhà mạng hoặc chọn hiển thị “Tất cả”.</p>';return}
+  const GT=['Đạt chuẩn','Đủ sao chế','Thiếu sao chế'];
+  const cards=L.slice(0,KHO.shown).map((x,i)=>candCard(x,{badge:'',num:`${fmtNum(x.d)}<span class="pricetag">${fmtVND(x.price)}</span>`,meta:`<span class="grpTag g${x.grp}">${GT[x.grp]}</span>#${i+1} · ${x.net==='khac'?'Nhà mạng khác':NETS[x.net].n}`,prof:profLines(x,F,0),info:`Kho số · ${x.net==='khac'?'nhà mạng khác':NETS[x.net].n} · ${fmtVND(x.price)}`})).join('');
+  out.innerHTML=head+`<div class="kact" style="margin-top:4px"><button type="button" id="khoCsv">Tải danh sách đã xếp hạng (CSV)</button><span class="note" id="khoMsg" style="align-self:center"></span></div><div class="cands">${cards}</div>${L.length>KHO.shown?`<button type="button" id="khoMore">Xem thêm (${L.length-KHO.shown} số)</button>`:''}`;
+}
+async function khoCsv(){
+  const L=KHO.ranked,GT=['Đạt chuẩn','Đủ sao chế','Thiếu sao chế'],cm=CM(),q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const rows=[['Hạng','Số','Nhà mạng','Giá (đồng)','Nhóm','Cặp cát/tổng','Cặp cuối','Hợp mệnh','Các cặp']].concat(L.map((x,i)=>{const P=x.R.P,last=P[P.length-1],h=cm?hopMenh(x.d,cm):null;return [i+1,"'"+x.d,x.net==='khac'?'Khác':NETS[x.net].n,x.price??'',GT[x.grp],`${x.R.cat}/${P.length}`,`${ptxt(last)} ${nm(last.k)}`,h?`${h.n}/${h.t}`:'',P.map(p=>ptxt(p)+' '+nm(p.k)).join(' · ')]}));
+  const csv='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),msg=$('khoMsg');
+  if(!DL){msg.textContent='Tải file chưa khả dụng ở chế độ xem này.';return}
+  try{await DL.save({filename:`loc-kho-so-${new Date().toISOString().slice(0,10)}.csv`,data:new Blob([csv],{type:'text/csv;charset=utf-8'})});msg.textContent='Đã tải danh sách.'}
+  catch(e){msg.textContent=e&&e.code==='declined'?'Đã hủy tải file.':'Chưa tải được file.'}
+}
+let khoRT=0;const khoR=()=>{clearTimeout(khoRT);khoRT=setTimeout(()=>renderKho(),250)};
+
 const DIR8=[[1,'Bắc'],[8,'Đông Bắc'],[3,'Đông'],[4,'Đông Nam'],[9,'Nam'],[2,'Tây Nam'],[7,'Tây'],[6,'Tây Bắc']];
 const SON24=['Tý','Quý','Sửu','Cấn','Dần','Giáp','Mão','Ất','Thìn','Tốn','Tỵ','Bính','Ngọ','Đinh','Mùi','Khôn','Thân','Canh','Dậu','Tân','Tuất','Càn','Hợi','Nhâm'];
 const LB={h:0,raw:null,on:false,hold:false,got:false,raf:0};
@@ -1193,9 +1308,9 @@ function chanAll(){
 }
 const deb=(f,ms)=>{let t=0;return()=>{clearTimeout(t);t=setTimeout(f,ms)}};
 const chanR=deb(renderChan,180),tkR=deb(renderDesign,120);
-const tkSoon=()=>{profUI();presUI();segs();tkR()};
+const tkSoon=()=>{profUI();presUI();segs();tkR();khoR()};
 
-function all(){LETTERS=state.letters!==0;$('letters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(LETTERS?1:0)));byUI();$('num').value=state.num;$('cmp').value=state.cmp;['kh','coach','goal','note','rec'].forEach(i=>{$(i).value=state[i]||''});if(!Array.isArray(state.props))state.props=[];result();compare();propList();renderReport();chips();matrix();quiz();chanAll();lbDial()}
+function all(){LETTERS=state.letters!==0;$('letters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(LETTERS?1:0)));byUI();$('num').value=state.num;$('cmp').value=state.cmp;['kh','coach','goal','note','rec'].forEach(i=>{$(i).value=state[i]||''});if(!Array.isArray(state.props))state.props=[];result();compare();propList();renderReport();chips();matrix();quiz();chanAll();lbDial();state.khoO={budget:'',tail:'',nets:['viettel','vina','mobi','khac'],only:'all',sort:'fit',...(state.khoO||{})};$('khoTxt').value=state.kho||'';$('khoBudget').value=state.khoO.budget;$('khoTail').value=state.khoO.tail;khoUI();renderKho()}
 
 $('chnum').addEventListener('input',e=>{state.chan=e.target.value;chanR();save()});
 $('chFrom').addEventListener('click',()=>{state.chan=state.num;$('chnum').value=state.chan;renderChan();save()});
@@ -1210,20 +1325,31 @@ $('tkPres').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.dataset.all)P=N.p.every(x=>P.includes(x))?[]:[...N.p];else{const v=b.dataset.v;P=P.includes(v)?P.filter(x=>x!==v):[...P,v]}
   state.tk.pres=N.p.filter(x=>P.includes(x));tkSoon();save()});
 [['tkHung','hung'],['tkZ','z']].forEach(([i,k])=>$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.tk[k]=b.dataset.v;segs();tkSoon();save()}));
-['chres','tkres'].forEach(id=>$(id).addEventListener('click',e=>{
+['chres','tkres','khoRes'].forEach(id=>$(id).addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;const v=b.dataset.v;
   if(b.dataset.act==='luan'){state.num=v;$('num').value=v;result();renderReport();save();location.hash='#luan';return}
-  if(b.dataset.act==='rep'){state.props=(state.props||[]).filter(y=>y.s!==v);state.props.push({s:v,i:b.dataset.i,src:id==='tkres'?'tk':'chan'});state.props=state.props.slice(-5);if(id==='tkres')state.prof={goals:[...state.tk.goals],have:[...state.tk.have],conc:[...state.tk.conc]};propList();renderReport();save();b.textContent='Đã có trong báo cáo';b.disabled=true;return}
+  if(b.dataset.act==='rep'){state.props=(state.props||[]).filter(y=>y.s!==v);state.props.push({s:v,i:b.dataset.i,src:id==='tkres'?'tk':id==='khoRes'?'kho':'chan'});state.props=state.props.slice(-5);if(id!=='chres')state.prof={goals:[...state.tk.goals],have:[...state.tk.have],conc:[...state.tk.conc]};propList();renderReport();save();b.textContent='Đã có trong báo cáo';b.disabled=true;return}
   const L=String(state.cmp||'').split('\n').map(x=>x.trim()).filter(Boolean);
   if(!L.includes(v))L.push(v);state.cmp=L.slice(-6).join('\n');$('cmp').value=state.cmp;compare();save();
   b.textContent='Đã thêm vào So sánh';b.disabled=true;
 }));
 
-['by','tkBy','lbBy'].forEach(id=>$(id).addEventListener('input',e=>{state.by=e.target.value.trim();byUI();result();renderReport();tkR();lbDial();save()}));
+['by','tkBy','lbBy'].forEach(id=>$(id).addEventListener('input',e=>{state.by=e.target.value.trim();byUI();result();renderReport();tkR();khoR();lbDial();save()}));
 $('lbStart').addEventListener('click',lbStart);
+$('khoTxt').addEventListener('input',e=>{state.kho=e.target.value.slice(0,200000);khoR();save()});
+$('khoDemo').addEventListener('click',()=>{state.kho=KHO_DEMO;$('khoTxt').value=state.kho;renderKho();save()});
+$('khoClr').addEventListener('click',()=>{state.kho='';$('khoTxt').value='';renderKho();save()});
+$('khoFileBtn').addEventListener('click',()=>$('khoFile').click());
+$('khoFileBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('khoFile').click()}});
+$('khoFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{state.kho=String(r.result||'').slice(0,200000);$('khoTxt').value=state.kho;renderKho();save()};r.readAsText(f,'utf-8');e.target.value=''});
+[['khoBudget','budget'],['khoTail','tail']].forEach(([id,k])=>$(id).addEventListener('input',e=>{state.khoO[k]=e.target.value;khoR();save()}));
+$('khoNet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=state.khoO.nets,v=b.dataset.v,i=n.indexOf(v);if(i>=0)n.splice(i,1);else n.push(v);khoUI();renderKho();save()});
+[['khoOnly','only'],['khoSort','sort']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.khoO[k]=b.dataset.v;khoUI();renderKho();save()}));
+$('khoRes').addEventListener('click',e=>{if(e.target.closest('#khoMore')){KHO.shown+=12;renderKho(false);return}if(e.target.closest('#khoCsv')){khoCsv();return}});
+
 $('lbHold').addEventListener('click',()=>{LB.hold=!LB.hold;$('lbHold').textContent=LB.hold?'Tiếp tục đo':'Giữ số đo';$('lbMsg').textContent=LB.hold?`Đã giữ số đo ${Math.round(LB.h)%360}°.`:'La bàn đang chạy.'});
 $('lbDeg').addEventListener('input',e=>{LB.hold=true;$('lbHold').disabled=false;$('lbHold').textContent='Tiếp tục đo';LB.h=+e.target.value;lbDraw()});
-document.querySelectorAll('.bySx').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.sx=b.dataset.v;byUI();result();renderReport();renderDesign();lbDial();save()}));
+document.querySelectorAll('.bySx').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.sx=b.dataset.v;byUI();result();renderReport();renderDesign();renderKho();lbDial();save()}));
 $('letters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.letters=+b.dataset.v;all();save()});
 $('num').addEventListener('input',e=>{state.num=e.target.value;result();renderReport();save()});
 ['kh','coach','goal','note','rec'].forEach(i=>$(i).addEventListener('input',e=>{state[i]=e.target.value;renderReport();save()}));
@@ -1251,7 +1377,7 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('next').addEventListener('click',()=>{newQ();quiz();save()});
 
 cards();abc();
-const TABS=[['luan','Luận số',['luan']],['chanso','Chấn số',['chanso']],['thietke','Thiết kế sim',['thietke']],['laban','La bàn',['laban']],['sosanh','So sánh',['sosanh']],['baocao','Báo cáo in',['baocao']],['matran','Ma trận 64 cặp',['matran']],['sao','8 sao',['sao']],['khac','Khắc chế',['khac']],['luyen','Luyện tập',['luyen']],['tomtat','Tóm tắt sách',['tomtat','doichieu']],['nguon','Nguồn',['nguon']]];
+const TABS=[['luan','Luận số',['luan']],['chanso','Chấn số',['chanso']],['thietke','Thiết kế sim',['thietke']],['khoso','Lọc kho số',['khoso']],['laban','La bàn',['laban']],['sosanh','So sánh',['sosanh']],['baocao','Báo cáo in',['baocao']],['matran','Ma trận 64 cặp',['matran']],['sao','8 sao',['sao']],['khac','Khắc chế',['khac']],['luyen','Luyện tập',['luyen']],['tomtat','Tóm tắt sách',['tomtat','doichieu']],['nguon','Nguồn',['nguon']]];
 const tabOf=h=>{h=String(h||'').replace(/^#/,'');const t=TABS.find(x=>x[2].includes(h));return t?t[0]:''};
 TABS.forEach((t,i)=>{const w=document.getElementById(t[2][t[2].length-1]).querySelector('.wrap'),pv=TABS[i-1],nx=TABS[i+1];w.insertAdjacentHTML('beforeend',`<div class="pager">${pv?`<a href="#${pv[0]}">← ${pv[1]}</a>`:'<span></span>'}${nx?`<a href="#${nx[0]}" class="nx">${nx[1]} →</a>`:''}</div>`)});
 function show(id,jump){
