@@ -61,7 +61,7 @@ rep('<a href="#" id="bclsLock" style="color:inherit">Khóa app trên thiết b�
 BL = r"""<div id="bclsLog" hidden role="dialog" aria-modal="true" aria-labelledby="blTitle"><div class="bl-box">
 <div class="bl-h"><b id="blTitle">Nhật ký đăng nhập</b><button type="button" id="blClose">Đóng</button></div>
 <div id="blBody"></div>
-<details class="bl-pin"><summary>Đổi mã truy cập</summary><form id="blPin" novalidate>
+<details class="bl-pin" id="blPinWrap" hidden><summary>Đổi mã truy cập</summary><form id="blPin" novalidate>
 <label for="blOld">Mã hiện tại</label><input id="blOld" type="password" autocomplete="current-password">
 <label for="blNew">Mã mới (tối thiểu 6 ký tự)</label><input id="blNew" type="password" autocomplete="new-password">
 <label for="blNew2">Nhập lại mã mới</label><input id="blNew2" type="password" autocomplete="new-password">
@@ -91,6 +91,11 @@ BL = r"""<div id="bclsLog" hidden role="dialog" aria-modal="true" aria-labelledb
 #bclsLog .bl-pri{background:var(--seal);border-color:var(--seal);color:#fff;font-weight:600;min-height:44px;margin-top:12px}
 #bclsLog .bl-note{font-size:13.5px;color:var(--mute)}
 #bclsLog .bl-err{color:#c8102e;font-weight:600}
+#bclsLog .bl-own{margin-top:14px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--gold)}
+#bclsLog .bl-own.me{background:var(--panel)}
+#bclsLog .bl-own form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#bclsLog .bl-own input{flex:1 1 180px;min-height:46px;font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit}
+#bclsLog .bl-own .bl-pri{margin-top:0}
 #bclsLog .bl-pin{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
 #bclsLog .bl-pin summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
 #bclsLog .bl-pin label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
@@ -105,15 +110,19 @@ const tok=()=>{try{return localStorage.getItem('bcls.tok')||sessionStorage.getIt
 const api=b=>fetch('/api/bcls',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...b,token:tok()})}).then(r=>r.json());
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T=t=>t?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'—';
-const EV={login:'Đăng nhập',open:'Mở lại app',fail:'Nhập sai mã',setup:'Tạo mã truy cập',logout:'Khóa app',revoke:'Đăng xuất một thiết bị',others:'Đăng xuất các thiết bị khác',pin:'Đổi mã truy cập'};
+const EV={login:'Đăng nhập',open:'Mở lại app',fail:'Nhập sai mã',setup:'Tạo mã truy cập',logout:'Khóa app',revoke:'Đăng xuất một thiết bị',others:'Đăng xuất các thiết bị khác',pin:'Đổi mã truy cập',bind:'Đặt máy chính',unbind:'Bỏ máy chính',recover:'Khôi phục bằng mã khôi phục'};
 const where=x=>[x.place,x.ip&&('IP '+x.ip)].filter(Boolean).join(' · ');
 function render(){
-  const {entries,sessions,days}=J,wk=Date.now()-7*864e5,fails=entries.filter(e=>e.ev==='fail'),f7=fails.filter(e=>e.t>=wk).length;
+  const {entries,sessions,days}=J,o=J.owner||{},wk=Date.now()-7*864e5,fails=entries.filter(e=>e.ev==='fail'),f7=fails.filter(e=>e.t>=wk).length;
   const list=entries.filter(e=>F==='all'||(F==='fail'?e.ev==='fail':e.ev!=='fail'));
-  const ss=sessions.map(x=>`<li class="bl-s"><div><b>${E(x.dev||'Phiên trước khi có nhật ký')}</b>${x.cur?'<span class="bl-tag">Thiết bị này</span>':''}<div class="bl-m">${E(where(x)||'Chưa có thông tin khu vực')}</div><div class="bl-m">${x.c?'Đăng nhập '+T(x.c)+' · ':''}Hoạt động gần nhất ${T(x.l)}</div></div>${x.cur?'':`<button type="button" data-rv="${E(x.id)}">Đăng xuất</button>`}</li>`).join('');
-  $('blBody').innerHTML=`<div class="bl-sum${f7?' warn':''}">${f7?`Có ${f7} lần nhập sai mã trong 7 ngày qua. Khi thấy lần lạ: đổi mã truy cập ở cuối trang này và đăng xuất các thiết bị khác.`:'7 ngày qua: mọi lần đăng nhập đều nhập đúng mã.'}</div>
+  const own=!o.set?`<div class="bl-own"><b>Chưa có máy chính.</b> Mở mục này trên iPhone của anh, nhập mã hiện tại rồi bấm “Đặt máy này làm máy chính”. Từ lúc đó chỉ máy chính đổi được mã và đăng xuất được thiết bị khác.<form id="blBind" novalidate><input id="blBindPin" type="password" autocomplete="current-password" placeholder="Mã truy cập hiện tại" aria-label="Mã truy cập hiện tại"><button type="submit" class="bl-pri">Đặt máy này làm máy chính</button></form><p id="blBindMsg" class="bl-note" role="status"></p></div>`
+   :o.me?`<div class="bl-own me"><b>Máy này là máy chính</b> (${E(o.dev)}, từ ${T(o.t)}). Chỉ máy này đổi được mã và đăng xuất được thiết bị khác. <button type="button" id="blUnbind">Bỏ máy chính</button></div>`
+   :`<div class="bl-own"><b>Máy chính:</b> ${E(o.dev||'máy đã đăng ký')}${o.place?' · '+E(o.place):''}. Đổi mã và đăng xuất thiết bị chỉ làm được trên máy chính.</div>`;
+  $('blPinWrap').hidden=!o.me;
+  const ss=sessions.map(x=>`<li class="bl-s"><div><b>${E(x.dev||'Phiên trước khi có nhật ký')}</b>${x.cur?`<span class="bl-tag">Thiết bị này${o.me?' · máy chính':''}</span>`:''}<div class="bl-m">${E(where(x)||'Chưa có thông tin khu vực')}</div><div class="bl-m">${x.c?'Đăng nhập '+T(x.c)+' · ':''}Hoạt động gần nhất ${T(x.l)}</div></div>${x.cur||!o.me?'':`<button type="button" data-rv="${E(x.id)}">Đăng xuất</button>`}</li>`).join('');
+  $('blBody').innerHTML=`<div class="bl-sum${f7?' warn':''}">${f7?`Có ${f7} lần nhập sai mã trong 7 ngày qua. Khi thấy lần lạ: trên máy chính, đổi mã truy cập và đăng xuất các thiết bị khác.`:'7 ngày qua: mọi lần đăng nhập đều nhập đúng mã.'}</div>${own}
   <h3>Thiết bị đang đăng nhập (${sessions.length})</h3><ul class="bl-ss">${ss||'<li class="bl-note">Chưa có phiên nào.</li>'}</ul>
-  ${sessions.length>1?'<button type="button" id="blOthers" class="bl-pri">Đăng xuất các thiết bị khác</button>':''}
+  ${sessions.length>1&&o.me?'<button type="button" id="blOthers" class="bl-pri">Đăng xuất các thiết bị khác</button>':''}
   <h3>Lịch sử ${days} ngày</h3>
   <div class="bl-seg" role="group" aria-label="Lọc lịch sử"><button type="button" data-f="all" aria-pressed="${F==='all'}">Tất cả (${entries.length})</button><button type="button" data-f="ok" aria-pressed="${F==='ok'}">Truy cập</button><button type="button" data-f="fail" aria-pressed="${F==='fail'}">Nhập sai (${fails.length})</button></div>
   <ol class="bl-ev">${list.map(e=>`<li class="${e.ev==='fail'?'fail':''}"><span class="bl-t">${T(e.t)}</span><span><b>${EV[e.ev]||E(e.ev)}</b>${e.dev?' · '+E(e.dev):''}<br><span class="bl-m">${E(where(e))}</span></span></li>`).join('')||'<li class="bl-note">Chưa có dữ liệu.</li>'}</ol>
@@ -135,9 +144,16 @@ D.addEventListener('click',async e=>{
   const f=e.target.closest('[data-f]');if(f&&J){F=f.dataset.f;render();return}
   const rv=e.target.closest('[data-rv]');
   if(rv){if(!confirm('Đăng xuất thiết bị này? Thiết bị đó cần nhập lại mã truy cập để mở app.'))return;rv.disabled=true;const j=await api({fn:'revoke',id:rv.dataset.rv});if(!j.ok)alert(j.error);load();return}
+  if(e.target.id==='blUnbind'){if(!confirm('Bỏ máy chính? Sau đó cần đặt lại máy chính trước khi đổi mã hoặc đăng xuất thiết bị.'))return;e.target.disabled=true;const j=await api({fn:'unbind'});if(!j.ok)alert(j.error);load();return}
   if(e.target.id==='blOthers'){if(!confirm('Đăng xuất tất cả thiết bị khác, chỉ giữ thiết bị đang dùng?'))return;e.target.disabled=true;const j=await api({fn:'logoutOthers'});if(!j.ok)alert(j.error);load()}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!D.hidden)close()});
+D.addEventListener('submit',async e=>{
+  if(e.target.id!=='blBind')return;e.preventDefault();const m=$('blBindMsg'),pin=$('blBindPin').value;
+  if(!pin){m.textContent='Nhập mã truy cập hiện tại.';return}
+  m.textContent='Đang đặt…';let j;try{j=await api({fn:'bind',pin})}catch(x){m.textContent='Chưa kết nối được máy chủ.';return}
+  if(!j.ok){m.textContent=j.error;return}load();
+});
 $('blPin').addEventListener('submit',async e=>{
   e.preventDefault();const m=$('blPinMsg'),o=$('blOld').value,n=$('blNew').value;
   if(n.length<6){m.textContent='Mã mới cần tối thiểu 6 ký tự.';return}
