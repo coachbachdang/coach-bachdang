@@ -102,9 +102,31 @@
           "value": "no-referrer"
         }
       ]
+    },
+    {
+      "source": "/bcls(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ],
   "redirects": [
+    {
+      "source": "/api/_bcls_payload(.*)",
+      "destination": "/bcls",
+      "permanent": false
+    },
     {
       "source": "/output/bcons-thuhuong/:path*",
       "destination": "https://bcons-thuhuong.vercel.app/:path*",
