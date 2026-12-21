@@ -132,6 +132,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
     <button data-v="51G-868.39">Biển 51G-868.39</button>
   </div>
   <div class="fld" style="margin-top:12px"><span class="lb" id="letL" style="font-weight:600">Chữ cái trong biển số</span><div class="seg" id="letters" role="group" aria-labelledby="letL" style="margin-top:6px"><button type="button" data-v="1">Đổi thành số · A=1 … Z=26 (theo sách)</button><button type="button" data-v="0">Bỏ qua chữ cái</button></div></div>
+  <div class="fld" style="margin-top:12px"><span class="lb" style="font-weight:600">Năm sinh âm lịch của người dùng số <span class="opt">tùy chọn</span></span><div class="inrow" style="margin-top:6px;align-items:center"><input id="by" class="fin" type="number" min="1900" max="2100" inputmode="numeric" placeholder="VD: 1979" style="max-width:150px"><div class="seg bySx" role="group" aria-label="Giới tính"><button type="button" data-v="nam">Nam</button><button type="button" data-v="nu">Nữ</button></div></div></div>
   <p class="note" style="margin-top:8px">Bốn dãy trên là số mẫu để học, dựng với đầu 0555. Cách đọc chữ cái áp dụng cho mọi tab: luận số, chấn số, so sánh, báo cáo.</p>
   <div id="res"></div>
 </div></section>
@@ -207,12 +208,13 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 
 <section class="band panel" id="thietke"><div class="wrap">
   <h2>Thiết kế sim số</h2>
-  <p class="lead">Chín câu hỏi đủ để dựng một dãy số: ba câu về hồ sơ khách (lĩnh vực cần kích phát, năng lực đang có, vấn đề quan tâm) và sáu câu về khung số. App dựng dãy theo bảng sao và quy luật khắc chế của sách, xếp theo hồ sơ khách.</p>
+  <p class="lead">Mười câu hỏi đủ để dựng một dãy số: bốn câu về hồ sơ khách (lĩnh vực cần kích phát, năng lực đang có, năm sinh, vấn đề quan tâm) và sáu câu về khung số. App dựng dãy theo bảng sao và quy luật khắc chế của sách, xếp theo hồ sơ khách.</p>
   <div class="qwrap">
   <h3>Hồ sơ khách</h3>
   <ol class="qs">
     <li><span class="qt">Lĩnh vực khách cần kích phát, chọn 1–2<span class="req">Cần</span></span><span class="why">Sao của lĩnh vực này được đặt nhiều và ưu tiên ở cặp cuối. Bốn lựa chọn đặc thù dùng hung tinh theo từ khóa tr. 23, luôn đi kèm sao chế liền kề. <span class="src s">Sách</span></span><div class="ctl og" id="tkGoals"></div></li>
     <li><span class="qt">Năng lực khách đang có<span class="opt">tùy chọn, tối đa 3</span></span><span class="why">App đặt năng lực đứng ngay trước lĩnh vực cần kích phát, để chuỗi đọc thành “năng lực → kết quả”. <span class="src k">Tham khảo</span></span><div class="ctl og" id="tkHave"></div></li>
+    <li><span class="qt">Năm sinh và giới tính người dùng sim<span class="opt">tùy chọn</span></span><span class="why">Tính cung mệnh Bát Trạch; app ưu tiên chữ số cùng nhóm mệnh. Bát Trạch cùng gốc bảng Du Niên với Bát Cực Linh Số. <span class="src k">Tham khảo</span></span><div class="ctl inrow" style="align-items:center"><input id="tkBy" class="fin" type="number" min="1900" max="2100" inputmode="numeric" placeholder="VD: 1979" style="max-width:150px"><div class="seg bySx" role="group" aria-label="Giới tính"><button type="button" data-v="nam">Nam</button><button type="button" data-v="nu">Nữ</button></div></div></li>
     <li><span class="qt">Vấn đề khách đang quan tâm<span class="opt">tùy chọn, tối đa 3</span></span><span class="why">App bổ sung sao chế tương ứng và để phần thiết kế vắng hung tinh gắn với vấn đề đó (lĩnh vực tr. 22, khắc chế tr. 22–23). <span class="src s">Sách</span></span><div class="ctl og" id="tkConc"></div></li>
   </ol>
   <h3>Khung số</h3>
@@ -402,6 +404,11 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 <style id="sheetcss"></style>
 <style>
 #baocao{background:var(--panel)}
+.menh{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:20px}
+.menh .mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.menh .mg div{background:var(--c);color:var(--t);border-radius:10px;padding:7px 8px;font-size:13px;line-height:1.3}
+.menh .mg b{display:block;font-size:15px}
+@media (max-width:520px){.menh .mg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #propBox{margin:16px 0 4px}#propBox .pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}#propBox .pl span{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 12px;font-weight:600}#propBox .pl button{min-height:34px;width:34px;padding:0;border-radius:50%;border:0;background:var(--panel)}
 .rf2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0}
 .rf2 label{display:block;font-weight:600;margin-bottom:4px;font-size:15px}
@@ -638,12 +645,22 @@ const CONC=[
   {id:'congviec',pos:'Sự nghiệp có vị trí xứng đáng',t:'Công việc chững lại, chưa có vị trí',a:'',b:'DN'},
   {id:'thunhap',pos:'Thu nhập đều và tăng',t:'Thu nhập bấp bênh',a:'',b:'TY'},
   {id:'tichluy',pos:'Kiên trì, tích lũy bền',t:'Thiếu kiên trì, khó tích lũy',a:'',b:'PV'}];
+const CUNG={1:['Khảm','Bắc'],2:['Khôn','Tây Nam'],3:['Chấn','Đông'],4:['Tốn','Đông Nam'],6:['Càn','Tây Bắc'],7:['Đoài','Tây'],8:['Cấn','Đông Bắc'],9:['Ly','Nam']};
+const DONG=[1,3,4,9],TAY=[2,6,7,8];
+function cungMenh(y,sx){
+  y=+y;if(!(y>=1900&&y<=2100))return null;
+  let r=y%9||9,c=sx==='nu'?r+4:11-r;if(c>9)c-=9;if(c===5)c=sx==='nu'?8:2;
+  const grp=DONG.includes(c)?DONG:TAY;
+  return {y,sx,c,ten:CUNG[c][0],huong:CUNG[c][1],nhom:grp===DONG?'Đông tứ mệnh':'Tây tứ mệnh',grp,
+    dirs:[...DONG,...TAY].map(x=>{const m=MAP[+(String(c)+x)];return {x,ten:CUNG[x][0],huong:CUNG[x][1],k:m.k,l:m.l}})};
+}
+function hopMenh(d,cm){const ds=[...String(d)].filter(x=>x!=='0'&&x!=='5').map(Number);return {n:ds.filter(x=>cm.grp.includes(x)).length,t:ds.length}}
 function profileOf(o){
   const goals=(o.goals||[]).slice(0,2),have=(o.have||[]).slice(0,3),cs=CONC.filter(c=>(o.conc||[]).includes(c.id));
   const avoidS=new Set(cs.map(c=>c.a).filter(Boolean)),boost=[...new Set(cs.map(c=>c.b))];
   const talent=new Set([...goals,...have].filter(k=>!ST[k].g&&!avoidS.has(k)));
   const clash=[...goals,...have].filter(k=>avoidS.has(k));
-  return {goals,have,cs,avoidS,boost,talent,clash,catGoals:goals.filter(k=>ST[k].g)};
+  return {goals,have,cs,avoidS,boost,talent,clash,catGoals:goals.filter(k=>ST[k].g),cm:o.cm||null};
 }
 function profScore(P,F,n0){
   let s=0;const Dp=P.filter(p=>p.ib>=n0);
@@ -651,6 +668,7 @@ function profScore(P,F,n0){
   F.boost.forEach(k=>{if(P.some(p=>p.k===k))s+=3});
   F.have.forEach(k=>{if(Dp.some(p=>p.k===k))s+=2});
   Dp.forEach((p,i)=>{const q=Dp[i+1];if(q&&p.k!==q.k&&ST[q.k].g&&F.have.includes(p.k)&&F.goals.includes(q.k))s+=3});
+  if(F.cm){const used=new Set();P.forEach(p=>[[p.ia,p.a],[p.ib,p.b]].forEach(([i,x])=>{if(used.has(i))return;used.add(i);s+=F.cm.grp.includes(+x)?0.8:-0.8}))}
   return s;
 }
 function chanStrict(raw,o={}){
@@ -755,9 +773,9 @@ function designMany(pres,o){
 {
 const $=id=>document.getElementById(id);
 const TKDEF={have:[],conc:[],net:'viettel',pres:['032','033','034','035','036','037','038','039','086','095','096','097','098'],pre:'0912',len:10,goals:['TY'],hung:'cat',z:'0',tail:'',avoid:''};
-const state={num:'0555 868 139',kh:'',coach:'',goal:'',note:'',rec:'',cmp:'0555 868 139\n0555 153 694\n0555 103 172',mode:'sao',score:0,total:0,streak:0,q:null,sel:13,hl:'',chan:'24224',chMax:1,chGoal:'',chLock:0,tk:{...TKDEF},props:[],letters:1};
+const state={num:'0555 868 139',kh:'',coach:'',goal:'',note:'',rec:'',cmp:'0555 868 139\n0555 153 694\n0555 103 172',mode:'sao',score:0,total:0,streak:0,q:null,sel:13,hl:'',chan:'24224',chMax:1,chGoal:'',chLock:0,tk:{...TKDEF},props:[],letters:1,by:'',sx:'nam'};
 const hot=window.claude?.hot;
-const LS='bat-cuc-linh-so-v1',KEEP=['num','cmp','kh','coach','goal','note','rec','mode','score','total','streak','sel','hl','chan','chMax','chGoal','chLock','tk','props','prof','letters'];
+const LS='bat-cuc-linh-so-v1',KEEP=['num','cmp','kh','coach','goal','note','rec','mode','score','total','streak','sel','hl','chan','chMax','chGoal','chLock','tk','props','prof','letters','by','sx'];
 let lsT=0;
 const save=()=>{try{hot?.snapshot?.(()=>({...state,y:window.scrollY}))}catch(e){}clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,state[k]]))))}catch(e){}},400)};
 const bars=l=>`<svg class="bars" viewBox="0 0 20 16" aria-hidden="true">${[0,1,2,3].map(i=>`<rect x="${i*5.3}" y="${12-i*4}" width="3.6" height="${4+i*4}" rx="1" fill="currentColor" opacity="${i<5-l?1:.3}"/>`).join('')}</svg>`;
@@ -817,7 +835,7 @@ function result(){
   out.innerHTML=seq+tally+cards
     +`<div class="cols"><div><h3 style="margin-top:0">Lĩnh vực nổi bật ${tagS}</h3>${fields}</div><div><h3 style="margin-top:0">Khắc chế ${tagS}</h3><ul class="chk">${checks}</ul></div></div>`
     +`<div class="cols"><div><h3 style="margin-top:0">Chữ số 7 và 9 ${tagS}</h3><ul class="chk">${flips}</ul></div><div><h3 style="margin-top:0">Vị trí và số 0, 5 ${tagK}</h3><ul class="chk">${pos.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`
-    +deep+ch+table
+    +menhHTML(d)+deep+ch+table
     +`<div class="copy"><a class="btn" href="#baocao">Lập báo cáo in cho khách</a><button id="copy">Sao chép bản nháp</button><span class="note" id="copyMsg"></span></div>`;
   const t=new Date(),ds=`${String(t.getDate()).padStart(2,'0')}/${String(t.getMonth()+1).padStart(2,'0')}/${t.getFullYear()}`;
   out.dataset.text=[
@@ -868,7 +886,9 @@ function reportHTML(){
   const recs=String(state.rec||'').split('\n').map(s=>s.trim()).filter(Boolean);
   const rec=recs.length?`<div class="keep"><h2>Khuyến nghị</h2><ol>${recs.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:'';
   const foot=`<div class="rf">Diễn giải dựa trên sách <i>Luận Giải Số Điện Thoại theo phương pháp Bát Cực Linh Số</i> (Thẩm Lập Minh, Xích Long Tử biên dịch) và các tài liệu tham khảo về năng lượng số. Báo cáo là một góc nhìn tham khảo theo truyền thống phương Đông; mọi quyết định thuộc về anh/chị.</div>`;
-  const tail=[ch,balh,propsHTML(),note,rec].filter(Boolean),lastSec=tail.pop()||'';
+  const cm=CM();let menh='';
+  if(cm){const h=hopMenh(d,cm),good=cm.dirs.filter(x=>ST[x.k].g);menh=`<div class="keep"><h2>Hợp mệnh theo năm sinh</h2><p>Anh/chị (${cm.sx==='nu'?'nữ':'nam'}, ${cm.y}) thuộc cung <b>${cm.ten}</b>, <b>${cm.nhom}</b>. Các chữ số hợp mệnh: <b>${cm.grp.join(', ')}</b>. Dãy số có <b>${h.n}/${h.t}</b> chữ số hợp mệnh.</p><p>Hướng thuận theo Bát Trạch: ${good.map(x=>`<b>${x.huong}</b> (${nm(x.k)})`).join(' · ')}.</p></div>`}
+  const tail=[ch,balh,menh,propsHTML(),note,rec].filter(Boolean),lastSec=tail.pop()||'';
   return head+goal+over+tb+str+tail.join('')+`<div class="keep">${lastSec}${foot}</div>`;
 }
 function propsHTML(){
@@ -878,7 +898,7 @@ function propsHTML(){
   const prof=pf?`<p><b>Hồ sơ của anh/chị:</b> lĩnh vực cần kích phát ${pf.goals.map(k=>(GOALS.find(g=>g[0]===k)||[k,nm(k)])[1].toLowerCase()).join('; ')}${pf.have.length?` · năng lực sẵn có: ${pf.have.map(k=>(HAVES.find(g=>g[0]===k)||[k,nm(k)])[1].toLowerCase()).join('; ')}`:''}${pf.conc.length?` · hướng đến: ${CONC.filter(c=>pf.conc.includes(c.id)).map(c=>c.pos.toLowerCase()).join('; ')}`:''}.</p>`:'';
   const rows=L.map(x=>{const d=toDigits(x.s).d,P=analyze(d).pairs,cnt={};P.forEach(p=>{cnt[p.k]=(cnt[p.k]||0)+1});
     const cat=P.filter(p=>ST[p.k].g).length,top=K.filter(k=>cnt[k]&&ST[k].g).sort((a,b)=>cnt[b]-cnt[a]).slice(0,2),last=P[P.length-1];
-    return `<tr><td><b>${esc(x.s)}</b>${x.i?`<br><span class="rs">${esc(x.i)}</span>`:''}</td><td>${cat}/${P.length} cặp cát tinh</td><td style="white-space:nowrap">${top.map(k=>`<i class="sw" style="background:${ST[k].c}"></i>${nm(k)} ×${cnt[k]}`).join('<br>')}</td><td>${ptxt(last)} ${nm(last.k)}: ${CLV[last.k].toLowerCase()}</td></tr>`}).join('');
+    return `<tr><td><b>${esc(x.s)}</b>${x.i?`<br><span class="rs">${esc(x.i)}</span>`:''}</td><td>${cat}/${P.length} cặp cát tinh${CM()?(()=>{const h=hopMenh(d,CM());return `<br><span class="rs">${h.n}/${h.t} chữ số hợp mệnh</span>`})():''}</td><td style="white-space:nowrap">${top.map(k=>`<i class="sw" style="background:${ST[k].c}"></i>${nm(k)} ×${cnt[k]}`).join('<br>')}</td><td>${ptxt(last)} ${nm(last.k)}: ${CLV[last.k].toLowerCase()}</td></tr>`}).join('');
   return `<div class="keep"><h2>Phương án số đề xuất</h2>${prof}<table class="rt"><thead><tr><th>Số</th><th>Cát tinh</th><th>Sao chủ đạo</th><th>Cặp cuối</th></tr></thead><tbody>${rows}</tbody></table><p class="rs" style="margin-top:6px">Các phương án đều có đủ sao đồng hành cân bằng theo quy luật khắc chế của sách.</p></div>`;
 }
 function propList(){
@@ -996,6 +1016,16 @@ function renderChan(){
   if(!html)html=`<p class="empty">Thiết lập hiện tại chưa ra phương án đủ sao chế. Chọn chèn tối đa 2 chữ số mỗi khe${state.chLock?' hoặc giữ ít chữ số đầu hơn':''}.</p>`;
   out.innerHTML=diag+html;
 }
+const CM=()=>cungMenh(state.by,state.sx);
+function menhHTML(d){
+  const cm=CM();if(!cm)return '';
+  const h=hopMenh(d,cm),grpTxt=cm.grp.join(', ');
+  return `<div class="menh"><h3 style="margin-top:0">Hợp mệnh theo năm sinh ${tagK}</h3>
+  <p><b>${cm.sx==='nu'?'Nữ':'Nam'} ${cm.y}</b> · cung <b>${cm.ten}</b> (số ${cm.c}) · <b>${cm.nhom}</b>. Chữ số hợp mệnh: <b>${grpTxt}</b>. Dãy luận có <b>${h.n}/${h.t}</b> chữ số hợp mệnh.</p>
+  <div class="mg">${cm.dirs.map(x=>`<div style="${sv(x.k)}"><b>${x.x} · ${nm(x.k)}</b>${x.ten} · ${x.huong}</div>`).join('')}</div>
+  <p class="note" style="margin-top:8px">Mỗi ô: chữ số ghép với số bản mệnh ${cm.c} ra sao nào, kèm hướng tương ứng theo la bàn Bát Trạch. Bảng này trùng hàng số ${cm.c} trong ma trận 64 cặp, vì Bát Trạch và Bát Cực Linh Số dùng chung bảng Du Niên. Tính theo năm âm lịch: người sinh trước Tết dùng năm trước.</p></div>`;
+}
+function byUI(){$('by').value=state.by||'';$('tkBy').value=state.by||'';document.querySelectorAll('.bySx button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===state.sx))}
 function profUI(){
   const t=state.tk,b=(id,arr,sel,sub)=>{$(id).innerHTML=arr.map(([v,txt,k])=>`<button type="button" data-v="${v}" aria-pressed="${sel.includes(v)}" style="${sv(k||v)}">${txt}<small><i></i>${sub(k||v)}</small></button>`).join('')};
   b('tkGoals',GOALS,t.goals,k=>ST[k].g?nm(k):nm(k)+' · đặc thù');
@@ -1008,6 +1038,7 @@ function profLines(x,F,n0){
   const i=Dp.findIndex((p,j)=>Dp[j+1]&&p.k!==Dp[j+1].k&&ST[Dp[j+1].k].g&&F.have.includes(p.k)&&F.goals.includes(Dp[j+1].k));
   if(i>=0){const a=Dp[i],c=Dp[i+1],cb=combo(a.k,c.k);L.push(`<b>Năng lực → kích phát:</b> ${ptxt(a)} ${nm(a.k)} → ${ptxt(c)} ${nm(c.k)}${cb.t?'. '+cb.t:''}`)}
   F.cs.forEach(c=>{const n=P.filter(p=>p.k===c.b).length;if(n)L.push(`<b>${c.t}:</b> bổ trợ bằng ${nm(c.b)} ×${n}`)});
+  if(F.cm){const h=hopMenh(x.s,F.cm);L.push(`<b>Hợp mệnh ${F.cm.ten}:</b> ${h.n}/${h.t} chữ số thuộc nhóm ${F.cm.grp.join(', ')}`)}
   return L.map(t=>`<li>${t}</li>`).join('');
 }
 function presUI(){
@@ -1023,7 +1054,7 @@ function renderDesign(){
   const pres=N?t.pres.filter(x=>N.p.includes(x)):[t.pre];
   if(!pres.length||!toDigits(pres[0]).d){out.innerHTML='<p class="empty" style="margin-top:18px">Chọn ít nhất một đầu số ở câu 1.</p>';return}
   if(!t.goals.length){out.innerHTML='<p class="empty" style="margin-top:18px">Chọn ít nhất một lĩnh vực ưu tiên ở câu 3.</p>';return}
-  const o={len:t.len,goals:t.goals,have:t.have,conc:t.conc,hung:t.hung,z05:t.z==='1',tail:t.tail,avoid:t.avoid},F=profileOf(o);
+  const o={len:t.len,goals:t.goals,have:t.have,conc:t.conc,hung:t.hung,z05:t.z==='1',tail:t.tail,avoid:t.avoid,cm:CM()},F=profileOf(o);
   const R=designMany(pres,o);
   if(R.err){out.innerHTML=`<p class="empty" style="margin-top:18px">Đầu số và đuôi số đã dài ${R.err.pre.length+R.err.tl.length} chữ số, vượt tổng ${t.len} chữ số ở câu 2.</p>`;return}
   const any=Object.values(R.per)[0],tl=any?any.tl:'',m=any?any.m:0;
@@ -1031,7 +1062,7 @@ function renderDesign(){
   const hp=pres.map(x=>({x,P:analyze(toDigits(x).d).pairs})).filter(o=>o.P.some(p=>!ST[p.k].g));
   const pf=!N&&any&&any.prefix.length?`Đầu số ${any.pre} có sẵn ${any.prefix.map(p=>`${ptxt(p)} ${nm(p.k)}`).join(', ')}${hp.length?'; app bổ sung sao chế cho hung tinh của đầu số':''}.`:N&&hp.length?`${hp.length} đầu số có cặp hung tinh sẵn (${hp.map(o=>o.x).join(', ')}); app bổ sung sao chế cho các đầu số này và xếp đầu số thuận hơn lên trước.`:'';
   const moi=N&&N.moi.some(x=>pres.includes(x))?`<p class="note">095 là đầu số Viettel mới nhận qua đấu giá (7/2026); kiểm tra đầu số này đã mở bán trước khi tư vấn.</p>`:'';
-  const prof=`<p><b>Hồ sơ khách:</b> kích phát ${F.goals.map(nm).join(', ')}${F.have.length?` · năng lực ${F.have.map(nm).join(', ')}`:''}${F.cs.length?` · quan tâm: ${F.cs.map(c=>c.t.toLowerCase()).join('; ')}`:''}</p>${F.clash.length?`<p class="note">${[...new Set(F.clash)].map(nm).join(', ')} trùng với vấn đề quan tâm; app dành ưu tiên cho vấn đề quan tâm.</p>`:''}`;
+  const prof=`<p><b>Hồ sơ khách:</b> kích phát ${F.goals.map(nm).join(', ')}${F.have.length?` · năng lực ${F.have.map(nm).join(', ')}`:''}${F.cs.length?` · quan tâm: ${F.cs.map(c=>c.t.toLowerCase()).join('; ')}`:''}${F.cm?` · cung ${F.cm.ten}, ${F.cm.nhom}`:''}</p>${F.clash.length?`<p class="note">${[...new Set(F.clash)].map(nm).join(', ')} trùng với vấn đề quan tâm; app dành ưu tiên cho vấn đề quan tâm.</p>`:''}`;
   const head=`<div class="diag" style="background:var(--bg);margin-top:18px">${prof}<p><b>Khung số:</b> ${netTxt} + ${m} chữ số thiết kế${tl?` + đuôi ${tl}`:''} = ${t.len} chữ số</p>${pf?`<p class="note">${pf}</p>`:''}${moi}</div>`;
   if(!R.list.length){out.innerHTML=head+'<p class="empty">Các lựa chọn hiện tại chưa dựng được dãy phù hợp. Thử mức "Hung tinh nhẹ có sao chế liền kề" ở câu 4, thêm đầu số, bớt chữ số cần tránh hoặc đổi đuôi số.</p>';return}
   const numH=x=>`<s>${x.pre}</s>${x.s.slice(x.pre.length,x.s.length-x.tl.length)}${x.tl?`<s>${x.tl}</s>`:''}`;
@@ -1053,7 +1084,7 @@ const deb=(f,ms)=>{let t=0;return()=>{clearTimeout(t);t=setTimeout(f,ms)}};
 const chanR=deb(renderChan,180),tkR=deb(renderDesign,120);
 const tkSoon=()=>{profUI();presUI();segs();tkR()};
 
-function all(){LETTERS=state.letters!==0;$('letters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(LETTERS?1:0)));$('num').value=state.num;$('cmp').value=state.cmp;['kh','coach','goal','note','rec'].forEach(i=>{$(i).value=state[i]||''});if(!Array.isArray(state.props))state.props=[];result();compare();propList();renderReport();chips();matrix();quiz();chanAll()}
+function all(){LETTERS=state.letters!==0;$('letters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(LETTERS?1:0)));byUI();$('num').value=state.num;$('cmp').value=state.cmp;['kh','coach','goal','note','rec'].forEach(i=>{$(i).value=state[i]||''});if(!Array.isArray(state.props))state.props=[];result();compare();propList();renderReport();chips();matrix();quiz();chanAll()}
 
 $('chnum').addEventListener('input',e=>{state.chan=e.target.value;chanR();save()});
 $('chFrom').addEventListener('click',()=>{state.chan=state.num;$('chnum').value=state.chan;renderChan();save()});
@@ -1077,6 +1108,8 @@ $('tkPres').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   b.textContent='Đã thêm vào So sánh';b.disabled=true;
 }));
 
+['by','tkBy'].forEach(id=>$(id).addEventListener('input',e=>{state.by=e.target.value.trim();byUI();result();renderReport();tkR();save()}));
+document.querySelectorAll('.bySx').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.sx=b.dataset.v;byUI();result();renderReport();renderDesign();save()}));
 $('letters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.letters=+b.dataset.v;all();save()});
 $('num').addEventListener('input',e=>{state.num=e.target.value;result();renderReport();save()});
 ['kh','coach','goal','note','rec'].forEach(i=>$(i).addEventListener('input',e=>{state[i]=e.target.value;renderReport();save()}));
