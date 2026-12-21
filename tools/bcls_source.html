@@ -551,7 +551,8 @@ const SRC={
   K4:['数字磁场解读 · 八星磁场逐组分析','https://number.bolt-interactive.com/number-magnetic-field'],
   K5:['数字能量 · 磁场组合 (dxqxpt.com)','https://dxqxpt.com/h-nd-23498.html'],
   K6:['Bát Cực Linh Số: 8 năng lượng và 64 cặp số (Chọn Số Mobifone)','https://www.chonsomobifone.com/tin-tuc/bat-cuc-linh-so-la-gi'],
-  K7:['兆易堂 · 特殊数字 5 (Sina)','https://k.sina.cn/article_6414966485_17e5c9ed5001015duh.html']
+  K7:['兆易堂 · 特殊数字 5 (Sina)','https://k.sina.cn/article_6414966485_17e5c9ed5001015duh.html'],
+  K8:['Cách tính cung phi (cung mệnh Bát Trạch) theo năm sinh âm lịch (Batdongsan Wiki)','https://wiki.batdongsan.com.vn/wiki/lam-sao-de-biet-minh-menh-gi-818945']
 };
 const DOM={
   TY:{d:[['Tính cách','Thông minh, hiền hậu, chân thành'],['Tài chính','Nguồn thu đều, nhiều kênh tiền, có thêm lộc bất ngờ'],['Sự nghiệp','Dễ làm nên việc lớn; hợp công việc dùng lời nói như giảng dạy, luật, bảo hiểm'],['Tình cảm','Chính duyên, hôn nhân, quan hệ chân thành']],c:'',s:['K2','K3','K4']},
@@ -1120,7 +1121,7 @@ async function lbStart(){
 function menhHTML(d){
   const cm=CM();if(!cm)return '';
   const h=hopMenh(d,cm),grpTxt=cm.grp.join(', ');
-  return `<div class="menh"><h3 style="margin-top:0">Hợp mệnh theo năm sinh ${tagK}</h3>
+  return `<div class="menh"><h3 style="margin-top:0">Hợp mệnh theo năm sinh ${tagK} ${srcl('K8')}</h3>
   <p><b>${cm.sx==='nu'?'Nữ':'Nam'} ${cm.y}</b> · cung <b>${cm.ten}</b> (số ${cm.c}) · <b>${cm.nhom}</b>. Chữ số hợp mệnh: <b>${grpTxt}</b>. Dãy luận có <b>${h.n}/${h.t}</b> chữ số hợp mệnh.</p>
   <div class="mg">${cm.dirs.map(x=>`<div style="${sv(x.k)}"><b>${x.x} · ${nm(x.k)}</b>${x.ten} · ${x.huong}</div>`).join('')}</div>
   <p class="note" style="margin-top:8px">Mỗi ô: chữ số ghép với số bản mệnh ${cm.c} ra sao nào, kèm hướng tương ứng theo la bàn Bát Trạch. Bảng này trùng hàng số ${cm.c} trong ma trận 64 cặp, vì Bát Trạch và Bát Cực Linh Số dùng chung bảng Du Niên. Tính theo năm âm lịch: người sinh trước Tết dùng năm trước.</p></div>`;
