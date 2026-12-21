@@ -3,6 +3,8 @@
 // (cần mã khởi tạo dùng một lần), lưu dạng băm scrypt trong Upstash Redis dùng chung với /qlch.
 // Nếu đặt biến môi trường BCLS_PIN thì biến này được ưu tiên (dùng khi quên mã).
 // Sai 10 lần trong 10 phút → khóa tạm. Phiên đăng nhập là mã ngẫu nhiên, hết hạn sau 30 ngày.
+// Máy chính: chỉ một thiết bị (gắn bằng cookie HttpOnly riêng) được đổi mã và đăng xuất thiết bị khác.
+// Mất máy chính hoặc quên mã: dùng mã khôi phục một lần (chỉ lưu băm ở RESET_HASH).
 // Nhật ký đăng nhập: thời gian, loại máy, khu vực ước lượng, IP đã che; giữ 90 ngày, tối đa 300 dòng.
 const crypto = require('crypto');
 const PAYLOAD = require('./_bcls_payload.js');
@@ -11,6 +13,8 @@ const P = 'bcls:';
 const SETUP_HASH = '72f3e249c5a8a65dbf7f30c9e82b9a85:644ae95e7d953640bc75620f122d9c81f27f0dd71da349f429c84be7d14e3528';
 const TOKEN_TTL = 60 * 60 * 24 * 30;
 const LOG = P + 'log', LOG_MAX = 300, LOG_DAYS = 90;
+const RESET_HASH = '22d09aa22832287b370f0190d9a5e290:08f2d99862efad193617c3efcf84dce4e5bea4f1cf992176796a94538bacb080';
+const OWN = P + 'owner', OWN_COOKIE = 'bcls_own', OWN_AGE = 60 * 60 * 24 * 400;
 
 function err(message, code) { const e = new Error(message); e.code = code || ''; return e; }
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -118,6 +122,30 @@ async function tokKeys(prefix) {
   } while (cur !== '0' && ++n < 50);
   return [...new Set(out)];
 }
+function cookie(req, name) {
+  const m = hdr(req, 'cookie').split(';').map((x) => x.trim()).find((x) => x.startsWith(name + '='));
+  return m ? decodeURIComponent(m.slice(name.length + 1)) : '';
+}
+function setOwnCookie(res, key) {
+  res.setHeader('Set-Cookie', OWN_COOKIE + '=' + (key || '') + '; Path=/api/bcls; Max-Age=' + (key ? OWN_AGE : 0) + '; HttpOnly; Secure; SameSite=Strict');
+}
+async function owner(req) {
+  const o = parseSess(await cmd('GET', OWN));
+  if (!o.h) return { set: false, me: false };
+  const k = cookie(req, OWN_COOKIE);
+  return { set: true, me: !!k && sha(k) === o.h, dev: o.dev || '', place: o.place || '', t: o.t || null };
+}
+async function bindOwner(req, res) {
+  const key = crypto.randomBytes(32).toString('hex');
+  await cmd('SET', OWN, JSON.stringify({ h: sha(key), t: Date.now(), ...meta(req) }));
+  setOwnCookie(res, key);
+}
+async function mustOwner(req, what) {
+  const o = await owner(req);
+  if (!o.set) throw err('Chưa có máy chính. Đặt máy chính trước, rồi mới ' + what + '.', 'owner');
+  if (!o.me) throw err('Chỉ máy chính (' + (o.dev || 'máy đã đăng ký') + ') mới ' + what + '.', 'owner');
+  return o;
+}
 async function issue(req, ev) {
   const token = crypto.randomBytes(32).toString('hex'), h = sha(token), now = Date.now();
   await cmd('SET', P + 'tok:' + h, JSON.stringify({ c: now, l: now, ...meta(req) }), 'EX', String(TOKEN_TTL));
@@ -189,10 +217,47 @@ module.exports = async (req, res) => {
         sessions.push({ id: kh.slice(0, 12), cur: kh === h, c: s.c || null, l: s.l || null, dev: s.dev || '', place: s.place || '', ip: s.ip || '' });
       });
       sessions.sort((a, b) => (b.cur - a.cur) || ((b.l || 0) - (a.l || 0)));
-      return res.status(200).json({ ok: true, data: { entries, sessions, days: LOG_DAYS } });
+      const own = await owner(req);
+      if (own.me) setOwnCookie(res, cookie(req, OWN_COOKIE));
+      return res.status(200).json({ ok: true, data: { entries, sessions, days: LOG_DAYS, owner: own } });
+    }
+    if (body.fn === 'bind') {
+      const h = await session(body);
+      await guard();
+      const st = await pinState();
+      const good = st.mode === 'env' ? same(body.pin || '', process.env.BCLS_PIN) : verifyHash(body.pin, st.stored);
+      if (!good) { await failed(); await logEv(req, 'fail', h.slice(0, 12)); throw err('Mã truy cập chưa đúng.', 'auth'); }
+      const o = await owner(req);
+      if (o.set && !o.me) throw err('Đã có máy chính (' + (o.dev || 'máy đã đăng ký') + '). Bỏ máy chính trên máy đó, hoặc dùng mã khôi phục.', 'owner');
+      await bindOwner(req, res);
+      await logEv(req, 'bind', h.slice(0, 12));
+      return res.status(200).json({ ok: true });
+    }
+    if (body.fn === 'unbind') {
+      const h = await session(body);
+      await mustOwner(req, 'bỏ máy chính');
+      await cmd('DEL', OWN);
+      setOwnCookie(res, '');
+      await logEv(req, 'unbind', h.slice(0, 12));
+      return res.status(200).json({ ok: true });
+    }
+    if (body.fn === 'recover') {
+      await guard();
+      const code = String(body.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!verifyHash(code, RESET_HASH)) { await failed(); await logEv(req, 'fail'); throw err('Mã khôi phục chưa đúng.', 'auth'); }
+      if ((await pinState()).mode === 'env') throw err('Mã đang đặt bằng biến môi trường BCLS_PIN trên Vercel; đổi mã tại đó.');
+      const pin = checkNewPin(body.pin);
+      if ((await cmd('SET', P + 'reset:' + sha(RESET_HASH), String(Date.now()), 'NX')) !== 'OK') throw err('Mã khôi phục này đã được dùng.', 'used');
+      await cmd('SET', P + 'pin', hashPin(pin));
+      const ks = await tokKeys();
+      if (ks.length) await cmd('DEL', ...ks);
+      await cmd('DEL', P + 'fail');
+      await bindOwner(req, res);
+      return res.status(200).json({ ok: true, data: await issue(req, 'recover') });
     }
     if (body.fn === 'revoke') {
       const h = await session(body), id = String(body.id || '');
+      await mustOwner(req, 'đăng xuất được thiết bị khác');
       if (!/^[0-9a-f]{12}$/.test(id)) throw err('Thiết bị không hợp lệ.');
       if (h.startsWith(id)) throw err('Đây là thiết bị đang dùng. Dùng “Khóa app trên thiết bị này” để đăng xuất.');
       const ks = await tokKeys(id);
@@ -202,17 +267,19 @@ module.exports = async (req, res) => {
     }
     if (body.fn === 'logoutOthers') {
       const h = await session(body);
+      await mustOwner(req, 'đăng xuất được thiết bị khác');
       const ks = (await tokKeys()).filter((k) => k !== P + 'tok:' + h);
       if (ks.length) await cmd('DEL', ...ks);
       await logEv(req, 'others', h.slice(0, 12));
       return res.status(200).json({ ok: true, data: { n: ks.length } });
     }
     if (body.fn === 'changePin') {
-      const key = P + 'tok:' + sha(String(body.token || ''));
-      if (!body.token || !(await cmd('GET', key))) throw err('Phiên đăng nhập đã hết hạn.', 'auth');
+      await session(body);
+      await mustOwner(req, 'đổi được mã truy cập');
+      await guard();
       const st = await pinState();
       if (st.mode === 'env') throw err('Mã đang đặt bằng biến môi trường BCLS_PIN trên Vercel; đổi mã tại đó.');
-      if (!verifyHash(body.old, st.stored)) { await guard(); await failed(); throw err('Mã hiện tại chưa đúng.', 'auth'); }
+      if (!verifyHash(body.old, st.stored)) { await failed(); await logEv(req, 'fail', sha(String(body.token)).slice(0, 12)); throw err('Mã hiện tại chưa đúng.', 'auth'); }
       await cmd('SET', P + 'pin', hashPin(checkNewPin(body.pin)));
       await logEv(req, 'pin', sha(String(body.token)).slice(0, 12));
       return res.status(200).json({ ok: true });

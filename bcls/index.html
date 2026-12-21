@@ -21,6 +21,7 @@ input:focus{outline:3px solid rgba(179,38,30,.35);outline-offset:1px}
 .chk input{width:20px;height:20px;accent-color:#b3261e}
 button{width:100%;margin-top:18px;min-height:50px;border:0;border-radius:12px;background:#0f2d2b;color:#efe8d8;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
 button[disabled]{opacity:.6}
+button.lnk{width:auto;min-height:44px;margin-top:6px;padding:0;background:none;color:#0f2d2b;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
 #msg{min-height:22px;margin:14px 0 0;font-size:14.5px;color:#b3261e}
 .note{font-size:13.5px;color:#6b6457;margin-top:12px}
 </style>
@@ -32,7 +33,7 @@ button[disabled]{opacity:.6}
   <p class="sub">Khu vực riêng · Coach Bạch Đằng</p>
   <form id="f" novalidate hidden>
     <div id="setupRow" hidden>
-      <label for="code">Mã khởi tạo (dùng một lần)</label>
+      <label for="code" id="codeL">Mã khởi tạo (dùng một lần)</label>
       <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
     </div>
     <label for="pin" id="pinL">Mã truy cập</label>
@@ -44,6 +45,7 @@ button[disabled]{opacity:.6}
     <label class="chk"><input id="remember" type="checkbox" checked> Ghi nhớ trên thiết bị này</label>
     <button id="go" type="submit">Mở app</button>
     <p class="note" id="hint"></p>
+    <button type="button" class="lnk" id="swap" hidden>Quên mã hoặc mất máy chính?</button>
   </form>
   <p id="msg" role="alert">Đang kiểm tra…</p>
 </main>
@@ -53,15 +55,19 @@ const getTok=()=>{try{return localStorage.getItem(TK)||sessionStorage.getItem(TK
 const setTok=(t,keep)=>{try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);if(t)(keep?localStorage:sessionStorage).setItem(TK,t)}catch(e){}};
 async function call(b){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json()}
 function openApp(html){document.open();document.write(html);document.close()}
-let SETUP=false;
-function mode(setup){
-  SETUP=setup;$('f').hidden=false;$('setupRow').hidden=!setup;$('pin2Row').hidden=!setup;
-  $('pinL').textContent=setup?'Mã truy cập mới (tối thiểu 6 ký tự)':'Mã truy cập';
-  $('pin').autocomplete=setup?'new-password':'current-password';
-  $('go').textContent=setup?'Tạo mã và mở app':'Mở app';
-  $('hint').textContent=setup?'Lần đầu sử dụng: nhập mã khởi tạo rồi tự đặt mã truy cập riêng. Mã khởi tạo hết hiệu lực ngay sau bước này.':'';
-  $('msg').textContent='';(setup?$('code'):$('pin')).focus();
+let SETUP=false,M='login';
+function mode(m){
+  if(m===true)m='setup';if(m===false)m='login';M=m;SETUP=m!=='login';
+  $('f').hidden=false;$('setupRow').hidden=!SETUP;$('pin2Row').hidden=!SETUP;
+  $('codeL').textContent=m==='recover'?'Mã khôi phục (dùng một lần)':'Mã khởi tạo (dùng một lần)';
+  $('pinL').textContent=SETUP?'Mã truy cập mới (tối thiểu 6 ký tự)':'Mã truy cập';
+  $('pin').autocomplete=SETUP?'new-password':'current-password';
+  $('go').textContent=m==='recover'?'Khôi phục và mở app':SETUP?'Tạo mã và mở app':'Mở app';
+  $('hint').textContent=m==='recover'?'Nhập mã khôi phục rồi đặt mã truy cập mới. Mọi thiết bị khác bị đăng xuất, máy này trở thành máy chính. Mã khôi phục hết hiệu lực ngay sau bước này.':SETUP?'Lần đầu sử dụng: nhập mã khởi tạo rồi tự đặt mã truy cập riêng. Mã khởi tạo hết hiệu lực ngay sau bước này.':'';
+  $('swap').hidden=m==='setup';$('swap').textContent=m==='recover'?'Quay lại đăng nhập':'Quên mã hoặc mất máy chính?';
+  $('msg').textContent='';(SETUP?$('code'):$('pin')).focus();
 }
+$('swap').addEventListener('click',()=>mode(M==='recover'?'login':'recover'));
 async function init(){
   const t=getTok();
   if(t){try{const j=await call({fn:'open',token:t});if(j.ok){openApp(j.data.html);return}}catch(e){}setTok(null)}
@@ -75,7 +81,7 @@ $('f').addEventListener('submit',async e=>{
   if(SETUP&&pin!==$('pin2').value){msg.textContent='Hai lần nhập mã truy cập chưa khớp.';return}
   btn.disabled=true;
   try{
-    const j=await call(SETUP?{fn:'setup',code:$('code').value,pin}:{fn:'login',pin});
+    const j=await call(M==='recover'?{fn:'recover',code:$('code').value,pin}:M==='setup'?{fn:'setup',code:$('code').value,pin}:{fn:'login',pin});
     if(!j.ok){msg.textContent=j.error||'Chưa mở được app.';if(j.code==='exists')mode(false);return}
     setTok(j.data.token,$('remember').checked);openApp(j.data.html);
   }catch(err){msg.textContent='Chưa kết nối được máy chủ. Thử lại sau.'}
