@@ -1,0 +1,2 @@
+Bộ đọc chữ trong ảnh chạy ngay trên thiết bị: tesseract.js 5 và tesseract.js-core 5 (giấy phép Apache-2.0), dữ liệu tiếng Anh eng 4.0.0_best_int của Tesseract OCR (Apache-2.0).
+https://github.com/naptha/tesseract.js
