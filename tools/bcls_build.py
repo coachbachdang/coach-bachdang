@@ -169,6 +169,9 @@ i = s.rfind('</body>')
 assert i > 0
 s = s[:i] + BL + s[i:]
 
+# Bộ đọc ảnh tự lưu trữ tại /bcls/ocr/ (không phụ thuộc CDN)
+rep('<script id="core">', '<script>window.BCLS_OCR="/bcls/ocr/"</script><script id="core">')
+
 (ROOT / "api" / "_bcls_payload.js").write_text(
     "// App Bát Cực Linh Số, chỉ trả về qua api/bcls.js sau khi nhập đúng mã. Tạo bởi tools/bcls_build.py\n"
     "module.exports = " + json.dumps(s, ensure_ascii=False) + ";\n", encoding="utf-8")
