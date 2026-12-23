@@ -10,6 +10,14 @@
       "destination": "/BPTH/index.html"
     },
     {
+      "source": "/bnsh",
+      "destination": "/BNSH/index.html"
+    },
+    {
+      "source": "/bnsh/",
+      "destination": "/BNSH/index.html"
+    },
+    {
       "source": "/baogia-BPTH",
       "destination": "/baogia-bpth/index.html"
     },
