@@ -658,7 +658,7 @@ const avail = u => HAS_ST ? u.s === 0 : true;
 /* Shophouse chưa có trên rổ hàng chung vẫn được tìm và gợi ý, kèm nhắc hỏi admin căn còn trống */
 const canOffer = u => avail(u) || (isSh(u) && u.s < 0);
 
-/* Shophouse tầng 1 tháp A: rổ hàng mã hóa chưa có dòng shophouse, lấy giá từ bảng giá công khai gia-can.json (cùng nguồn trang phiếu, khớp bảng giá SH tháp A) */
+/* Shophouse tầng 1 tháp A: giá lấy từ bảng giá công khai gia-can.json (khớp file check giá GHC 05/12/2026); trạng thái đọc trực tiếp từ rổ hàng chung (dòng SH.A1-xx), danh sách nhập tay chỉ dùng khi rổ hàng chưa có dòng của căn */
 async function addShophouse(){
   if (U.some(isSh)) return;
   try {
@@ -1521,7 +1521,7 @@ async function readGviz(){
   const rows = [];
   for (const row of res.table.rows) {
     if (!row || !row.c) continue;
-    const code = cell(row, idx[0]).toUpperCase();
+    const code = liveCode(cell(row, idx[0]));
     if (!/^[A-E]\d{1,2}-\d{2}$/.test(code)) continue;
     rows.push(idx.map((i, j)=> j === 0 ? code : cell(row, i)));
   }
@@ -1535,10 +1535,12 @@ async function readScript(fresh){
   return r.json();
 }
 
+/* Mã căn trên rổ hàng chung: shophouse ghi "SH.A1-01" (nhập GHC từ 14/12/2026), trang dùng "A1-01" */
+const liveCode = c => String(c || "").trim().toUpperCase().replace(/^SH[.\s_-]*/, "");
 function applyLive(j){
   const seen = new Set(); const unknown = {}; const today = new Date(); today.setHours(0,0,0,0);
   for (const row of j.rows) {
-    const [code, st, coc, dl, ht, qh, stSau] = row; const u = BY.get(code); if (!u) continue; seen.add(code); u.live = true;
+    const [raw, st, coc, dl, ht, qh, stSau] = row; const code = liveCode(raw); const u = BY.get(code); if (!u) continue; seen.add(code); u.live = true;
     const s2 = normTxt(stSau) ? normSt(stSau) : -9;
     u.s = s2 >= 0 ? s2 : normSt(st);
     if (u.s < 0) { const k = (st || "").trim() || "(trống)"; unknown[k] = (unknown[k] || 0) + 1; }
