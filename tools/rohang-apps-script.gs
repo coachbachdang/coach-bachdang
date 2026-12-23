@@ -35,7 +35,7 @@ function read_() {
   const idx = COLS.map(function (c) { const n = norm_(c); return head.findIndex(function (x) { return x.indexOf(n) === 0; }); });
   const rows = [];
   for (let r = h + 1; r < v.length; r++) {
-    const code = String(v[r][idx[0]] || '').trim().toUpperCase();
+    const code = String(v[r][idx[0]] || '').trim().toUpperCase().replace(/^SH[.\s_-]*/, '');   // shophouse ghi SH.A1-01
     if (!/^[A-E]\d{1,2}-\d{2}$/.test(code)) continue;
     rows.push(idx.map(function (i, j) { return j === 0 ? code : (i >= 0 ? String(v[r][i]).trim() : ''); }));
   }
