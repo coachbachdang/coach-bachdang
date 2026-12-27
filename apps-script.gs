@@ -1,3 +1,4 @@
+// Bản đang chạy nằm ở Apps Script "Thu Lead" (gắn với bảng Đăng ký Tư vấn). Bản đó có phần đồng bộ lịch khác bản này: sửa thẳng ở đó, đừng dán đè cả file.
 var SHEET_NAME   = 'Đăng ký tư vấn';
 var COACH_EMAIL  = 'hoangbachdang@gmail.com';
 var CALENDAR_URL = 'https://calendar.app.google/FachrnGSrjeT1ote9';
@@ -56,6 +57,7 @@ function checkNewRegistrations() {
   var props   = PropertiesService.getScriptProperties();
   var lastSent = parseInt(props.getProperty('lastSentRow') || '1');
 
+  if (lastRow < lastSent) { props.setProperty('lastSentRow', lastRow.toString()); return; } // vừa xóa dòng: lùi mốc
   if (lastRow <= lastSent) return;
 
   var data = sheet.getDataRange().getValues();
@@ -74,6 +76,7 @@ function checkNewRegistrations() {
 }
 
 function _sendEmails(name, phone, clientEmail, goal, message) {
+  if (String(goal).indexOf('F1 Nghề Coach') === 0) { _baoF1(name, phone, goal, message); return; }
   // Email gửi cho khách hàng
   if (clientEmail) {
     var clientSubject = 'Xác nhận đăng ký tư vấn — Coach Bạch Đằng | Ageas Life';
@@ -232,4 +235,44 @@ function resetTracking() {
   var lastRow = sheet ? sheet.getLastRow() : 1;
   PropertiesService.getScriptProperties().setProperty('lastSentRow', lastRow.toString());
   Logger.log('lastSentRow reset to: ' + lastRow);
+}
+
+// Thư báo riêng cho F1 từ trang /nghe-coach, tự tra tên người giới thiệu theo mã
+function _baoF1(name, phone, goal, message) {
+  var lay = function (nhan) {
+    var m = String(message).match(new RegExp(nhan + ': ([^|]*)'));
+    return m ? m[1].trim() : '';
+  };
+  var sdt = String(phone).replace(/\D/g, '');
+  if (sdt.length === 9) sdt = '0' + sdt;
+  var email = lay('Email'), nguon = lay('Nguồn'), ma = lay('Mã của họ'), moi = lay('Người giới thiệu');
+
+  var gioiThieu = 'chưa có';
+  if (/^[a-z0-9]{1,12}$/i.test(moi)) {
+    gioiThieu = 'mã ' + moi;
+    var ds = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME).getDataRange().getDisplayValues();
+    for (var i = 1; i < ds.length; i++) {
+      var k = String(ds[i][6]).match(/Mã của họ: ([^|]*)/);
+      if (k && k[1].trim() === moi) { gioiThieu = ds[i][1] + ' (' + ds[i][2] + '), mã ' + moi; break; }
+    }
+  }
+
+  var coEmail = email.indexOf('@') > 0;
+  var body = 'Có F1 mới vừa nhận quà Nghề Coach.\n\n'
+    + '- Họ tên: ' + name + '\n'
+    + '- Zalo: ' + sdt + '\n'
+    + '- Mở Zalo: https://zalo.me/' + sdt.replace(/^0/, '84') + '\n'
+    + '- Email: ' + (coEmail ? email : 'chưa có') + '\n'
+    + '- Mong muốn: ' + String(goal).replace('F1 Nghề Coach: ', '') + '\n'
+    + '- Đến từ: ' + nguon + '\n'
+    + '- Người giới thiệu: ' + gioiThieu + '\n'
+    + '- Mã riêng của họ: ' + ma + '\n\n'
+    + 'VIỆC CỦA ANH HÔM NAY\n'
+    + 'Nhắn Zalo cho họ, chép sẵn lời dưới đây:\n\n'
+    + 'Chào ' + name + ', tôi là Bạch Đằng. Cảm ơn anh chị đã nhận bộ quà Buổi Coaching Đầu Tiên. '
+    + 'Điều gì khiến anh chị quan tâm đến nghề Coach lúc này? '
+    + 'Mời anh chị vào nhóm để nhận đường dẫn hai buổi học online: https://zalo.me/g/ahcqkwxqlrqfuwiekuux\n\n'
+    + (coEmail ? 'Email quà và email nhắc lịch: hệ thống tự gửi.' : 'Người này chưa để lại email, anh nhắc lịch học cho họ qua Zalo.')
+    + '\n\nAgeas Life, hệ thống tự động';
+  MailApp.sendEmail(COACH_EMAIL, '[Nghề Coach] F1 mới: ' + name, body);
 }
