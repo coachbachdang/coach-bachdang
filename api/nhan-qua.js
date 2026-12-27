@@ -1,6 +1,6 @@
 // Phễu /nghe-coach: lưu F1 vào Google Sheet sẵn có, gửi quà và hẹn giờ chuỗi email qua Resend.
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbymRkZ6Mh8MMrc4kigoNNZAxLW-m3BXQPar42oRvKf6Z4mBlKkDzCCCjJ4gl0wynlgqPQ/exec';
-const LINK = 'https://hoangbachdang.com/nghe-coach';
+const LINK = 'https://hoangbachdang.com/nghe-coach?qua=1';
 const ZALO = 'https://zalo.me/84784313668';
 const BUOI_1 = { chu: '20 giờ, thứ Ba 19/1/2027', ngay: '2027-01-19' };
 const BUOI_2 = { chu: '20 giờ, thứ Năm 21/1/2027', ngay: '2027-01-21' };
