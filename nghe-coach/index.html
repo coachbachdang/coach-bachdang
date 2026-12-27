@@ -158,7 +158,7 @@ if(coLS)try{const r=fetch("/api/nhan-qua",{method:"POST",headers:{"Content-Type"
 $("chao").textContent="Mời "+ten+" mở quà";
 if(CAU_HINH.LINK_NHOM_ZALO.startsWith("https://"))$("zl").href=CAU_HINH.LINK_NHOM_ZALO;else{$("zl").href="https://zalo.me/84784313668";$("zl").textContent="Nhắn Zalo giữ chỗ"}
 man(3);$("chao").focus({preventScroll:true})};
-if(P.get("qua")==="1"){maMoi="tu-thu";$("chao").textContent="Mời anh chị mở quà";$("zl").href=CAU_HINH.LINK_NHOM_ZALO.startsWith("https://")?CAU_HINH.LINK_NHOM_ZALO:"https://zalo.me/84784313668";if(!CAU_HINH.LINK_NHOM_ZALO)$("zl").textContent="Nhắn Zalo giữ chỗ";man(3)}
+if(P.get("qua")==="1"){maMoi=/^[a-z0-9]{1,12}$/.test(P.get("ma")||"")?P.get("ma"):"tu-thu";$("chao").textContent="Mời anh chị mở quà";$("zl").href=CAU_HINH.LINK_NHOM_ZALO.startsWith("https://")?CAU_HINH.LINK_NHOM_ZALO:"https://zalo.me/84784313668";if(!CAU_HINH.LINK_NHOM_ZALO)$("zl").textContent="Nhắn Zalo giữ chỗ";man(3)}
 $("cs").onclick=async()=>{const t="Mình vừa nhận bộ quà Buổi Coaching Đầu Tiên, có sẵn kịch bản 30 phút. Mình nghĩ đến bạn vì ai có chuyện cũng tìm đến bạn. Bạn mở ở đây nhé: "+location.origin+location.pathname+"?nguon=ban-be&moi="+maMoi;
 try{await navigator.clipboard.writeText(t);$("csx").textContent="Đã sao chép. Anh chị dán vào Zalo hoặc Messenger."}catch(e){$("csx").textContent=t}};
 </script></body></html>

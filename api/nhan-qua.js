@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
 
   let thu = 0;
   if (email && process.env.RESEND_API_KEY) {
-    for (const t of chuoiThu(ten, new Date())) {
+    for (const t of chuoiThu(ten, new Date(), /^[a-z0-9]{1,12}$/.test(d.mamoi || '') ? d.mamoi : '')) {
       try { await gui(email, t); thu++; } catch (e) { console.error('nhan-qua email:', e.message); }
       await cho(550);
     }
@@ -47,12 +47,12 @@ module.exports = async (req, res) => {
   return res.status(200).json({ ok: true, thu });
 };
 
-function chuoiThu(ten, nay) {
+function chuoiThu(ten, nay, ma) {
   const sau = (n) => new Date(nay.getTime() + n * 864e5);
   const luc8 = (ngay) => new Date(ngay + 'T08:00:00+07:00');
   const homSau = new Date(luc8(BUOI_2.ngay).getTime() + 864e5);
   const ds = [
-    { td: 'Bộ quà Buổi Coaching Đầu Tiên của ' + ten, nd: `Bộ quà của anh chị ở đây: ${LINK}\n\nTối nay, anh chị mời một người thân quen và làm theo kịch bản 30 phút. Đó là buổi coaching đầu tiên của anh chị.\n\nHai buổi học online cùng tôi:\n1. ${BUOI_1.chu}: thực hành buổi coaching đầu tiên\n2. ${BUOI_2.chu}: con đường làm nghề Coach\n\nNhắn Zalo giữ chỗ: ${ZALO}` },
+    { td: 'Bộ quà Buổi Coaching Đầu Tiên của ' + ten, nd: `Bộ quà của anh chị ở đây: ${LINK}${ma ? '&ma=' + ma : ''}\n\nTối nay, anh chị mời một người thân quen và làm theo kịch bản 30 phút. Đó là buổi coaching đầu tiên của anh chị.\n\nHai buổi học online cùng tôi:\n1. ${BUOI_1.chu}: thực hành buổi coaching đầu tiên\n2. ${BUOI_2.chu}: con đường làm nghề Coach\n\nNhắn Zalo giữ chỗ: ${ZALO}` },
     { luc: sau(1), td: 'Buổi coaching đầu tiên của ' + ten + ' thế nào?', nd: 'Anh chị đã mời ai cho buổi đầu tiên?\n\nHôm nay, anh chị thử chỉ một câu: "Điều gì ở chuyện này quan trọng với bạn nhất?" Rồi lặng im và nghe trọn câu trả lời.\n\nTrả lời thư này kể tôi nghe điều đã xảy ra. Tôi đọc từng thư.' },
     { luc: sau(3), td: 'Điều nghề xây dựng dạy tôi về con người', nd: 'Tôi xuất thân là kỹ sư xây dựng, rồi hơn 18 năm làm kinh doanh.\n\nTôi gặp nhiều người bên ngoài thành công mà bên trong mất phương hướng. Lúc đó tôi hiểu: công trình đứng vững nhờ phần nằm dưới mặt đất. Với con người, phần móng ấy là hiểu chính mình.\n\nCòn anh chị, trải nghiệm nào đã làm nên phần móng của mình?' },
     { luc: luc8(BUOI_1.ngay), td: 'Tối nay mình gặp nhau nhé ' + ten, nd: `Buổi 1 diễn ra lúc ${BUOI_1.chu}.\n\nAnh chị chuẩn bị một cuốn sổ và một câu hỏi mình đang mang trong lòng. Mình cùng thực hành ngay tại buổi.\n\nNhận đường dẫn tham dự qua Zalo: ${ZALO}` },
