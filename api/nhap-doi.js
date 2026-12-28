@@ -11,6 +11,7 @@ module.exports = async (req, res) => {
   if (!/^https:\/\/([\w-]+\.)*(hoangbachdang\.com|vercel\.app)$/.test(goc)) return res.status(403).json({ ok: false });
   const d = req.body || {};
   if (d.web) return res.status(200).json({ ok: true });
+  if (Date.now() >= Date.parse('2027-01-22T22:05:00+07:00')) return res.status(410).json({ ok: false });
   const ten = sach(d.ten, 80);
   if (d.dongy !== true || !ten || !/^0\d{9}$/.test(d.sdt || '') || !/^NHAPDOI [A-Z0-9]{5}$/.test(d.ma || '')) return res.status(400).json({ ok: false });
 
