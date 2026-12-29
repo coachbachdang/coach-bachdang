@@ -255,7 +255,7 @@ function xlNotes(ctx){
   if (lp) {
     n.push("Lãi suất sau ưu đãi là giả định để minh họa, lãi thực tế theo ngân hàng tại thời điểm đó. Ân hạn gốc đến bàn giao " + (lp.code === "02" || lp.code === "05" ? "theo chính sách Chủ đầu tư." : "là giả định, theo ngân hàng duyệt.") + " Khách có thể trả bớt nợ trước hạn theo điều kiện của ngân hàng.");
     n.push(...loanNotes(lp).split("</p>").map(xlStrip).filter(Boolean));
-    if (lp.over24) n.push("Từ giải ngân đến bàn giao quá 24 tháng: phần lãi vượt thời gian hỗ trợ của PTTT 02, 05 cần xác nhận với Chủ đầu tư; bảng tạm tính theo lãi sau ưu đãi.");
+    if (lp.over24) n.push("Từ giải ngân đến bàn giao quá 24 tháng: phần lãi vượt thời gian hỗ trợ của PTTT 05 cần xác nhận với Chủ đầu tư; bảng tạm tính theo lãi sau ưu đãi.");
   }
   n.push(`${pl.short} · ${pl.loan}. ` + pl.policy.join(" "));
   if (ctx.cs === "thue") n.push(`Chủ đầu tư cam kết thuê lại ${ctx.rentM} triệu/tháng trong 24 tháng kể từ thông báo bàn giao (Thông báo 12/TB-ĐTTH ngày 12/11/2026), khách dùng để trả nợ ở giai đoạn này. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.`);
@@ -267,7 +267,7 @@ function xlNotes(ctx){
 
 /* So sánh các phương thức: chênh lệch tách hai phần để khách hiểu (không đưa tổng chi phí tiền tỷ) */
 function xlCompare(ctx){
-  const rows = (ctx.order || PLAN_ORDER).map(c=>{ const qq = ctx.getQ(c), o = ctx.cmpOpts(c); return { c, q:qq, o, k:costTo(qq, o) }; });
+  const rows = (ctx.order || CUSTOMER_ORDER).map(c=>{ const qq = ctx.getQ(c), o = ctx.cmpOpts(c); return { c, q:qq, o, k:costTo(qq, o) }; });
   const best = Math.min(...rows.map(r=>r.k.total)), B = rows.find(r=>r.k.total === best);
   rows.forEach(r=>{ r.d = r.k.total - best; r.dp = (r.q.T + r.q.fee) - (B.q.T + B.q.fee); r.di = r.k.iH - B.k.iH; });
   const mv = v => xlMoney(Math.abs(v));
@@ -296,7 +296,7 @@ function xlSummarySheet(ctx, where){
   line("Phí bảo trì 2%", xlMoney(q.fee), `${vnd(q.fee)} · đóng khi nhận bàn giao`);
   line("Tổng thanh toán", xlMoney(q.T + q.fee), vnd(q.T + q.fee), true);
   if (u.dt) line("Đơn giá chưa VAT", `${(q.N / u.dt / 1e6).toLocaleString("vi-VN", { maximumFractionDigits:1 })} triệu/m²`, "theo diện tích tim tường");
-  if (q.saving > 0) line(q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc PTTT 02", xlMoney(q.saving), `${xlPct(q.saving / q.b02 * 100)} tổng giá, nhờ chiết khấu ${pl.discLabel ? pl.discLabel.replace(/^Chiết khấu /, "") : ""}${q.disc4 ? " và chiết khấu thêm 4%" : ""}`);
+  if (q.saving > 0) line(q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc", xlMoney(q.saving), `${xlPct(q.saving / q.b02 * 100)} tổng giá, nhờ chiết khấu ${pl.discLabel ? pl.discLabel.replace(/^Chiết khấu /, "") : ""}${q.disc4 ? " và chiết khấu thêm 4%" : ""}`);
   if (ctx.cs === "thue") line("Chủ đầu tư thuê lại", `${ctx.rentM} triệu/tháng`, `24 tháng kể từ thông báo bàn giao, tổng ${(ctx.rentM * 24).toLocaleString("vi-VN")} triệu; giá căn không đổi`);
   sh.blank();
 
@@ -464,7 +464,7 @@ function xlOverviewBook(ctx){
   if (ctx.manual) sh.note("Giá tính theo số nhập tay, chưa phải giá riêng của căn. Giá đúng căn theo báo giá mã căn.", "txtB");
   sh.blank();
   sh.sec("GIÁ TRỊ CĂN HỘ");
-  sh.kv(q.sh ? "Giá gốc theo đơn giá bảng giá, chưa VAT" : "Giá gốc PTTT 02, chưa VAT", q.n02, 2);
+  sh.kv(q.sh ? "Giá gốc theo đơn giá bảng giá, chưa VAT" : "Giá gốc, chưa VAT", q.n02, 2);
   if (q.discPlan) sh.kv(pl.discLabel, -q.discPlan, 2, null, pl.discNote);
   if (q.disc4) sh.kv("Chiết khấu thêm 4% · Lựa chọn 2, TB 12/TB-ĐTTH", -q.disc4, 2, null, `4% trên giá sau chiết khấu ${pl.short}, chưa VAT`);
   sh.kv("Giá trị căn hộ chưa VAT", q.N, 2);
@@ -473,7 +473,7 @@ function xlOverviewBook(ctx){
   sh.kv("Phí bảo trì 2% giá chưa VAT", q.fee, 2, null, "đóng ở đợt bàn giao");
   sh.kv("Tổng thanh toán gồm phí bảo trì", q.T + q.fee, 2, "hlM");
   if (u.dt) sh.kv("Đơn giá chưa VAT theo diện tích tim tường", Math.round(q.N / u.dt), 2, null, "đồng/m²");
-  if (q.saving > 0) sh.kv(q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc PTTT 02", q.saving, 2, null, `${xlPct(q.saving / q.b02 * 100)} tổng giá`);
+  if (q.saving > 0) sh.kv(q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc", q.saving, 2, null, `${xlPct(q.saving / q.b02 * 100)} tổng giá`);
   sh.blank();
   sh.sec(`TIẾN ĐỘ THANH TOÁN · ${pl.short}`);
   const hr = sh.add(["Đợt", "Thời điểm", "Tỷ lệ", "Chưa VAT", "VAT", "Phí bảo trì", "Phải đóng", "Nguồn tiền", "Lũy kế giá trị căn hộ (chưa VAT)"].map(v=>({ v, s:"h" })), 32);
@@ -512,7 +512,7 @@ function xlOverviewBook(ctx){
   xlNotes(ctx).forEach(t=>sh.note(t));
 
   /* So sánh các phương thức cùng mức vay 50% */
-  const cmpH = ["Phương thức", "Cách vay", "Giá trị gồm VAT", (q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc PTTT 02"), "Tự có đến HĐMB", "Tự có trước bàn giao", "Ngân hàng giải ngân", "Lãi khách trả đến tháng 48", "Chênh giá và phí bảo trì so với cách tiết kiệm nhất", "Chênh lãi đến tháng 48", "Tốn hơn cách tiết kiệm nhất"];
+  const cmpH = ["Phương thức", "Cách vay", "Giá trị gồm VAT", (q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc"), "Tự có đến HĐMB", "Tự có trước bàn giao", "Ngân hàng giải ngân", "Lãi khách trả đến tháng 48", "Chênh giá và phí bảo trì so với cách tiết kiệm nhất", "Chênh lãi đến tháng 48", "Tốn hơn cách tiết kiệm nhất"];
   const cs = xlSheet("So sánh phương thức", [30, 30, 16, 16, 16, 16, 16, 16, 16, 16, 18], { landscape:true });
   cs.title("SO SÁNH CÁC PHƯƠNG THỨC THANH TOÁN · BCONS CENTRAL PARK", [hd.unitTxt, hd.csTxt || "Chưa áp dụng chính sách 12/TB-ĐTTH", hd.dateTxt]);
   cs.blank();
@@ -534,7 +534,7 @@ function xlOverviewBook(ctx){
   const M = CP.rows[0].k.M;
   const t2 = o => (+o > 0 ? +o : 0).toLocaleString("vi-VN");
   cs.note(`Tốn hơn cách tiết kiệm nhất = chênh giá và phí bảo trì + chênh lãi. Chênh giá: giá trị gồm VAT và phí bảo trì 2% khác nhau do mức chiết khấu. Cột lãi và cột chênh lãi cùng tính từ lúc vay đến tháng 48 sau ký HĐMB: lãi của một phương thức trừ lãi của cách tiết kiệm nhất là ra phần chênh lãi. Số âm là ít hơn cách tiết kiệm nhất ở phần đó. ${CP.example}`);
-  cs.note(`Mọi phương thức tính cùng mức vay 50% giá trị gồm VAT, cùng cách trả gốc, giả định bàn giao ở tháng ${M} sau ký HĐMB. Đến tháng 48 mọi ưu đãi lãi đều đã hết: PTTT 02, 05 Chủ đầu tư hỗ trợ lãi tối đa 24 tháng; PTTT 03, 04 trần 6,9% tối đa 48 tháng (tính ở mức trần); 1N, 01 ${ctx.cmpSelf ? `tự vay ưu đãi ${t2(ctx.o.r0)}%/năm trong ${t2(ctx.o.n0)} tháng (giả định)` : "tính không vay"}. Hết ưu đãi tính lãi ${t2(ctx.o.r1 || 11)}%/năm (giả định), lãi thực tế theo ngân hàng tại thời điểm đó.`);
+  cs.note(`Mọi phương thức tính cùng mức vay 50% giá trị gồm VAT, cùng cách trả gốc, giả định bàn giao ở tháng ${M} sau ký HĐMB. Đến tháng 48 mọi ưu đãi lãi đều đã hết: PTTT 05 Chủ đầu tư hỗ trợ lãi tối đa 24 tháng; PTTT 04 trần 6,9% tối đa 48 tháng (tính ở mức trần); 1N, 01 ${ctx.cmpSelf ? `tự vay ưu đãi ${t2(ctx.o.r0)}%/năm trong ${t2(ctx.o.n0)} tháng (giả định)` : "tính không vay"}. Hết ưu đãi tính lãi ${t2(ctx.o.r1 || 11)}%/năm (giả định), lãi thực tế theo ngân hàng tại thời điểm đó.`);
   cs.note("Bảng so sánh để khách tự cân nhắc theo dòng tiền của mình; giá trị ràng buộc theo báo giá mã căn của Chủ đầu tư và HĐMB.");
   return { sheets:[xlSummarySheet(ctx, "ov"), sh, cs], name:`Tong-quan-bao-gia-${xlSafe(ctx.unit.code || ctx.unit.typeName)}.xlsx` };
 }

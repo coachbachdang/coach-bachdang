@@ -29,16 +29,16 @@ const T_HD  = "Ký HĐMB theo thông báo của CĐT";
 const T_BG  = "Thông báo bàn giao, dự kiến Quý III/2029";
 const T_GCN = "Thông báo bàn giao Giấy chứng nhận";
 const PLANS = {
-  "1N": { short:"PTTT 1N", title:"Thanh toán nhanh", tag:"CK 12,5%", disc:.125, discLabel:"Chiết khấu PTTT 1N 12,5%", discNote:"lũy tiến 8,5% + 4% trên giá PTTT 02 chưa VAT",
+  "1N": { short:"PTTT 1N", title:"Thanh toán nhanh", tag:"CK 12,5%", disc:.125, discLabel:"Chiết khấu PTTT 1N 12,5%", discNote:"lũy tiến 8,5% + 4% trên giá gốc chưa VAT",
     steps:[[5,T_TT,"self"],[15,T_HD,"self"],[50,"Trong 20 ngày kể từ ngày ký HĐMB (gộp đợt 3–10)","self",0],[25,T_BG,"self"],[5,T_GCN,"self"]],
     loan:"Không vay theo CĐT; được tự vay ngân hàng",
     policy:["Phương án thanh toán nhanh của PTTT 01 theo Thông báo 13/TB-ĐTTH ngày 28/12/2026: gộp đợt 3 đến đợt 10 thành 50% giá trị căn hộ (đã gồm VAT), trả trong 20 ngày kể từ ngày ký HĐMB.",
-            "Chiết khấu lũy tiến 12,5% trên giá PTTT 02 chưa VAT, chưa phí bảo trì. Giới hạn 200 căn hộ đầu tiên chọn phương án này hoặc đến khi Chủ đầu tư thông báo ngưng; " + TV_NAME + " xác nhận còn áp dụng khi chọn căn.",
+            "Chiết khấu lũy tiến 12,5% trên giá gốc chưa VAT, chưa phí bảo trì. Giới hạn 200 căn hộ đầu tiên chọn phương án này hoặc đến khi Chủ đầu tư thông báo ngưng; " + TV_NAME + " xác nhận còn áp dụng khi chọn căn.",
             "Khoản 50% có thể tự vay ngân hàng theo chính sách riêng của ngân hàng; khách tự làm việc với ngân hàng."] },
-  "01": { short:"PTTT 01", title:"Tự thanh toán theo tiến độ", tag:"CK 8,5%", disc:.085, discLabel:"Chiết khấu PTTT 01 8,5%", discNote:"trên giá PTTT 02 chưa VAT",
+  "01": { short:"PTTT 01", title:"Tự thanh toán theo tiến độ", tag:"CK 8,5%", disc:.085, discLabel:"Chiết khấu PTTT 01 8,5%", discNote:"trên giá gốc chưa VAT",
     steps:[[5,T_TT,"self"],[15,T_HD,"self"],[5,"Tháng 2 sau HĐMB","self",2],[5,"Tháng 4 sau HĐMB","self",4],[5,"Tháng 6 sau HĐMB","self",6],[10,"Tháng 8 sau HĐMB","self",8],[5,"Tháng 10 sau HĐMB","self",10],[5,"Tháng 12 sau HĐMB","self",12],[5,"Tháng 14 sau HĐMB","self",14],[10,"Tháng 18 sau HĐMB","self",18],[25,T_BG,"self"],[5,T_GCN,"self"]],
     loan:"Không vay theo CĐT; được tự vay ngân hàng",
-    policy:["Theo Thông báo 13/TB-ĐTTH ngày 28/12/2026, thay Thông báo 11/TB-ĐTTH ngày 05/11/2026. Chiết khấu 8,5% trên giá PTTT 02 chưa VAT, chưa phí bảo trì.",
+    policy:["Theo Thông báo 13/TB-ĐTTH ngày 28/12/2026, thay Thông báo 11/TB-ĐTTH ngày 05/11/2026. Chiết khấu 8,5% trên giá gốc chưa VAT, chưa phí bảo trì.",
             "Đến đợt bàn giao, khách đóng đủ lũy tiến 95% giá trị, 100% VAT và 100% phí bảo trì. Khách cam kết thanh toán các đợt đến hạn (gồm VAT) khi CĐT thông báo ký HĐMB.",
             "Có thể tự vay ngân hàng cho các đợt 3–10 (tổng 50% giá trị gồm VAT): ngân hàng giải ngân dần theo từng đợt, khách trả lãi trên số đã giải ngân, theo chính sách riêng của ngân hàng."] },
   "03": { short:"PTTT 03", title:"Vay 1 lần · trần lãi 6,9%", tag:"Giá gốc", disc:0, discLabel:"", discNote:"",
@@ -47,13 +47,13 @@ const PLANS = {
     policy:["Ngân hàng giải ngân 50% giá trị gồm VAT. Khách trả lãi từ khi giải ngân.",
             "Chủ đầu tư cam kết lãi không quá 6,9%/năm, tối đa 48 tháng nhưng không quá 24 tháng kể từ khi gửi thông báo thanh toán bàn giao; lãi thực tế vượt 6,9% thì Chủ đầu tư trả 100% phần chênh lệch.",
             "Chỉ áp dụng khách cá nhân. Sau thời gian cam kết, lãi theo ngân hàng."] },
-  "04": { short:"PTTT 04", title:"Vay 3 lần · trần lãi 6,9%", tag:"CK 2,45%", disc:.0245, discLabel:"Chiết khấu PTTT 04 2,45%", discNote:"trên giá PTTT 02 chưa VAT",
+  "04": { short:"PTTT 04", title:"Vay 3 lần · trần lãi 6,9%", tag:"CK 2,45%", disc:.0245, discLabel:"Chiết khấu PTTT 04 2,45%", discNote:"trên giá gốc chưa VAT",
     steps:[[5,T_TT,"self"],[5,T_HD,"self"],[10,"Ngân hàng giải ngân lần 1, 7 ngày sau HĐMB","bank",0],[5,"Tháng 5 sau HĐMB","self"],[20,"Ngân hàng giải ngân lần 2, 7 ngày sau đó","bank",5],[5,"Tháng 10 sau HĐMB","self"],[20,"Ngân hàng giải ngân lần 3, 7 ngày sau đó","bank",10],[25,T_BG,"self"],[5,T_GCN,"self"]],
     loan:"Khách trả lãi, CĐT cam kết trần 6,9%/năm",
     policy:["Vay 3 lần, giải ngân theo tiến độ nên dư nợ tăng dần, tổng 50% giá trị gồm VAT.",
-            "Cam kết trần lãi 6,9%/năm như PTTT 03: khách trả lãi từ khi giải ngân, phần vượt 6,9% Chủ đầu tư trả.",
+            "Cam kết trần lãi 6,9%/năm: khách trả lãi từ khi giải ngân, phần vượt 6,9% Chủ đầu tư trả.",
             "Chiết khấu 2,45%. Chỉ áp dụng khách cá nhân."] },
-  "05": { short:"PTTT 05", title:"Vay 3 lần · hỗ trợ lãi", tag:"CK 2,45%", disc:.0245, discLabel:"Chiết khấu PTTT 05 2,45%", discNote:"trên giá PTTT 02 chưa VAT",
+  "05": { short:"PTTT 05", title:"Vay 3 lần · hỗ trợ lãi", tag:"CK 2,45%", disc:.0245, discLabel:"Chiết khấu PTTT 05 2,45%", discNote:"trên giá gốc chưa VAT",
     steps:[[5,T_TT,"self"],[5,T_HD,"self"],[10,"Ngân hàng giải ngân lần 1, 7 ngày sau HĐMB","bank",0],[5,"Tháng 5 sau HĐMB","self"],[20,"Ngân hàng giải ngân lần 2, 7 ngày sau đó","bank",5],[5,"Tháng 10 sau HĐMB","self"],[20,"Ngân hàng giải ngân lần 3, 7 ngày sau đó","bank",10],[25,T_BG,"self"],[5,T_GCN,"self"]],
     loan:"CĐT hỗ trợ lãi và ân hạn gốc, tối đa 24 tháng",
     policy:["Dòng tiền như PTTT 04. Chủ đầu tư hỗ trợ lãi và ân hạn gốc cho từng lần giải ngân đến khi gửi thông báo thanh toán nhận bàn giao, không quá 24 tháng.",
@@ -67,6 +67,9 @@ const PLANS = {
             "Chỉ áp dụng khách cá nhân."] }
 };
 const PLAN_ORDER = ["1N","01","03","04","05","02"];
+/* Phương thức tư vấn cho khách (Bạch Đằng chốt 29/12/2026): PTTT 02, 03 chỉ làm giá gốc tham chiếu, không tư vấn */
+const CUSTOMER_ORDER = ["1N","01","04","05"];
+const toCustomerPt = pt => CUSTOMER_ORDER.includes(pt) ? pt : pt === "02" ? "05" : pt === "03" ? "04" : "1N";
 
 /* Shophouse: lịch đóng và chính sách theo bảng giá SH tháp A. 1N: đợt 50% trong 15 ngày sau ký HĐMB (căn hộ là 20 ngày).
    Thông báo 12/TB-ĐTTH áp dụng cả shophouse: Lựa chọn 1 thuê lại 24 tháng ("thue", xem rentOf) hoặc Lựa chọn 2 chiết khấu thêm 4%
@@ -404,4 +407,4 @@ function loanBrief(p){
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { SH_PLANS, SH_ORDER, planOf, nextSteps, cumTxt, costTo, loanPlan, loanHtml, loanBrief, loanNotes, selfLoanMax, SELF_ROWS, computeQuote, estimateInterest, parseMoney, parseUnit, PLANS, PLAN_ORDER, TYPES, TOWERS, THEO_DISC, NO_CK4, vnd, ty, pctTxt, esc, parseNum, DEPOSIT, DEPOSIT_SH, depositOf, rentOf, MGMT_FEE };
+if (typeof module !== "undefined") module.exports = { CUSTOMER_ORDER, toCustomerPt, SH_PLANS, SH_ORDER, planOf, nextSteps, cumTxt, costTo, loanPlan, loanHtml, loanBrief, loanNotes, selfLoanMax, SELF_ROWS, computeQuote, estimateInterest, parseMoney, parseUnit, PLANS, PLAN_ORDER, TYPES, TOWERS, THEO_DISC, NO_CK4, vnd, ty, pctTxt, esc, parseNum, DEPOSIT, DEPOSIT_SH, depositOf, rentOf, MGMT_FEE };
