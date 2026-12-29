@@ -1,5 +1,5 @@
 /* Bcons Central Park: dữ liệu chính sách và hàm tính báo giá dùng chung cho /baogia-bpth và /baogia-bpth/phieu */
-/* ---------- DỮ LIỆU (bảng giá áp dụng từ 07/11/2026; TB 11/TB-ĐTTH; TB 12/TB-ĐTTH) ---------- */
+/* ---------- DỮ LIỆU (bảng giá áp dụng từ 07/11/2026; TB 13, 14, 15/TB-ĐTTH ngày 28/12/2026; TB 12/TB-ĐTTH) ---------- */
 const VAT_RATE = 0.10, FEE_RATE = 0.02, CK4 = 0.04, MGMT_FEE = 11000, DEPOSIT = 30000000, DEPOSIT_SH = 50000000, CAP_RATE = 6.9;
 /* Người tư vấn đứng tên trên phiếu, Excel, PDF: trang nhân bản (ví dụ trang của Thu Hường) đặt window.TV trước khi tải file này */
 var TV_NAME = (typeof window !== "undefined" && window.TV && window.TV.name) || "Bạch Đằng";
@@ -26,19 +26,19 @@ const TOWERS = { A:["Orchid",true], B:["Bamboo",true], C:["Lotus",false], D:["Pa
 /* Mỗi đợt: [tỷ lệ % trên giá chưa VAT, thời điểm, nguồn tiền, tháng sau HĐMB (dùng ước tính lãi)] */
 const T_TT  = "Ký Thỏa thuận đăng ký";
 const T_HD  = "Ký HĐMB theo thông báo của CĐT";
-const T_BG  = "Thông báo bàn giao, dự kiến Quý II/2029";
+const T_BG  = "Thông báo bàn giao, dự kiến Quý III/2029";
 const T_GCN = "Thông báo bàn giao Giấy chứng nhận";
 const PLANS = {
   "1N": { short:"PTTT 1N", title:"Thanh toán nhanh", tag:"CK 12,5%", disc:.125, discLabel:"Chiết khấu PTTT 1N 12,5%", discNote:"lũy tiến 8,5% + 4% trên giá PTTT 02 chưa VAT",
     steps:[[5,T_TT,"self"],[15,T_HD,"self"],[50,"Trong 20 ngày kể từ ngày ký HĐMB (gộp đợt 3–10)","self",0],[25,T_BG,"self"],[5,T_GCN,"self"]],
     loan:"Không vay theo CĐT; được tự vay ngân hàng",
-    policy:["Phương án thanh toán nhanh của PTTT 01 theo Thông báo 11/TB-ĐTTH ngày 05/11/2026: gộp đợt 3 đến đợt 10 thành 50% giá trị căn hộ (đã gồm VAT), trả trong 20 ngày kể từ ngày ký HĐMB.",
-            "Chiết khấu lũy tiến 12,5% trên giá PTTT 02 chưa VAT, chưa phí bảo trì. Giới hạn 200 căn hộ đầu tiên chọn phương án này; " + TV_NAME + " xác nhận còn áp dụng khi chọn căn.",
+    policy:["Phương án thanh toán nhanh của PTTT 01 theo Thông báo 13/TB-ĐTTH ngày 28/12/2026: gộp đợt 3 đến đợt 10 thành 50% giá trị căn hộ (đã gồm VAT), trả trong 20 ngày kể từ ngày ký HĐMB.",
+            "Chiết khấu lũy tiến 12,5% trên giá PTTT 02 chưa VAT, chưa phí bảo trì. Giới hạn 200 căn hộ đầu tiên chọn phương án này hoặc đến khi Chủ đầu tư thông báo ngưng; " + TV_NAME + " xác nhận còn áp dụng khi chọn căn.",
             "Khoản 50% có thể tự vay ngân hàng theo chính sách riêng của ngân hàng; khách tự làm việc với ngân hàng."] },
   "01": { short:"PTTT 01", title:"Tự thanh toán theo tiến độ", tag:"CK 8,5%", disc:.085, discLabel:"Chiết khấu PTTT 01 8,5%", discNote:"trên giá PTTT 02 chưa VAT",
     steps:[[5,T_TT,"self"],[15,T_HD,"self"],[5,"Tháng 2 sau HĐMB","self",2],[5,"Tháng 4 sau HĐMB","self",4],[5,"Tháng 6 sau HĐMB","self",6],[10,"Tháng 8 sau HĐMB","self",8],[5,"Tháng 10 sau HĐMB","self",10],[5,"Tháng 12 sau HĐMB","self",12],[5,"Tháng 14 sau HĐMB","self",14],[10,"Tháng 18 sau HĐMB","self",18],[25,T_BG,"self"],[5,T_GCN,"self"]],
     loan:"Không vay theo CĐT; được tự vay ngân hàng",
-    policy:["Theo Thông báo 11/TB-ĐTTH ngày 05/11/2026, thay Thông báo 05/TB-BPTH ngày 04/09/2026. Chiết khấu 8,5% trên giá PTTT 02 chưa VAT, chưa phí bảo trì.",
+    policy:["Theo Thông báo 13/TB-ĐTTH ngày 28/12/2026, thay Thông báo 11/TB-ĐTTH ngày 05/11/2026. Chiết khấu 8,5% trên giá PTTT 02 chưa VAT, chưa phí bảo trì.",
             "Đến đợt bàn giao, khách đóng đủ lũy tiến 95% giá trị, 100% VAT và 100% phí bảo trì. Khách cam kết thanh toán các đợt đến hạn (gồm VAT) khi CĐT thông báo ký HĐMB.",
             "Có thể tự vay ngân hàng cho các đợt 3–10 (tổng 50% giá trị gồm VAT): ngân hàng giải ngân dần theo từng đợt, khách trả lãi trên số đã giải ngân, theo chính sách riêng của ngân hàng."] },
   "03": { short:"PTTT 03", title:"Vay 1 lần · trần lãi 6,9%", tag:"Giá gốc", disc:0, discLabel:"", discNote:"",

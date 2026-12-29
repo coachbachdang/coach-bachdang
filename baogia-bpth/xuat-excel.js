@@ -249,7 +249,7 @@ function xlNotes(ctx){
   const pl = xlP(ctx, ctx.pt), lp = ctx.lp, M = lp ? lp.M : Math.round(ctx.o.M || 24);
   const n = [];
   if (ctx.manual) n.push("Lưu ý: giá tính theo số nhập tay, chưa phải giá riêng của căn. Giá đúng căn theo báo giá mã căn.");
-  n.push(`Tháng tính từ ngày ký HĐMB. Ngày ký HĐMB chưa có thông báo nên số tháng là giả định; bảng giả định bàn giao ở tháng ${M} sau ký HĐMB. Bàn giao dự kiến Quý II/2029, mốc ràng buộc theo HĐMB.`);
+  n.push(`Tháng tính từ ngày ký HĐMB. Ngày ký HĐMB chưa có thông báo nên số tháng là giả định; bảng giả định bàn giao ở tháng ${M} sau ký HĐMB. Bàn giao dự kiến Quý III/2029, mốc ràng buộc theo HĐMB.`);
   n.push(`Hiện ký Thỏa thuận đăng ký. HĐMB ký theo thông báo của Chủ đầu tư khi xong móng và có văn bản đủ điều kiện bán. ${ctx.sh ? "Khoản 50 triệu cọc đăng ký shophouse không hoàn lại, được kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc." : "Khoản 30 triệu cọc đăng ký được kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc."}`);
   n.push("Tỷ lệ từng đợt tính trên giá chưa VAT; VAT 10% tạm tính cộng theo đợt như báo giá chính thức. Phí bảo trì 2% đóng ở đợt bàn giao, không nằm trong khoản vay.");
   if (lp) {
@@ -260,7 +260,7 @@ function xlNotes(ctx){
   n.push(`${pl.short} · ${pl.loan}. ` + pl.policy.join(" "));
   if (ctx.cs === "thue") n.push(`Chủ đầu tư cam kết thuê lại ${ctx.rentM} triệu/tháng trong 24 tháng kể từ thông báo bàn giao (Thông báo 12/TB-ĐTTH ngày 12/11/2026), khách dùng để trả nợ ở giai đoạn này. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.`);
   n.push("Lệ phí trước bạ, phí cấp sổ, phí quản lý, gửi xe không nằm trong giá căn." + (ctx.unit.dt ? ` Phí quản lý ước tính ${vnd(ctx.unit.dt * MGMT_FEE)}/tháng chưa VAT (11.000 đ/m², thực tế tính trên diện tích thông thủy ghi trong HĐMB).` : ""));
-  n.push("Báo giá tham khảo lập theo bảng giá áp dụng từ 07/11/2026, file check giá 14/11/2026, Thông báo 11/TB-ĐTTH ngày 05/11/2026 và 12/TB-ĐTTH ngày 12/11/2026. Giá trị ràng buộc theo báo giá mã căn do Chủ đầu tư phát hành và HĐMB.");
+  n.push("Báo giá tham khảo lập theo bảng giá áp dụng từ 07/11/2026, file check giá 14/11/2026, Thông báo 13, 14, 15/TB-ĐTTH ngày 28/12/2026 và 12/TB-ĐTTH ngày 12/11/2026. Giá trị ràng buộc theo báo giá mã căn do Chủ đầu tư phát hành và HĐMB.");
   n.push("Bảng tính do " + TV_NAME + ", chuyên viên tư vấn căn hộ Bcons Central Park lập để khách tham khảo, không phải văn bản của Chủ đầu tư. Liên hệ " + TV_PHONE + "." + (ctx.link ? ` Phiếu báo giá trực tuyến: ${ctx.link}` : ""));
   return n;
 }
@@ -352,7 +352,7 @@ function xlSummarySheet(ctx, where){
   sh.sec("5. ĐIỀU CẦN BIẾT TRƯỚC KHI XUỐNG TIỀN");
   [ "Hiện ký Thỏa thuận đăng ký. Hợp đồng mua bán ký theo thông báo của Chủ đầu tư khi xong móng và có văn bản đủ điều kiện bán; hiện chưa có văn bản này.",
     ctx.sh ? "Cọc đăng ký shophouse 50 triệu không hoàn lại, kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc. " + TV_NAME + " gửi văn bản Thỏa thuận để đọc trước khi chuyển tiền." : "Cọc đăng ký 30 triệu kết chuyển vào đợt 1; đợt 1 (5%) hoàn tất trong 7 ngày kể từ ngày cọc. Điều kiện hoàn hoặc không hoàn từng khoản theo văn bản anh chị ký; " + TV_NAME + " gửi văn bản để đọc trước khi chuyển tiền.",
-    lp ? `Lãi sau ưu đãi theo ngân hàng tại thời điểm đó; bảng dùng ${xlPct(lp.r1)}/năm làm giả định. Ngày ký HĐMB chưa có thông báo nên tháng tính từ ký HĐMB, giả định bàn giao ở tháng ${M}; bàn giao dự kiến Quý II/2029.` : `Ngày ký HĐMB chưa có thông báo nên tháng tính từ ký HĐMB, giả định bàn giao ở tháng ${M}; bàn giao dự kiến Quý II/2029, mốc ràng buộc theo HĐMB.`,
+    lp ? `Lãi sau ưu đãi theo ngân hàng tại thời điểm đó; bảng dùng ${xlPct(lp.r1)}/năm làm giả định. Ngày ký HĐMB chưa có thông báo nên tháng tính từ ký HĐMB, giả định bàn giao ở tháng ${M}; bàn giao dự kiến Quý III/2029.` : `Ngày ký HĐMB chưa có thông báo nên tháng tính từ ký HĐMB, giả định bàn giao ở tháng ${M}; bàn giao dự kiến Quý III/2029, mốc ràng buộc theo HĐMB.`,
     `Ngoài giá căn: phí quản lý${u.dt ? ` khoảng ${vnd(u.dt * MGMT_FEE)}/tháng chưa VAT` : " 11.000 đ/m²/tháng chưa VAT"}, lệ phí trước bạ và phí cấp sổ khi làm Giấy chứng nhận, bảo hiểm cháy nổ bắt buộc.`,
     "Giá trị ràng buộc theo báo giá mã căn của Chủ đầu tư và HĐMB. Bảng tham khảo do " + TV_NAME + ", chuyên viên tư vấn Bcons Central Park lập, liên hệ " + TV_PHONE + "."
   ].forEach(t=>sh.note("• " + t, "txt"));
@@ -382,7 +382,7 @@ function xlCashBook(ctx){
   sh.kv("Tổng thanh toán cho Chủ đầu tư", q.T + q.fee, 1, "hlM");
   sh.kv("Khoản vay ngân hàng", lp ? lp.L : "Không vay", 1, null, lp ? xlLoanTxt(lp) : undefined);
   if (lp) sh.kv("Lãi suất", xlRateTxt(lp), 1);
-  sh.kv("Giả định bàn giao", `Tháng ${cf.M} sau ký HĐMB (dự kiến Quý II/2029; ngày ký HĐMB chưa có thông báo)`, 1);
+  sh.kv("Giả định bàn giao", `Tháng ${cf.M} sau ký HĐMB (dự kiến Quý III/2029; ngày ký HĐMB chưa có thông báo)`, 1);
   if (hasRent) sh.kv("Tiền thuê Chủ đầu tư cam kết", ctx.rentM * 1e6, 1, null, "mỗi tháng, 24 tháng kể từ thông báo bàn giao");
   sh.blank();
   const hr = sh.add(COLS.map(c=>({ v:c[0], s:"h" })), 32);
