@@ -205,6 +205,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--river);b
 .breakdown{width:100%;font-size:.92rem}
 .breakdown td{padding:7px 0;border-bottom:1px dashed var(--line)}
 .breakdown td small{display:block;color:var(--muted);font-size:.76rem}
+.ladder{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.ladder h4{margin:0 0 6px;font-size:.95rem}
+.ladder .lr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;font-size:.92rem}
+.ladder .lr b{white-space:nowrap}
+.ladder .op{color:var(--muted)}
+.ladder .lr.hd{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:700}
+.ladder .lr.tot{border-top:2px solid currentColor;margin-top:4px;padding-top:8px;font-weight:800;font-size:1.02rem}
+.ladder p{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
 .breakdown tr.minus td:last-child{color:var(--river)}
 .breakdown tr.sub td{font-weight:600}
 .breakdown tr.total td{border-bottom:0;padding-top:12px;font-size:1.05rem;font-weight:700}
@@ -371,7 +379,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--river);b
     <div>
       <div class="eyebrow">Báo giá tham khảo · Cập nhật 30/12/2026</div>
       <h1 style="margin-top:10px">Lập báo giá căn hộ Bcons Central Park</h1>
-      <p class="lead">Nhập mã căn để xem đúng giá căn đó theo bảng giá, chọn phương thức thanh toán. Trang tính đủ từng đợt tiền theo cách báo giá của Chủ đầu tư: VAT từng đợt, phí bảo trì 2%, phần ngân hàng giải ngân, rồi đặt 6 phương thức cạnh nhau trên cùng một căn để anh chị tự so.</p>
+      <p class="lead">Nhập mã căn để xem đúng giá căn đó theo bảng giá, chọn phương thức thanh toán. Trang tính đủ từng đợt tiền theo cách báo giá của Chủ đầu tư: VAT từng đợt, phí bảo trì 2%, phần ngân hàng giải ngân, rồi đặt 4 phương thức cạnh nhau trên cùng một căn để anh chị tự so.</p>
       <div class="hero-cta">
         <a class="btn btn-brass" href="#lap-bao-gia" id="heroLook">Tra giá theo mã căn</a>
         <a class="btn btn-ghost" href="#bang-gia">Xem khoảng giá theo loại căn</a>
@@ -519,6 +527,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--river);b
           <div class="sh-body">
             <div class="unit" id="shUnit"></div>
             <div id="shPlan"></div>
+
+            <div class="ladder" id="shLadder"></div>
 
             <div>
               <div class="sh-title">Giá trị căn hộ · <span id="shPlanName"></span></div>
@@ -914,6 +924,17 @@ if (typeof document !== "undefined") {
     br += `<tr class="grand"><td>Tổng thanh toán gồm phí bảo trì</td><td class="r">${vnd(q.T + q.fee)}</td></tr>`;
     if (area) br += `<tr><td>Đơn giá chưa VAT theo diện tích tim tường</td><td class="r">${(q.N/area/1e6).toLocaleString("vi-VN",{maximumFractionDigits:2})} triệu/m²</td></tr>`;
     $("#shBreak").innerHTML = br;
+
+    /* Khách trả bao nhiêu: giá bảng giá → trừ chiết khấu 4% → giá ký HĐMB → cộng phí bảo trì */
+    const q0 = q.disc4 ? computeQuote(b02, state.pt, "0", ux, sh) : q;
+    $("#shLadder").innerHTML = `<h4>Khách trả bao nhiêu · ${pl.short}</h4>`+
+      (q.disc4 ? `<div class="lr"><span>Giá theo bảng giá, gồm VAT</span><b>${vnd(q0.T)}</b></div>`+
+        `<div class="lr"><span class="op">Trừ chiết khấu thêm 4%, gồm VAT</span><b>−${vnd(q0.T - q.T)}</b></div>` : "")+
+      `<div class="lr${q.disc4 ? " hd" : ""}"><span>Giá ký HĐMB, gồm VAT</span><b>${vnd(q.T)}</b></div>`+
+      `<div class="lr"><span class="op">Cộng phí bảo trì 2%, đóng khi bàn giao</span><b>+${vnd(q.fee)}</b></div>`+
+      `<div class="lr tot"><span>Tổng khách trả</span><b>${vnd(q.T + q.fee)}</b></div>`+
+      (state.cs === "thue" ? `<p>Chọn Chủ đầu tư thuê lại: giá căn giữ nguyên, sau bàn giao nhận tiền thuê cố định 24 tháng.</p>` : "")+
+      (manual ? `<p>Tính theo số nhập tay. Giá đúng căn theo báo giá mã căn.</p>` : "");
 
     /* Các mốc chính */
     const iBG = q.rows.length - 2;
