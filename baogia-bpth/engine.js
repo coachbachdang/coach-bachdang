@@ -1,5 +1,5 @@
 /* Bcons Central Park: dữ liệu chính sách và hàm tính báo giá dùng chung cho /baogia-bpth và /baogia-bpth/phieu */
-/* ---------- DỮ LIỆU (bảng giá áp dụng từ 07/11/2026; TB 13, 14, 15/TB-ĐTTH ngày 28/12/2026; TB 12/TB-ĐTTH) ---------- */
+/* ---------- DỮ LIỆU (file check giá 30/12/2026; chính sách hiện hành của Chủ đầu tư) ---------- */
 const VAT_RATE = 0.10, FEE_RATE = 0.02, CK4 = 0.04, MGMT_FEE = 11000, DEPOSIT = 30000000, DEPOSIT_SH = 50000000, CAP_RATE = 6.9;
 /* Người tư vấn đứng tên trên phiếu, Excel, PDF: trang nhân bản (ví dụ trang của Thu Hường) đặt window.TV trước khi tải file này */
 var TV_NAME = (typeof window !== "undefined" && window.TV && window.TV.name) || "Bạch Đằng";
@@ -18,7 +18,7 @@ const TYPES = {
      r["02"] là giá gốc gồm VAT (đơn giá gốc × thông thủy), chỉ dùng để quy đổi, không phải phương thức mua được */
   sh:   { name:"Shophouse", rent:14, sh:true, area:[52.57,86.58], r:{"1N":[3.74,7.26],"01":[3.91,7.59],"02":[4.27,8.30]} }
 };
-/* Tiền thuê lại theo Thông báo 12/TB-ĐTTH (triệu/tháng). Shophouse: thông thủy dưới 80 m² là 14, từ 80 m² là 15;
+/* Tiền thuê lại theo chính sách chọn 1 trong 2 (triệu/tháng). Shophouse: thông thủy dưới 80 m² là 14, từ 80 m² là 15;
    chưa biết thông thủy thì lấy 14 (mọi căn shophouse trên bảng giá tháp A hiện dưới 80 m²) */
 function rentOf(t, tt){ return t && t.sh ? (tt >= 80 ? 15 : 14) : (t ? t.rent : 0); }
 const TOWERS = { A:["Orchid",true], B:["Bamboo",true], C:["Lotus",false], D:["Palm",false], E:["Tamarind",true] };
@@ -32,13 +32,13 @@ const PLANS = {
   "1N": { short:"PTTT 1N", title:"Thanh toán nhanh", tag:"CK 12,5%", disc:.125, discLabel:"Chiết khấu PTTT 1N 12,5%", discNote:"lũy tiến 8,5% + 4% trên giá gốc chưa VAT",
     steps:[[5,T_TT,"self"],[15,T_HD,"self"],[50,"Trong 20 ngày kể từ ngày ký HĐMB (gộp đợt 3–10)","self",0],[25,T_BG,"self"],[5,T_GCN,"self"]],
     loan:"Không vay theo CĐT; được tự vay ngân hàng",
-    policy:["Phương án thanh toán nhanh của PTTT 01 theo Thông báo 13/TB-ĐTTH ngày 28/12/2026: gộp đợt 3 đến đợt 10 thành 50% giá trị căn hộ (đã gồm VAT), trả trong 20 ngày kể từ ngày ký HĐMB.",
+    policy:["Phương án thanh toán nhanh của PTTT 01: gộp đợt 3 đến đợt 10 thành 50% giá trị căn hộ (đã gồm VAT), trả trong 20 ngày kể từ ngày ký HĐMB.",
             "Chiết khấu lũy tiến 12,5% trên giá gốc chưa VAT, chưa phí bảo trì. Giới hạn 200 căn hộ đầu tiên chọn phương án này hoặc đến khi Chủ đầu tư thông báo ngưng; " + TV_NAME + " xác nhận còn áp dụng khi chọn căn.",
             "Khoản 50% có thể tự vay ngân hàng theo chính sách riêng của ngân hàng; khách tự làm việc với ngân hàng."] },
   "01": { short:"PTTT 01", title:"Tự thanh toán theo tiến độ", tag:"CK 8,5%", disc:.085, discLabel:"Chiết khấu PTTT 01 8,5%", discNote:"trên giá gốc chưa VAT",
     steps:[[5,T_TT,"self"],[15,T_HD,"self"],[5,"Tháng 2 sau HĐMB","self",2],[5,"Tháng 4 sau HĐMB","self",4],[5,"Tháng 6 sau HĐMB","self",6],[10,"Tháng 8 sau HĐMB","self",8],[5,"Tháng 10 sau HĐMB","self",10],[5,"Tháng 12 sau HĐMB","self",12],[5,"Tháng 14 sau HĐMB","self",14],[10,"Tháng 18 sau HĐMB","self",18],[25,T_BG,"self"],[5,T_GCN,"self"]],
     loan:"Không vay theo CĐT; được tự vay ngân hàng",
-    policy:["Theo Thông báo 13/TB-ĐTTH ngày 28/12/2026, thay Thông báo 11/TB-ĐTTH ngày 05/11/2026. Chiết khấu 8,5% trên giá gốc chưa VAT, chưa phí bảo trì.",
+    policy:["Chiết khấu 8,5% trên giá gốc chưa VAT, chưa phí bảo trì.",
             "Đến đợt bàn giao, khách đóng đủ lũy tiến 95% giá trị, 100% VAT và 100% phí bảo trì. Khách cam kết thanh toán các đợt đến hạn (gồm VAT) khi CĐT thông báo ký HĐMB.",
             "Có thể tự vay ngân hàng cho các đợt 3–10 (tổng 50% giá trị gồm VAT): ngân hàng giải ngân dần theo từng đợt, khách trả lãi trên số đã giải ngân, theo chính sách riêng của ngân hàng."] },
   "03": { short:"PTTT 03", title:"Vay 1 lần · trần lãi 6,9%", tag:"Giá gốc", disc:0, discLabel:"", discNote:"",
@@ -72,7 +72,7 @@ const CUSTOMER_ORDER = ["1N","01","04","05"];
 const toCustomerPt = pt => CUSTOMER_ORDER.includes(pt) ? pt : pt === "02" ? "05" : pt === "03" ? "04" : "1N";
 
 /* Shophouse: lịch đóng và chính sách theo bảng giá SH tháp A. 1N: đợt 50% trong 15 ngày sau ký HĐMB (căn hộ là 20 ngày).
-   Thông báo 12/TB-ĐTTH áp dụng cả shophouse: Lựa chọn 1 thuê lại 24 tháng ("thue", xem rentOf) hoặc Lựa chọn 2 chiết khấu thêm 4%
+   chính sách chọn 1 trong 2 áp dụng cả shophouse: Lựa chọn 1 thuê lại 24 tháng ("thue", xem rentOf) hoặc Lựa chọn 2 chiết khấu thêm 4%
    ("ck4", bảng giá 01a, 01Na), tính đúng như căn hộ: 4% trên đơn giá sau chiết khấu PTTT */
 const T_BG_SH = "Thông báo thanh toán bàn giao, theo thông báo của CĐT";
 const T_TT_SH = "Ký Thỏa thuận đăng ký, trong 7 ngày kể từ ngày cọc đăng ký";
@@ -81,13 +81,13 @@ const SH_PLANS = {
     steps:[[5,T_TT_SH,"self"],[15,T_HD,"self"],[50,"Trong 15 ngày kể từ ngày ký HĐMB","self",0],[25,T_BG_SH,"self"],[5,T_GCN,"self"]],
     loan:"Không có hỗ trợ lãi của CĐT; được tự vay ngân hàng",
     policy:["Theo bảng giá shophouse tháp A (PTTT 01N): đợt 3 là 50% giá trị gồm VAT, thanh toán trong 15 ngày kể từ ngày ký HĐMB.",
-            "Chiết khấu 12,5% trên đơn giá gốc chưa VAT. Theo Thông báo 12/TB-ĐTTH, khách chọn 1 trong 2: Chủ đầu tư thuê lại 24 tháng (14 triệu/tháng với thông thủy dưới 80 m², 15 triệu từ 80 m²) hoặc chiết khấu thêm 4% theo bảng giá 01Na, tính trên đơn giá sau chiết khấu PTTT.",
+            "Chiết khấu 12,5% trên đơn giá gốc chưa VAT. Theo chính sách của Chủ đầu tư, khách chọn 1 trong 2: Chủ đầu tư thuê lại 24 tháng (14 triệu/tháng với thông thủy dưới 80 m², 15 triệu từ 80 m²) hoặc chiết khấu thêm 4% theo bảng giá 01Na, tính trên đơn giá sau chiết khấu PTTT.",
             "Shophouse không có phương thức vay được Chủ đầu tư hỗ trợ lãi. Khoản 50% có thể tự vay ngân hàng theo chính sách riêng của ngân hàng; khách tự làm việc với ngân hàng."] },
   "01": { ...PLANS["01"], discNote:"trên đơn giá gốc chưa VAT",
     steps: PLANS["01"].steps.map((x,i,a)=> i === 0 ? [5,T_TT_SH,"self"] : i === a.length - 2 ? [25,T_BG_SH,"self"] : x),
     loan:"Không có hỗ trợ lãi của CĐT; được tự vay ngân hàng",
     policy:["Theo bảng giá shophouse tháp A (PTTT 01): 12 đợt, đến đợt bàn giao khách đóng đủ lũy tiến 95% giá trị, 100% VAT và 100% phí bảo trì.",
-            "Chiết khấu 8,5% trên đơn giá gốc chưa VAT. Theo Thông báo 12/TB-ĐTTH, khách chọn 1 trong 2: Chủ đầu tư thuê lại 24 tháng (14 triệu/tháng với thông thủy dưới 80 m², 15 triệu từ 80 m²) hoặc chiết khấu thêm 4% theo bảng giá 01a, tính trên đơn giá sau chiết khấu PTTT.",
+            "Chiết khấu 8,5% trên đơn giá gốc chưa VAT. Theo chính sách của Chủ đầu tư, khách chọn 1 trong 2: Chủ đầu tư thuê lại 24 tháng (14 triệu/tháng với thông thủy dưới 80 m², 15 triệu từ 80 m²) hoặc chiết khấu thêm 4% theo bảng giá 01a, tính trên đơn giá sau chiết khấu PTTT.",
             "Có thể tự vay ngân hàng cho các đợt 3–10 (tổng 50% giá trị gồm VAT), ngân hàng giải ngân dần theo tiến độ, theo chính sách riêng của ngân hàng. Chủ đầu tư không hỗ trợ lãi."] }
 };
 const SH_ORDER = ["1N","01"];

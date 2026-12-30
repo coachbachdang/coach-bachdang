@@ -203,7 +203,7 @@ function xlCashflow(ctx){
     ev.push({ i, m, label, self:r.pay - bank, bank });
   });
   const lm = new Map(); if (lp) for (const mo of lp.months) lm.set(mo.t, mo);
-  /* Tiền thuê Chủ đầu tư cam kết (Lựa chọn 1, 12/TB-ĐTTH): 24 tháng sau bàn giao, kể cả khi khách không vay */
+  /* Tiền thuê Chủ đầu tư cam kết (Lựa chọn 1): 24 tháng sau bàn giao, kể cả khi khách không vay */
   const rentFix = !lp && ctx.o && ctx.o.rent > 0 ? ctx.o.rent : 0;
   const lastM = Math.max(M, lp ? lp.months[lp.months.length - 1].t : 0, rentFix ? M + 24 : 0);
   const out = [];
@@ -227,7 +227,7 @@ function xlHead(ctx){
   const u = ctx.unit, pl = xlP(ctx, ctx.pt);
   const unitTxt = (u.code ? `Căn ${u.code} · tháp ${u.tower} · tầng ${u.floor}` : "Căn theo mã căn") + ` · ${u.typeName}` +
     (u.dt ? ` · ${u.dt.toLocaleString("vi-VN")} m² tim tường` : "") + (u.tt ? ` (${u.tt.toLocaleString("vi-VN")} m² thông thủy)` : "");
-  const csTxt = ctx.cs === "thue" ? `Chính sách 12/TB-ĐTTH: Chủ đầu tư thuê lại ${ctx.rentM} triệu/tháng × 24 tháng` : ctx.cs === "ck4" ? (ctx.q.disc4 ? (ctx.sh ? `Chính sách 12/TB-ĐTTH: chiết khấu thêm 4% (bảng giá shophouse ${ctx.pt === "1N" ? "01Na" : "01a"})` : "Chính sách 12/TB-ĐTTH: chiết khấu thêm 4%") : `Chiết khấu thêm 4% không áp dụng cho ${pl.short}`) : "";
+  const csTxt = ctx.cs === "thue" ? `Chính sách chọn 1 trong 2: Chủ đầu tư thuê lại ${ctx.rentM} triệu/tháng × 24 tháng` : ctx.cs === "ck4" ? (ctx.q.disc4 ? (ctx.sh ? `Chính sách chọn 1 trong 2: chiết khấu thêm 4% (bảng giá shophouse ${ctx.pt === "1N" ? "01Na" : "01a"})` : "Chính sách chọn 1 trong 2: chiết khấu thêm 4%") : `Chiết khấu thêm 4% không áp dụng cho ${pl.short}`) : "";
   return { unitTxt, csTxt, planTxt:`${pl.short} · ${pl.title}`, dateTxt:`Lập ngày ${ctx.today}${ctx.kh ? ` · gửi ${ctx.kh}` : ""} · ${TV_NAME}, chuyên viên tư vấn · ${TV_PHONE}` };
 }
 
@@ -258,9 +258,9 @@ function xlNotes(ctx){
     if (lp.over24) n.push("Từ giải ngân đến bàn giao quá 24 tháng: phần lãi vượt thời gian hỗ trợ của PTTT 05 cần xác nhận với Chủ đầu tư; bảng tạm tính theo lãi sau ưu đãi.");
   }
   n.push(`${pl.short} · ${pl.loan}. ` + pl.policy.join(" "));
-  if (ctx.cs === "thue") n.push(`Chủ đầu tư cam kết thuê lại ${ctx.rentM} triệu/tháng trong 24 tháng kể từ thông báo bàn giao (Thông báo 12/TB-ĐTTH ngày 12/11/2026), khách dùng để trả nợ ở giai đoạn này. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.`);
+  if (ctx.cs === "thue") n.push(`Chủ đầu tư cam kết thuê lại ${ctx.rentM} triệu/tháng trong 24 tháng kể từ thông báo bàn giao (chính sách của Chủ đầu tư), khách dùng để trả nợ ở giai đoạn này. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.`);
   n.push("Lệ phí trước bạ, phí cấp sổ, phí quản lý, gửi xe không nằm trong giá căn." + (ctx.unit.dt ? ` Phí quản lý ước tính ${vnd(ctx.unit.dt * MGMT_FEE)}/tháng chưa VAT (11.000 đ/m², thực tế tính trên diện tích thông thủy ghi trong HĐMB).` : ""));
-  n.push("Báo giá tham khảo lập theo bảng giá áp dụng từ 07/11/2026, file check giá 30/12/2026, Thông báo 13, 14, 15/TB-ĐTTH ngày 28/12/2026 và 12/TB-ĐTTH ngày 12/11/2026. Giá trị ràng buộc theo báo giá mã căn do Chủ đầu tư phát hành và HĐMB.");
+  n.push("Báo giá tham khảo lập theo file check giá cập nhật 30/12/2026 và chính sách hiện hành của Chủ đầu tư. Giá trị ràng buộc theo báo giá mã căn do Chủ đầu tư phát hành và HĐMB.");
   n.push("Bảng tính do " + TV_NAME + ", chuyên viên tư vấn căn hộ Bcons Central Park lập để khách tham khảo, không phải văn bản của Chủ đầu tư. Liên hệ " + TV_PHONE + "." + (ctx.link ? ` Phiếu báo giá trực tuyến: ${ctx.link}` : ""));
   return n;
 }
@@ -466,7 +466,7 @@ function xlOverviewBook(ctx){
   sh.sec("GIÁ TRỊ CĂN HỘ");
   sh.kv(q.sh ? "Giá gốc theo đơn giá bảng giá, chưa VAT" : "Giá gốc, chưa VAT", q.n02, 2);
   if (q.discPlan) sh.kv(pl.discLabel, -q.discPlan, 2, null, pl.discNote);
-  if (q.disc4) sh.kv("Chiết khấu thêm 4% · Lựa chọn 2, TB 12/TB-ĐTTH", -q.disc4, 2, null, `4% trên giá sau chiết khấu ${pl.short}, chưa VAT`);
+  if (q.disc4) sh.kv("Chiết khấu thêm 4% · Lựa chọn 2", -q.disc4, 2, null, `4% trên giá sau chiết khấu ${pl.short}, chưa VAT`);
   sh.kv("Giá trị căn hộ chưa VAT", q.N, 2);
   sh.kv("VAT 10% (tạm tính)", q.V, 2);
   sh.kv("Tổng giá trị căn hộ gồm VAT", q.T, 2, "hlM");
@@ -514,7 +514,7 @@ function xlOverviewBook(ctx){
   /* So sánh các phương thức cùng mức vay 50% */
   const cmpH = ["Phương thức", "Cách vay", "Giá trị gồm VAT", (q.sh ? "Ít hơn giá gốc" : "Ít hơn giá gốc"), "Tự có đến HĐMB", "Tự có trước bàn giao", "Ngân hàng giải ngân", "Lãi khách trả đến tháng 48", "Chênh giá và phí bảo trì so với cách tiết kiệm nhất", "Chênh lãi đến tháng 48", "Tốn hơn cách tiết kiệm nhất"];
   const cs = xlSheet("So sánh phương thức", [30, 30, 16, 16, 16, 16, 16, 16, 16, 16, 18], { landscape:true });
-  cs.title("SO SÁNH CÁC PHƯƠNG THỨC THANH TOÁN · BCONS CENTRAL PARK", [hd.unitTxt, hd.csTxt || "Chưa áp dụng chính sách 12/TB-ĐTTH", hd.dateTxt]);
+  cs.title("SO SÁNH CÁC PHƯƠNG THỨC THANH TOÁN · BCONS CENTRAL PARK", [hd.unitTxt, hd.csTxt || "Chưa áp dụng chính sách chọn 1 trong 2", hd.dateTxt]);
   cs.blank();
   cs.freeze = cs.add(cmpH.map(v=>({ v, s:"h" })), 45);
   const CP = xlCompare(ctx);
