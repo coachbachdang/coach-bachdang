@@ -260,7 +260,7 @@ function xlNotes(ctx){
   n.push(`${pl.short} · ${pl.loan}. ` + pl.policy.join(" "));
   if (ctx.cs === "thue") n.push(`Chủ đầu tư cam kết thuê lại ${ctx.rentM} triệu/tháng trong 24 tháng kể từ thông báo bàn giao (Thông báo 12/TB-ĐTTH ngày 12/11/2026), khách dùng để trả nợ ở giai đoạn này. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.`);
   n.push("Lệ phí trước bạ, phí cấp sổ, phí quản lý, gửi xe không nằm trong giá căn." + (ctx.unit.dt ? ` Phí quản lý ước tính ${vnd(ctx.unit.dt * MGMT_FEE)}/tháng chưa VAT (11.000 đ/m², thực tế tính trên diện tích thông thủy ghi trong HĐMB).` : ""));
-  n.push("Báo giá tham khảo lập theo bảng giá áp dụng từ 07/11/2026, file check giá 14/11/2026, Thông báo 13, 14, 15/TB-ĐTTH ngày 28/12/2026 và 12/TB-ĐTTH ngày 12/11/2026. Giá trị ràng buộc theo báo giá mã căn do Chủ đầu tư phát hành và HĐMB.");
+  n.push("Báo giá tham khảo lập theo bảng giá áp dụng từ 07/11/2026, file check giá 30/12/2026, Thông báo 13, 14, 15/TB-ĐTTH ngày 28/12/2026 và 12/TB-ĐTTH ngày 12/11/2026. Giá trị ràng buộc theo báo giá mã căn do Chủ đầu tư phát hành và HĐMB.");
   n.push("Bảng tính do " + TV_NAME + ", chuyên viên tư vấn căn hộ Bcons Central Park lập để khách tham khảo, không phải văn bản của Chủ đầu tư. Liên hệ " + TV_PHONE + "." + (ctx.link ? ` Phiếu báo giá trực tuyến: ${ctx.link}` : ""));
   return n;
 }

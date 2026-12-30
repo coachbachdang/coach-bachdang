@@ -658,7 +658,7 @@ const avail = u => HAS_ST ? u.s === 0 : true;
 /* Shophouse chưa có trên rổ hàng chung vẫn được tìm và gợi ý, kèm nhắc hỏi admin căn còn trống */
 const canOffer = u => avail(u) || (isSh(u) && u.s < 0);
 
-/* Shophouse tầng 1 tháp A: giá lấy từ bảng giá công khai gia-can.json (khớp file check giá GHC 05/12/2026); trạng thái đọc trực tiếp từ rổ hàng chung (dòng SH.A1-xx), danh sách nhập tay chỉ dùng khi rổ hàng chưa có dòng của căn */
+/* Shophouse tầng 1 tháp A: giá lấy từ bảng giá công khai gia-can.json (khớp file check giá GHC 30/12/2026); trạng thái đọc trực tiếp từ rổ hàng chung (dòng SH.A1-xx), danh sách nhập tay chỉ dùng khi rổ hàng chưa có dòng của căn */
 async function addShophouse(){
   if (U.some(isSh)) return;
   try {
@@ -986,7 +986,7 @@ function drawUnit(){
     c48Box(u)+
     (csOf(u) === "thue" ? `<div class="note-box">Chủ đầu tư thuê lại <b>${rentU(u)} triệu/tháng × 24 tháng = ${(rentU(u)*24).toLocaleString("vi-VN")} triệu</b>${sh ? ` (shophouse thông thủy ${u.tt.toLocaleString("vi-VN")} m²: dưới 80 m² là 14 triệu, từ 80 m² là 15 triệu)` : ""}, trong 24 tháng kể từ thông báo bàn giao. Giá căn không đổi. Điều kiện: thanh toán đủ, đúng hạn, không vi phạm Thỏa thuận đăng ký hoặc HĐMB, nhận bàn giao trong 45 ngày kể từ thông báo bàn giao.</div>` : "")+
     (sh ? (q.disc4 ? `<div class="note-box">Đã trừ chiết khấu thêm 4% (Lựa chọn 2, TB 12/TB-ĐTTH): <b>${vnd(q.disc4)}</b> (bảng giá ${pt === "1N" ? "01Na" : "01a"}, 4% trên đơn giá sau chiết khấu ${pl.short}).</div>` : "") :
-     S.cs === "ck4" ? `<div class="note-box">${q.disc4 ? `Đã trừ chiết khấu thêm 4%: <b>${vnd(q.disc4)}</b> (4% trên giá sau chiết khấu ${pl.short}, chưa VAT).` : `Chiết khấu thêm 4% không áp dụng cho ${pl.short} (file check giá 14/11/2026).`}</div>` : "")+
+     S.cs === "ck4" ? `<div class="note-box">${q.disc4 ? `Đã trừ chiết khấu thêm 4%: <b>${vnd(q.disc4)}</b> (4% trên giá sau chiết khấu ${pl.short}, chưa VAT).` : `Chiết khấu thêm 4% không áp dụng cho ${pl.short} (file check giá 30/12/2026).`}</div>` : "")+
     `<div><div class="small muted" style="font-weight:600;margin-bottom:4px">Tiến độ ${pl.short} · tổng ${vnd(q.T)} + phí bảo trì ${vnd(q.fee)}</div><div class="sched num">`+
       q.rows.map((r,i)=>`<div><span>${r.n}</span><span>${r.pct}% · ${r.when}${r.fee ? `<small>gồm phí bảo trì ${vnd(r.fee)}</small>` : ""}${i===0 ? `<small>đã gồm ${ty(q.dep || DEPOSIT)} cọc đăng ký${sh ? ", không hoàn lại" : ""}</small>` : ""}</span><b>${vnd(r.net + r.vat + r.fee)}${r.src==="bank" ? `<small>ngân hàng</small>` : ""}</b></div>`).join("")+
     `</div></div>`+

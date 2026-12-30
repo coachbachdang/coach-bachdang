@@ -695,7 +695,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--river);b
 <footer class="foot">
   <div class="wrap">
     <p><b>Bcons Central Park</b> · 236 Phan Trung, P. Tam Hiệp, TP. Đồng Nai · Chủ đầu tư: Công ty CP Phát triển Đô thị Tam Hiệp, công ty con Tập đoàn Bcons.</p>
-    <p style="margin-top:10px">Công cụ báo giá do chuyên viên tư vấn Bạch Đằng (Sàn Trung Tâm | Bcons Homes) xây dựng từ bảng giá áp dụng từ 07/11/2026, Thông báo 13, 14, 15/TB-ĐTTH ngày 28/12/2026, Thông báo 12/TB-ĐTTH ngày 12/11/2026 và báo giá mẫu của dự án. Đây không phải website chính thức của Chủ đầu tư. Cách tính chiết khấu 4% theo file check giá 14/11/2026. Số liệu mang tính tham khảo, làm tròn đến đồng; giá trị ràng buộc theo báo giá mã căn, văn bản của Chủ đầu tư và hợp đồng ký kết.</p>
+    <p style="margin-top:10px">Công cụ báo giá do chuyên viên tư vấn Bạch Đằng (Sàn Trung Tâm | Bcons Homes) xây dựng từ bảng giá áp dụng từ 07/11/2026, Thông báo 13, 14, 15/TB-ĐTTH ngày 28/12/2026, Thông báo 12/TB-ĐTTH ngày 12/11/2026 và báo giá mẫu của dự án. Đây không phải website chính thức của Chủ đầu tư. Cách tính chiết khấu 4% theo file check giá 30/12/2026. Số liệu mang tính tham khảo, làm tròn đến đồng; giá trị ràng buộc theo báo giá mã căn, văn bản của Chủ đầu tư và hợp đồng ký kết.</p>
     <p style="margin-top:10px">Trang thông tin dự án: <a href="/BPTH">hoangbachdang.com/BPTH</a> · Tham quan ảo: <a href="https://bcons-centralpark-360.2fvisual.com/" target="_blank" rel="noopener">bcons-centralpark-360.2fvisual.com</a></p>
     <p class="copy">© 2026 Bạch Đằng | 0784 313 668 · <a href="/chinh-sach-quyen-rieng-tu">Chính sách quyền riêng tư</a></p>
   </div>
@@ -944,7 +944,7 @@ if (typeof document !== "undefined") {
     } else if (state.cs === "ck4" && NO_CK4.includes(state.pt)) {
       rent.hidden = false;
       rent.innerHTML = `<b>Chiết khấu thêm 4% không áp dụng cho ${pl.short}</b>`+
-        `<span>Theo file check giá 14/11/2026, chiết khấu 4% của Thông báo 12/TB-ĐTTH chỉ áp dụng cho PTTT 1N, 01, 04, 05. Với ${pl.short}, phiếu giữ giá gốc; khách có thể cân nhắc Lựa chọn 1 (Chủ đầu tư thuê lại 24 tháng) hoặc chuyển phương thức.</span>`;
+        `<span>Theo file check giá 30/12/2026, chiết khấu 4% của Thông báo 12/TB-ĐTTH chỉ áp dụng cho PTTT 1N, 01, 04, 05. Với ${pl.short}, phiếu giữ giá gốc; khách có thể cân nhắc Lựa chọn 1 (Chủ đầu tư thuê lại 24 tháng) hoặc chuyển phương thức.</span>`;
     } else if (state.cs === "ck4" && sh) {
       rent.hidden = false;
       rent.innerHTML = `<b>Lựa chọn 2 · Chiết khấu thêm 4%: ${vnd(q.disc4)}</b>`+
@@ -952,7 +952,7 @@ if (typeof document !== "undefined") {
     } else if (state.cs === "ck4") {
       rent.hidden = false;
       rent.innerHTML = `<b>Lựa chọn 2 · Chiết khấu thêm 4%: ${vnd(q.disc4)}</b>`+
-        `<span>Theo Thông báo 12/TB-ĐTTH ngày 12/11/2026 và file check giá 14/11/2026: chiết khấu 4% trên giá trị căn hộ sau chiết khấu ${pl.short}, chưa VAT và phí bảo trì. Đã trừ vào giá trị căn hộ và các đợt thanh toán ở trên.</span>`;
+        `<span>Theo Thông báo 12/TB-ĐTTH ngày 12/11/2026 và file check giá 30/12/2026: chiết khấu 4% trên giá trị căn hộ sau chiết khấu ${pl.short}, chưa VAT và phí bảo trì. Đã trừ vào giá trị căn hộ và các đợt thanh toán ở trên.</span>`;
     } else rent.hidden = true;
 
     /* Kế hoạch vay chi tiết */
@@ -984,7 +984,7 @@ if (typeof document !== "undefined") {
         `<ol>${ns.steps.map(([a, b])=>`<li><b>${a}</b> ${b}</li>`).join("")}</ol><p class="note">${ns.note}</p><p class="sign">${ns.sign}</p>`; }
     const mg = area && !sh ? `<p>Phí quản lý ước tính ${vnd(area*MGMT_FEE)}/tháng chưa VAT (11.000 đ/m²; thực tế tính trên diện tích thông thủy ghi trong HĐMB).</p>` : "";
     $("#shFine").innerHTML =
-      `<p>Báo giá tham khảo lập theo bảng giá áp dụng từ 07/11/2026, file check giá 14/11/2026, Thông báo 13, 14, 15/TB-ĐTTH ngày 28/12/2026 và 12/TB-ĐTTH ngày 12/11/2026. Giá trị ràng buộc theo báo giá mã căn do Chủ đầu tư phát hành và HĐMB.</p>`+
+      `<p>Báo giá tham khảo lập theo bảng giá áp dụng từ 07/11/2026, file check giá 30/12/2026, Thông báo 13, 14, 15/TB-ĐTTH ngày 28/12/2026 và 12/TB-ĐTTH ngày 12/11/2026. Giá trị ràng buộc theo báo giá mã căn do Chủ đầu tư phát hành và HĐMB.</p>`+
       `<p>Tỷ lệ từng đợt tính trên giá chưa VAT; VAT 10% tạm tính cộng theo đợt như báo giá chính thức. Số tiền làm tròn đến đồng.</p>`+
       `<p>Hiện ký Thỏa thuận đăng ký. HĐMB ký theo thông báo của Chủ đầu tư khi xong móng và có văn bản đủ điều kiện bán. Bàn giao dự kiến Quý III/2029.</p>`+
       `<p>Lệ phí trước bạ, phí cấp sổ, phí quản lý, gửi xe không nằm trong giá căn.</p>` + mg;

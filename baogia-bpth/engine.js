@@ -109,8 +109,8 @@ function computeQuote(b02, code, cs, unit, sh){
     n02 = Math.round(unit.dg * unit.tt);
     const dgP = Math.round(unit.dg * (1 - pl.disc));
     netPlan = pl.disc ? Math.round(dgP * unit.tt) : n02;
-    /* Shophouse (bảng giá 01a, 01Na): đơn giá sau chính sách = đơn giá sau CK PTTT × 96%, làm tròn, rồi nhân thông thủy */
-    disc4 = !use4 ? 0 : sh ? netPlan - Math.round(Math.round(dgP * (1 - CK4)) * unit.tt) : Math.round(Math.round(dgP * CK4) * unit.tt);
+    /* File check giá 30/12/2026 (bảng 01a, 01Na, 04a, 05a, căn hộ và shophouse): đơn giá sau chính sách = đơn giá sau CK PTTT × 96%, làm tròn, rồi nhân thông thủy */
+    disc4 = !use4 ? 0 : netPlan - Math.round(Math.round(dgP * (1 - CK4)) * unit.tt);
     b02 = n02 + Math.round(n02 * VAT_RATE);
   } else {
     n02 = b02 / (1 + VAT_RATE);
