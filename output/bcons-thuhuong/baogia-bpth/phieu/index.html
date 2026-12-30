@@ -572,7 +572,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--river);b
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">So sánh trên cùng một căn</div>
-      <h2>Sáu phương thức, cùng một giá gốc</h2>
+      <h2>Bốn phương thức, cùng một giá gốc</h2>
       <p class="lead">Dùng đúng căn và chính sách đang chọn ở trên, các phương thức cùng vay 50%. Cột cuối cho biết mỗi cách trả tốn hơn cách tiết kiệm nhất bao nhiêu khi tính đến tháng 48 sau ký HĐMB, lúc mọi ưu đãi lãi đều đã hết. Bấm một dòng để chuyển phiếu báo giá sang phương thức đó.</p>
     </div>
     <div class="assume">
@@ -732,7 +732,7 @@ const PAGE_URL = location.origin + "/baogia-bpth/phieu";
 /* ---------- GIAO DIỆN ---------- */
 if (typeof document !== "undefined") {
   const $ = s => document.querySelector(s);
-  const state = { ma:"", loai:"2pn2", dt:"", gia:"3,37", theo:"02", pt:"1N", cs:"0", kh:"", th:"24", ls:"10,7", vay:"1", dg:"", tt:"", r1:"11", yr:"30", mt:"goc", n0:"18", vt:"", vbg:"0", r2:"" };
+  const state = { ma:"", loai:"2pn2", dt:"", gia:"3,37", theo:"02", pt:"1N", cs:"ck4", kh:"", th:"24", ls:"10,7", vay:"1", dg:"", tt:"", r1:"11", yr:"30", mt:"goc", n0:"18", vt:"", vbg:"0", r2:"" };
 
   /* Đọc tham số trên đường dẫn để mở đúng phiếu đã gửi */
   const qs = new URLSearchParams(location.search);
@@ -816,7 +816,7 @@ if (typeof document !== "undefined") {
 
   function shareUrl(){
     const p = new URLSearchParams();
-    const def = { loai:"2pn2", theo:"02", pt:"1N", cs:"0", th:"24", ls:"10,7", vay:"1", r1:"11", yr:"30", mt:"goc", n0:"18", vbg:"0" };
+    const def = { loai:"2pn2", theo:"02", pt:"1N", cs:"ck4", th:"24", ls:"10,7", vay:"1", r1:"11", yr:"30", mt:"goc", n0:"18", vbg:"0" };
     if (TYPES[state.loai] && TYPES[state.loai].sh) def.cs = null;
     for (const [k,v] of Object.entries(state)) if (v && v !== def[k] && !((k === "dg" || k === "tt") && !last_ux) && !(k === "vt" && state.pt !== "1N" && state.pt !== "01")) p.set(k, k === "ma" && parseUnit(v) ? parseUnit(v).code : v);
     const s = p.toString();

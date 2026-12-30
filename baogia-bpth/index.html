@@ -927,7 +927,7 @@ function shareLink(u, pt, cs){
   for (const [k,v] of Object.entries(L)) if (v && v !== DEF[k]) p.set(k, v);
   if ((pt === "1N" || pt === "01") && LOAN.amt && LOAN.amtFor === u.code) p.set("vt", LOAN.amt);
   if (LOAN.bg) { p.set("vbg", "1"); if (LOAN.r2) p.set("r2", LOAN.r2); }
-  if (cs === "0" && !sh) p.delete("cs");   /* phiếu shophouse luôn ghi rõ lựa chọn chính sách 12/TB, kể cả chưa áp dụng */
+  /* luôn ghi rõ lựa chọn chính sách chọn 1 trong 2: phiếu mặc định hiện giá sau ưu đãi tối đa (chiết khấu thêm 4%) */
   return PHIEU_URL + "?" + p.toString();
 }
 function zaloText(u, pt, cs){
